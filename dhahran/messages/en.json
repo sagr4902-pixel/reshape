@@ -692,5 +692,188 @@
         }
       }
     }
+  },
+  "story": {
+    "nav": {
+      "label": "The RESHAPE journey",
+      "of": "of"
+    },
+    "hero": {
+      "eyebrow": "The Champions Chamber · Dhahran",
+      "sub": "The Champions Chamber by RESHAPE: a calisthenics-led club in Dhahran. You train with a plan, among people you know, with a champion coach.",
+      "start": "Start the story",
+      "offer": "The offer"
+    },
+    "origin": {
+      "label": "Where it began",
+      "kicker": "It started with a question",
+      "q": "What makes you stay to watch someone else finish a set… after you’ve already finished yours?",
+      "a": "We built RESHAPE from that moment: a place where athletes meet, talk, train and create together.",
+      "who": "A Saudi sports and movement company.",
+      "items": {
+        "why": {
+          "t": "Why we exist",
+          "d": "To make sport something you grow up with, and stay part of."
+        },
+        "what": {
+          "t": "What we do",
+          "d": "We teach people how to move and progress, and give them ways to keep going between sessions."
+        },
+        "where": {
+          "t": "Where we start",
+          "d": "The Champions Chamber in Dhahran: RESHAPE’s first club."
+        }
+      }
+    },
+    "soul": {
+      "label": "The spirit",
+      "kicker": "The spirit of the place",
+      "big": "Underground culture… brought to the surface.",
+      "body": "In underground venues, the floor and the crowd are close: you hear the effort and feel the room react. We brought that closeness into everyday training.",
+      "line": "You watch someone learn a movement, try a version yourself, and see the same faces next week."
+    },
+    "base": {
+      "label": "The foundation",
+      "kicker": "The foundation",
+      "big": "Start with a hang. Learn to control it. Build from there.",
+      "body": "Calisthenics anchors the Chamber: hanging, balancing, pushing, pulling and controlling your body — a foundation you carry into any sport. HYROX and CrossFit then test your power and endurance.",
+      "layersTitle": "Four layers of strength",
+      "layers": {
+        "one": {
+          "t": "Strength you control",
+          "d": "Neuromuscular"
+        },
+        "two": {
+          "t": "Strength that lasts",
+          "d": "Physiological"
+        },
+        "three": {
+          "t": "Strength that keeps going",
+          "d": "Energetic"
+        },
+        "four": {
+          "t": "Strength that shows",
+          "d": "Presence"
+        }
+      }
+    },
+    "four": {
+      "label": "The four archetypes",
+      "kicker": "Four characters, one room",
+      "big": "We designed the Chamber around four archetypes.",
+      "body": "We asked what you should feel at the door, on the floor, when you look up, and after you finish.",
+      "items": {
+        "king": {
+          "t": "The King",
+          "q": "Composure and presence",
+          "d": "At the door: steadiness and weight that welcome you."
+        },
+        "warrior": {
+          "t": "The Warrior",
+          "q": "Effort and directness",
+          "d": "On the floor: red steel, and the work in plain view."
+        },
+        "magician": {
+          "t": "The Magician",
+          "q": "Curiosity and surprise",
+          "d": "When you look up: shifting light and a skill that pulls you in."
+        },
+        "lover": {
+          "t": "The Lover",
+          "q": "Warmth and connection",
+          "d": "After training: a seat beside the person you trained with."
+        }
+      }
+    },
+    "method": {
+      "label": "Never lost",
+      "kicker": "You will never be lost",
+      "big": "Someone here remembers the rep you missed last week.",
+      "steps": {
+        "one": {
+          "t": "Your first visit",
+          "d": "We learn your level and log your starting point."
+        },
+        "two": {
+          "t": "Your plan",
+          "d": "A clear goal, and a next step you understand."
+        },
+        "three": {
+          "t": "Your regular slot",
+          "d": "A group you progress with, and you know when to come back."
+        },
+        "four": {
+          "t": "Your follow-up",
+          "d": "We review your progress and adjust the plan with you."
+        }
+      }
+    },
+    "coach": {
+      "label": "Who leads you",
+      "kicker": "Who leads you",
+      "role": "Head coach",
+      "quote": "I committed myself to competing in all four disciplines of this sport… to learn its secrets and pass them on to my community.",
+      "more": "Read the coach’s full message"
+    },
+    "people": {
+      "label": "Our community",
+      "kicker": "Our community",
+      "big": "Don’t take our word for it. Watch them.",
+      "body": "Real moments from our classes and championships, and our members in their own voices.",
+      "stories": "All the stories"
+    },
+    "kids": {
+      "label": "For kids",
+      "kicker": "For kids",
+      "big": "Your child learns to move… and we show you what they learned.",
+      "body": "Separate groups for children and teens, short stations and age-appropriate skills. At the end of each block, we show every parent one skill their child mastered, and the next step.",
+      "cta": "Kids programs"
+    },
+    "why": {
+      "label": "Why RESHAPE",
+      "kicker": "Why RESHAPE?",
+      "big": "This is not an ordinary gym.",
+      "usual": "The usual gym",
+      "us": "The Champions Chamber",
+      "rows": {
+        "one": {
+          "a": "Machines and a membership",
+          "b": "A champion coach and a plan written for you"
+        },
+        "two": {
+          "a": "You train alone",
+          "b": "A regular group you progress with"
+        },
+        "three": {
+          "a": "Nobody notices you’re gone",
+          "b": "Someone remembers the rep you missed"
+        },
+        "four": {
+          "a": "You start… then stop",
+          "b": "Skills you achieve: a first pull-up, a first muscle-up"
+        },
+        "five": {
+          "a": "You finish and leave",
+          "b": "A sports juice bar, and calm, fine facilities"
+        }
+      },
+      "promiseTitle": "What we ask of ourselves",
+      "promise": {
+        "one": "Teach the foundations well",
+        "two": "Give every effort its due — from a child learning to balance to an athlete refining a skill",
+        "three": "Make it easy to join: where to start, who can help, when to come back",
+        "four": "Deliver what we promise: a clear schedule and a person responsible"
+      }
+    },
+    "offer": {
+      "label": "The offer"
+    },
+    "deeper": {
+      "title": "Want to know more?",
+      "about": "Our identity",
+      "training": "Training",
+      "community": "Community",
+      "club": "The club"
+    }
   }
 }

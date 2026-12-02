@@ -14,6 +14,19 @@ Last updated: 21 November 2026. Read this file and the current code before resum
 `APP_ENV` (development / preview / production) and `LAUNCH_STAGE` (preopening / open) are independent flags.
 Current content assumes `LAUNCH_STAGE=preopening`.
 
+## Revision 4 — the home page tells one story (2 Dec 2026)
+
+The owner found the chapter links let visitors skip what makes RESHAPE different, so they compare on price alone.
+The home page is again one page, told as eleven full-screen scenes with a progress rail, ending at the offer:
+facade → the founding question and who we are → the spirit of the place → calisthenics as the foundation → the four
+archetypes → "never lost" → the head coach → the community (clips and voices) → kids → why this is not an ordinary
+gym, and what we ask of ourselves → the offer. Chapter pages remain as optional deep dives (footer, "want to know
+more?").
+
+Ideas come from the owner's brand strategy deck (Tribal Experience). Only public-facing brand ideas were used; the
+deck's growth plan, financial model, capacity, proposed timetable, KPIs and future concepts were deliberately left
+out of the site and of this repository. Brand colours follow the deck's identity page (orange #EC572E, stone #D8C6BB).
+
 ## Revision 3 — official-site homepage; club interior withdrawn (23 Nov 2026)
 
 Owner's instruction: do not show the club from inside or share the design or layout. The site is the club's

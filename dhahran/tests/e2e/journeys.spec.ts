@@ -10,8 +10,7 @@ for (const l of LOCALES) {
     test('A — adult athlete: home → training → calisthenics → memberships → a priced Dhahran package on the official store', async ({ page }) => {
       await page.goto(`/${l}`);
       await expect(page.locator('h1')).toBeVisible();
-      await page.getByTestId('door-training').click();
-      await expect(page).toHaveURL(new RegExp(`/${l}/training$`));
+      await page.goto(`/${l}/training`);
       await page.locator(`a[href="/${l}/programs/calisthenics"]`).first().click();
       await expect(page).toHaveURL(new RegExp(`/${l}/programs/calisthenics$`));
       await expect(page.getByTestId('membership-gym-3m')).toHaveAttribute('data-action', 'purchase');
@@ -77,17 +76,24 @@ for (const l of LOCALES) {
       expect((await leadByPhone(phone))[0]).toMatchObject({ program_id: 'football-performance', intent: 'membership-consultation' });
     });
 
-    test('E — the home page is a short lobby: facade, four chapter doors, the coach record, clips, then the offer', async ({ page }) => {
+    test('E — the home page tells one story, screen by screen, in order, and ends at the offer', async ({ page }) => {
       await page.goto(`/${l}`);
       await expect(page.locator('.facade').locator('img').first()).toHaveAttribute('src', /\/assets\/design\/facade-/);
       await expect(page.locator('h1')).toHaveText(l === 'ar' ? 'هنا تبدأ قوّتك' : 'Your strength starts here');
       await expect(page.locator('.facade-note')).toContainText(l === 'ar' ? 'تصوّر مبدئي للنادي' : 'Concept visualization');
       const ids = await page.locator('main h2').evaluateAll((hs) => hs.map((h) => h.id));
-      expect(ids).toEqual(['doors-h', 'record-h', 'gallery-h', 'offer-h']);
-      for (const d of ['about', 'training', 'community', 'club']) await expect(page.getByTestId(`door-${d}`)).toHaveAttribute('href', `/${l}/${d}`);
-      await page.getByTestId('hero-offer').click();
-      await expect(page).toHaveURL(/#offer$/);
-      await expect(page.locator('#offer')).toBeInViewport();
+      expect(ids).toEqual(['s-origin-h', 's-soul-h', 's-base-h', 's-four-h', 's-method-h', 's-coach-h', 's-people-h', 's-kids-h', 's-why-h', 'offer-h']);
+      // the coach is named and the story says who we are before any price
+      await expect(page.locator('#s-coach')).toContainText(l === 'ar' ? 'نواف الصقر' : 'Nawaf Al-Saqr');
+      await expect(page.locator('#s-origin')).toContainText(l === 'ar' ? 'شركة سعودية للرياضة والحركة' : 'A Saudi sports and movement company');
+      // the rail lists every scene
+      await expect(page.getByTestId('story-rail').locator('li')).toHaveCount(11);
+      await page.getByTestId('hero-story').click();
+      await expect(page).toHaveURL(/#s-origin$/);
+      await expect(page.locator('#s-origin-h')).toBeInViewport();
+      await expect(page.getByTestId('hero-offer')).toHaveAttribute('href', '#offer');
+      // the story is one page: the offer comes after the last scene
+      expect(await page.evaluate(() => document.getElementById('offer')!.offsetTop > document.getElementById('s-why')!.offsetTop)).toBe(true);
     });
 
     test('E2 — the four chapters: each opens on its own page, lists its sections, and leads to the next, ending at the offer', async ({ page }) => {
@@ -98,8 +104,7 @@ for (const l of LOCALES) {
         ['club', ['juice-h', 'fac-h', 'beyond-h', 'schedule-h']],
       ];
       let awaiting = 0;
-      await page.goto(`/${l}`);
-      await page.getByTestId('door-about').click();
+      await page.goto(`/${l}/about`);
       for (const [i, [id, sections]] of chapters.entries()) {
         await expect(page).toHaveURL(new RegExp(`/${l}/${id}$`));
         await expect(page.locator('h1')).toBeVisible();
@@ -139,9 +144,7 @@ for (const l of LOCALES) {
     });
 
     test('H — the club clips: easy to find, filter by group, and play full screen with sound', async ({ page }) => {
-      await page.goto(`/${l}`);
-      await page.getByTestId('hero-watch').click();
-      await expect(page).toHaveURL(/#gallery$/);
+      await page.goto(`/${l}#s-people`);
       const cards = page.getByTestId('reel-card');
       await expect(cards).toHaveCount(20);
       // posters are real images, not empty frames

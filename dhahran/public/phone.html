@@ -12,7 +12,7 @@
 :root{--accent:#ec572e;--stone:#d8c6bb;--ink:#1d1d1f;--blue:#0a84ff;--gray:#8a8a8e;--sep:rgba(60,60,67,.18);--grouped:#f2f2f7}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 html,body{height:100%;margin:0}
-body{background:#f4ede7;padding-bottom:28px;color:var(--ink);font-family:-apple-system,"SF Arabic","SF Pro Text",Plex,system-ui,sans-serif;overflow:hidden;display:flex;align-items:center;justify-content:center}
+body{background:#f4ede7;padding-bottom:40px;touch-action:manipulation;color:var(--ink);font-family:-apple-system,"SF Arabic","SF Pro Text",Plex,system-ui,sans-serif;overflow:hidden;display:flex;align-items:center;justify-content:center}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 img{-webkit-user-drag:none}
 /* ---------- device ---------- */
@@ -25,8 +25,9 @@ img{-webkit-user-drag:none}
 .full .device::before,.full .btn-side{display:none}
 .full .screen{width:100%;height:100%;border-radius:0}
 .caption{position:fixed;bottom:12px;inset-inline:0;text-align:center;font-size:.85rem;color:#8c7b70}
-.full .caption{display:none}
-body.full{padding:0}
+.nocap .caption{display:none}
+body.nocap{padding-bottom:0}
+
 /* ---------- island & status ---------- */
 .island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:125px;height:37px;border-radius:20px;background:#000;z-index:100;transition:width .45s cubic-bezier(.3,1.3,.5,1),height .45s;display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:#34c759;font-size:.8rem;font-weight:600}
 .island span{opacity:0;transition:opacity .2s}
@@ -107,7 +108,10 @@ body.full{padding:0}
 .dock .app>span:last-child{display:none}
 .homebar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:140px;height:5px;border-radius:3px;background:#000;z-index:98;pointer-events:none;transition:background .3s}
 .screen.light .homebar{background:#fff}
-.hb-hit{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:220px;height:30px;z-index:99}
+.hb-hit{position:absolute;bottom:0;left:0;right:0;height:34px;z-index:99;touch-action:none}
+.hbhint{position:absolute;bottom:22px;left:50%;transform:translate(-50%,8px);z-index:99;pointer-events:none;background:rgba(20,20,22,.82);color:#fff;font-size:.78rem;padding:7px 13px;border-radius:14px;white-space:nowrap;opacity:0;transition:.35s;backdrop-filter:blur(10px)}
+.hbhint.on{opacity:1;transform:translate(-50%,0);animation:hbb 1.3s ease-in-out infinite}
+@keyframes hbb{50%{transform:translate(-50%,-4px)}}
 /* ---------- banner & toast ---------- */
 .banner{position:absolute;top:56px;inset-inline:10px;z-index:97;transform:translateY(calc(-100% - 90px));transition:transform .55s cubic-bezier(.2,.9,.2,1.1)}
 .banner.show{transform:none}
@@ -173,13 +177,17 @@ body.full{padding:0}
 .msgs{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
 .bub{max-width:76%;padding:8px 13px;border-radius:19px;font-size:1rem;line-height:1.45;animation:bub .32s cubic-bezier(.2,.9,.3,1.25) both;word-wrap:break-word}
 @keyframes bub{from{opacity:0;transform:scale(.8) translateY(10px)}}
-.bub.them{background:#e9e9eb;align-self:flex-start;color:#000}
-.bub.me{background:var(--blue);color:#fff;align-self:flex-end}
+.bub.them{background:#e9e9eb;align-self:flex-start;color:#000;border-end-start-radius:6px}
+.brow{display:flex;align-items:flex-end;gap:7px;align-self:flex-start;max-width:86%}
+.brow .bub{max-width:100%}
+.brow .av{width:30px;height:30px;border-radius:50%;flex:none;background:linear-gradient(#a7a9b4,#7d808c);color:#fff;font-size:.72rem;font-weight:600;display:grid;place-items:center}
+.brow.cont .av{visibility:hidden}
+.bub.me{background:#1a8cff;color:#fff;align-self:flex-end;border-end-end-radius:6px}
 .bub.img{padding:0;background:none;overflow:hidden;border-radius:18px;cursor:pointer;position:relative}
 .bub.img img{display:block;width:220px}
 .bub.img .pl{position:absolute;inset:0;display:grid;place-items:center}
 .bub.img .pl i{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;color:#000;font-style:normal;font-size:1.2rem;padding-inline-start:4px}
-.sender{font-size:.72rem;color:var(--gray);margin:8px 14px 1px 0;align-self:flex-start}
+.sender{font-size:.72rem;color:var(--gray);margin:10px 0 2px;margin-inline-start:52px;align-self:flex-start}
 .stamp{align-self:center;font-size:.72rem;color:var(--gray);margin:10px 0 4px}
 .stamp b{font-weight:600}
 .delivered{align-self:flex-end;font-size:.7rem;color:var(--gray);margin:2px 4px 4px}
@@ -187,12 +195,13 @@ body.full{padding:0}
 .typing i{width:8px;height:8px;border-radius:50%;background:#9b9ba0;animation:dot 1.2s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes dot{30%{transform:translateY(-4px);background:#6c6c70}}
-.compose{background:#f6f6f6;border-top:.5px solid var(--sep);padding:8px 10px 30px}
-.sugg{display:flex;flex-direction:column;gap:7px;margin-bottom:8px}
-.sugg button{background:#fff;border:1px solid rgba(10,132,255,.35);color:var(--blue);border-radius:18px;padding:9px 14px;font-size:.95rem;animation:bub .3s both;text-align:center}
+.compose{background:linear-gradient(rgba(255,255,255,0),#fff 30%);padding:6px 12px 32px}
+.sugg{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:7px;margin:0 0 10px;padding-inline-start:4px}
+.sugg button{background:#f2f2f7;border:.5px solid #d1d1d6;color:#1c1c1e;border-radius:16px;padding:7px 12px;font-size:.88rem;animation:bub .3s both;text-align:start;display:flex;align-items:center;gap:6px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.sugg button::before{content:"";width:7px;height:7px;border-radius:50%;background:#1a8cff;flex:none}
 .inp{display:flex;align-items:center;gap:8px}
-.inp span{flex:1;border:1px solid #d1d1d6;border-radius:18px;padding:6px 14px;color:#b0b0b5;background:#fff;font-size:.95rem}
-.inp i{width:30px;height:30px;border-radius:50%;background:#e5e5ea;display:grid;place-items:center;font-style:normal;color:#8e8e93}
+.inp span{flex:1;border:.5px solid #d8d8dc;border-radius:20px;padding:8px 14px;color:#b0b0b5;background:rgba(255,255,255,.9);font-size:.95rem;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.inp i{width:38px;height:38px;border-radius:50%;background:#f2f2f7;box-shadow:0 2px 10px rgba(0,0,0,.08);color:#1c1c1e!important;display:grid;place-items:center;font-style:normal;color:#8e8e93}
 /* ---------- call ---------- */
 #call{z-index:70;color:#fff;background:#111 center/cover;transition:opacity .35s}
 #call::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.05) 35%,rgba(0,0,0,.65));transition:.5s}
@@ -227,7 +236,34 @@ body.full{padding:0}
 .keys .end i{background:#e5352b;border-color:transparent}
 .keys .end i svg{transform:rotate(135deg)}
 /* ---------- photos & viewer ---------- */
-.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding-bottom:110px}
+#photos{background:#fff}
+.ph-head{display:flex;justify-content:space-between;align-items:center;padding:60px 18px 6px}
+.ph-head h2{margin:0;font-size:2.05rem;font-weight:800;letter-spacing:-.5px}
+.ph-btns{display:flex;gap:10px}.ph-btns i{width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12);display:grid;place-items:center;color:#000}
+.ph-btns .me{background:#ec572e url(/assets/brand/reshape-mark.png) center/62% no-repeat}
+.ph-sec{padding:14px 0 4px}
+.ph-sh{display:flex;justify-content:space-between;align-items:center;padding:0 18px 10px}
+.ph-sh b{font-size:1.28rem;font-weight:700;display:flex;align-items:center;gap:4px}
+.ph-sh b::after{content:"›";color:#8e8e93;font-size:1.5rem;line-height:1;transform:scaleX(-1);display:inline-block}
+.ph-sh span{display:flex;gap:8px;align-items:center}
+.ph-sh .act{background:#e9f2ff;color:var(--blue);font-size:.8rem;font-weight:600;border-radius:14px;padding:4px 11px}
+.ph-sh .cv{width:30px;height:30px;border-radius:50%;background:#eef4ff;color:var(--blue);display:grid;place-items:center}
+.ph-row{display:flex;gap:10px;overflow-x:auto;padding:0 18px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.ph-row::-webkit-scrollbar{display:none}
+.ph-card{flex:none;scroll-snap-align:start;border-radius:18px;background:#ddd center/cover;position:relative;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.12);color:#fff;text-align:start}
+.ph-card.big{width:215px;height:215px}.ph-card.sm{width:104px;height:104px;border-radius:16px}
+.ph-card::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.5))}
+.ph-card span{position:absolute;bottom:8px;inset-inline-start:10px;z-index:1;font-size:.8rem;font-weight:600}
+.ph-card.big span{font-size:.95rem}
+.ph-card em{position:absolute;top:7px;inset-inline-end:7px;z-index:1;width:24px;height:24px;border-radius:50%;border:2px solid #fff;background:#ec572e url(/assets/brand/reshape-mark.png) center/60% no-repeat}
+.ph-card .play{position:absolute;top:8px;inset-inline-start:10px;z-index:1;font-size:.72rem;font-weight:600;text-shadow:0 1px 4px #000}
+.ph-tabs{position:absolute;bottom:26px;inset-inline:16px;display:flex;justify-content:space-between;align-items:center;z-index:5;pointer-events:none}
+.ph-tabs>*{pointer-events:auto}
+.ph-tabs .pill{display:flex;background:rgba(245,245,247,.82);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);border-radius:30px;padding:4px;box-shadow:0 6px 20px rgba(0,0,0,.14);border:.5px solid rgba(255,255,255,.8)}
+.ph-tabs .pill button{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:.66rem;font-weight:600;padding:6px 18px;border-radius:26px;color:#1d1d1f}
+.ph-tabs .pill button.on{background:rgba(0,0,0,.06);color:var(--blue)}
+.ph-tabs .sr{width:56px;height:56px;border-radius:50%;background:rgba(245,245,247,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.14);border:.5px solid rgba(255,255,255,.8)}
 .pgrid button{aspect-ratio:1;background:#ddd center/cover;position:relative}
 .pgrid .vd::after{content:attr(data-l);position:absolute;bottom:4px;left:6px;color:#fff;font-size:.72rem;font-weight:600;text-shadow:0 1px 4px #000}
 .pgrid .vd::before{content:"▶";position:absolute;bottom:4px;right:6px;color:#fff;font-size:.6rem;text-shadow:0 1px 4px #000}
@@ -264,16 +300,22 @@ body.full{padding:0}
 /* ---------- clock ---------- */
 #clock{background:#000;color:#fff}
 #clock .large{color:#fff}
-.ring{position:relative;width:290px;height:290px;margin:20px auto 10px}
+.ring{position:relative;width:340px;height:340px;margin:66px auto 6px}
 .ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
 .ring .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.ring .in b{font-size:2.4rem;font-weight:300;font-variant-numeric:tabular-nums;direction:ltr;letter-spacing:-1px}
+.ring .in b{font-size:4.1rem;font-weight:200;line-height:1.1;margin:4px 0;font-variant-numeric:tabular-nums;direction:ltr;letter-spacing:-1px}
 .ring .in small{color:#8e8e93;font-size:.85rem}
-.ring .in em{font-style:normal;color:#ff9f0a;font-size:1rem;margin-top:4px}
-.ctl{display:flex;justify-content:space-between;padding:0 30px}
+.ring .in em svg{vertical-align:-3px;margin-inline-end:5px}
+.ring .in em{font-style:normal;color:#8e8e93;font-size:1.15rem}
+.ctl{display:flex;justify-content:space-between;padding:0 20px;margin-top:-26px}
+.ctl button{width:92px;height:92px;border-radius:50%;font-size:1.05rem;box-shadow:0 0 0 2.5px #000,0 0 0 4px currentColor}
+.ctl .c1{background:#1c1c1e;color:#fff;box-shadow:0 0 0 2.5px #000,0 0 0 4px #1c1c1e}
+.ctl .c2{background:#3a2608;color:#f4a33b;box-shadow:0 0 0 2.5px #000,0 0 0 4px #3a2608}
+.tend{display:flex;justify-content:space-between;margin:34px 18px 0;background:#1c1c1e;border-radius:12px;padding:14px 16px;font-size:1rem;color:#fff}
+.tend .r{color:#8e8e93}
 .ctl i{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.9rem;box-shadow:0 0 0 2px #000,0 0 0 4px currentColor}
-.tabs{margin-top:auto;display:flex;justify-content:space-around;padding:10px 0 34px;border-top:.5px solid #2c2c2e;font-size:.66rem;color:#8e8e93;text-align:center}
-.tabs .on{color:#ff9f0a}
+.tabs{margin-top:auto;display:flex;justify-content:space-around;padding:10px 0 34px;font-size:.68rem;color:#8e8e93;text-align:center}
+.tabs .on{color:#f4a33b}
 /* ---------- fitness ---------- */
 #fitness{background:#000;color:#fff}
 #fitness .large{color:#fff}
@@ -346,6 +388,11 @@ body.full{padding:0}
 <symbol id="s-mute" viewBox="0 0 24 24"><path d="M3.5 9.2h3.2L11 5.6c.6-.5 1.5-.1 1.5.7v11.4c0 .8-.9 1.2-1.5.7l-4.3-3.6H3.5c-.6 0-1-.4-1-1V10.2c0-.6.4-1 1-1z" fill="currentColor"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 <symbol id="s-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
 <symbol id="s-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 10.8V17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.2" fill="currentColor"/></symbol>
+<symbol id="s-photos" viewBox="0 0 24 24"><rect x="3" y="6" width="15" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6.5 3.5h11c1.7 0 3 1.3 3 3v9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M4 17l4-4.5 3 3 2-2 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="s-albums" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="12.5" rx="2.6" fill="currentColor"/><rect x="5.5" y="5" width="13" height="1.8" rx=".9" fill="currentColor" opacity=".7"/><rect x="7.5" y="2.6" width="9" height="1.6" rx=".8" fill="currentColor" opacity=".45"/></symbol>
+<symbol id="s-chev" viewBox="0 0 24 24"><path d="M6.5 9.5 12 15l5.5-5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="s-wave" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4.5v15M16 8v8M20 10.5v3"/></g></symbol>
+<symbol id="s-bell" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4.2L4.4 16c-.4.7.1 1.5.9 1.5h13.4c.8 0 1.3-.8.9-1.5L18 13.2V9a6 6 0 0 0-6-6z" fill="currentColor"/><path d="M9.8 19.2a2.3 2.3 0 0 0 4.4 0" fill="currentColor"/></symbol>
 <symbol id="s-compose" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 13.5V19c0 .8-.7 1.5-1.5 1.5h-12C4.7 20.5 4 19.8 4 19V7c0-.8.7-1.5 1.5-1.5H11"/><path d="M17.8 3.6a1.8 1.8 0 0 1 2.6 2.6L12 14.6l-3.4.8.8-3.4z"/></g></symbol>
 </defs></svg>
 <div class="device" id="device">
@@ -406,16 +453,14 @@ body.full{padding:0}
     <div class="view win" id="chat">
       <div class="head"><button class="nav-bk" data-back style="color:var(--blue);display:flex;justify-content:center"><svg class="sf" width="26" height="26"><use href="#s-back"/></svg></button><div class="who"><i id="cAv"></i><span id="cName"></span></div><span style="color:var(--blue);display:flex;justify-content:center"><svg class="sf" width="26" height="26"><use href="#s-video"/></svg></span></div>
       <div class="msgs" id="msgs"></div>
-      <div class="compose"><div class="sugg" id="sugg"></div><div class="inp"><i><svg class="sf" width="16" height="16"><use href="#s-plus"/></svg></i><span>iMessage</span><i style="background:none;color:#8e8e93"><svg class="sf" width="20" height="20"><use href="#s-mic"/></svg></i></div></div>
+      <div class="compose"><div class="sugg" id="sugg"></div><div class="inp"><i><svg class="sf" width="18" height="18"><use href="#s-plus"/></svg></i><span>iMessage<svg class="sf" width="20" height="20" style="color:#8e8e93"><use href="#s-wave"/></svg></span></div></div>
     </div>
 
     <!-- PHOTOS -->
     <div class="view win" id="photos">
-      <div class="nav"><span></span><span style="color:var(--blue)">تحديد</span></div>
-      <h2 class="large">الصور</h2>
-      <div class="seg" id="pseg"><button class="on" data-f="all">الكل</button><button data-f="v">الفيديوهات</button><button data-f="p">لقطات النادي</button></div>
-      <div class="scroll"><div class="pgrid" id="pgrid"></div><p style="text-align:center;color:var(--gray);font-size:.8rem;padding:14px">الباقي تشوفه يوم الافتتاح 👀</p></div>
-      <div class="lb" id="lb"><img id="lbImg" alt=""><p id="lbCap"></p><button id="lbClose" style="color:#fff;margin-top:8px">إغلاق</button></div>
+      <div class="ph-head"><h2 id="phTitle">المجموعات</h2><span class="ph-btns"><i><svg class="sf" width="20" height="20"><use href="#s-more"/></svg></i><i class="me"></i></span></div>
+      <div class="scroll" id="phScroll"></div>
+      <div class="ph-tabs"><div class="pill"><button data-pt="lib"><svg class="sf" width="22" height="22"><use href="#s-photos"/></svg>المكتبة</button><button data-pt="col" class="on"><svg class="sf" width="22" height="22"><use href="#s-albums"/></svg>المجموعات</button></div><i class="sr"><svg class="sf" width="22" height="22"><use href="#s-search"/></svg></i></div>
     </div>
 
     <!-- VIEWER -->
@@ -445,12 +490,11 @@ body.full{padding:0}
 
     <!-- CLOCK -->
     <div class="view win" id="clock">
-      <div class="nav"></div>
-      <h2 class="large">المؤقت</h2>
-      <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" stroke="#2c2c2e" stroke-width="3" fill="none"/><circle id="ringArc" cx="50" cy="50" r="46" stroke="#ff9f0a" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="0"/></svg>
+      <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" stroke="#2a2a2c" stroke-width="2" fill="none"/><circle id="ringArc" cx="50" cy="50" r="47" stroke="#f4a33b" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-dasharray="295.3" stroke-dashoffset="0"/></svg>
         <div class="in"><small>عرض شركاء النجاح</small><b id="tmr"></b><em id="tmrD"></em></div></div>
-      <div class="ctl"><i style="color:#fff;background:#333">إلغاء</i><i style="color:#3c2b10;background:#3c2b10;color:#ff9f0a" data-open="safari">احجز</i></div>
-      <div class="tabs"><span><svg class="sf" width="26" height="26"><use href="#s-globe"/></svg><br>الساعة العالمية</span><span><svg class="sf" width="26" height="26"><use href="#s-alarm"/></svg><br>المنبه</span><span><svg class="sf" width="26" height="26"><use href="#s-stopwatch"/></svg><br>ساعة الإيقاف</span><span class="on"><svg class="sf" width="26" height="26"><use href="#s-timer"/></svg><br>المؤقت</span></div>
+      <div class="ctl"><button class="c1">إلغاء</button><button class="c2" data-open="safari">احجز</button></div>
+      <button class="tend" data-open="safari"><span>عند انتهاء العرض</span><span class="r">ينتهي الخصم ›</span></button>
+      <div class="tabs"><span><svg class="sf" width="28" height="28"><use href="#s-globe"/></svg><br>الساعة العالمية</span><span><svg class="sf" width="28" height="28"><use href="#s-alarm"/></svg><br>المنبه</span><span><svg class="sf" width="28" height="28"><use href="#s-stopwatch"/></svg><br>ساعة الإيقاف</span><span class="on"><svg class="sf" width="28" height="28"><use href="#s-timer"/></svg><br>المؤقت</span></div>
     </div>
 
     <!-- FITNESS -->
@@ -510,7 +554,7 @@ body.full{padding:0}
     <div id="spot"></div><div id="tip"></div>
     <div class="banner" id="banner"></div>
     <div class="toast" id="toast"></div>
-    <div class="homebar"></div><button class="hb-hit" id="hb" aria-label="الشاشة الرئيسية"></button>
+    <div class="homebar"></div><div class="hbhint" id="hbhint">اسحب للأعلى أو اضغط هنا للرجوع</div><button class="hb-hit" id="hb" aria-label="الشاشة الرئيسية"></button>
   </div>
 </div>
 <div class="caption">افتح الجوال وشوف مين يتصل · نموذج غير منشور</div>
@@ -528,8 +572,7 @@ const LOC='ar-SA-u-ca-gregory-nu-arab';
 $('#voice').src='/assets/media/coach-call.mp3';
 
 /* ---------- fit device ---------- */
-function fit(){const full=innerWidth<=520;document.body.classList.toggle('full',full);
-  if(!full){const s=Math.min(1,(innerHeight-84)/880,(innerWidth-24)/421);$('#device').style.transform=`scale(${s})`}}
+function fit(){const capH=innerHeight>720?40:0;document.body.classList.toggle('nocap',!capH);const s=Math.min(1,(innerHeight-24-capH)/880,(innerWidth-20)/421);$('#device').style.transform=`scale(${s})`;$('#device').style.margin=`${(880*s-880)/2}px ${(421*s-421)/2}px`}
 fit();addEventListener('resize',fit);
 
 /* ---------- icons (drawn to resemble the iPhone's own apps) ---------- */
@@ -568,7 +611,7 @@ const appHTML=([k,l,o])=>`<button class="app" ${o?`data-open="${o}"`:'data-deco'
 $('#grid').innerHTML=APPS.filter(a=>a[0]!=='safari'||true).slice(0,16).map(appHTML).join('');
 $('#dock').innerHTML=DOCK.map(appHTML).join('');
 function badge(sel,n){const a=document.querySelector(sel);if(!a)return;a.querySelector('.badge')?.remove();if(n)a.insertAdjacentHTML('afterbegin',`<span class="badge">${ar(n)}</span>`)}
-const BADGES={phone:2,messages:5,photos:9,notes:5,calendar:1,clock:1,safari:1};
+const BADGES={phone:2,messages:5,photos:4,notes:5,calendar:1,clock:1,safari:1};
 document.querySelectorAll('[data-open]').forEach(a=>{if(a.classList.contains('app'))a.classList.add('hot')});
 Object.entries(BADGES).forEach(([k,n])=>document.querySelectorAll(`.app[data-open="${k}"]`).forEach(a=>badge('#'+(a.closest('#dock')?'dock':'grid')+` [data-open="${k}"]`,n)));badge('#grid [data-open="fitness"]',4);
 document.querySelectorAll('.app.hot').forEach((a,i)=>a.style.setProperty('--d',(i*.55)+'s'));
@@ -588,8 +631,8 @@ function left(){let s=Math.max(0,Math.floor((END-Date.now())/1000));return{s0:s,
 const prev={};
 function renderCd(el){const t=left();el.innerHTML=[['d','يوم'],['h','ساعة'],['m','دقيقة'],['s','ثانية']].map(([k,l])=>{const v=ar(String(t[k]).padStart(2,'0'));const ch=prev[k]!==undefined&&prev[k]!==v;return `<div><b class="${ch?'tick':''}">${v}</b><span>${l}</span></div>`}).join('');['d','h','m','s'].forEach(k=>prev[k]=ar(String(t[k]).padStart(2,'0')))}
 function tick(){const t=left();renderCd($('#finCd'));$('#wDays').textContent=ar(t.d)+' يوم';
-  $('#tmr').textContent=`${String(t.h).padStart(2,'0')}:${String(t.m).padStart(2,'0')}:${String(t.s).padStart(2,'0')}`;$('#tmrD').textContent='+ '+ar(t.d)+' يوم';
-  $('#ringArc').setAttribute('stroke-dashoffset',String(289*(1-t.s0/(30*86400))))}
+  $('#tmr').textContent=`${String(t.h).padStart(2,'0')}:${String(t.m).padStart(2,'0')}:${String(t.s).padStart(2,'0')}`;$('#tmrD').innerHTML='<svg class="sf" width="16" height="16"><use href="#s-bell"/></svg>+'+t.d+' يوم · ٢٣ ديسمبر';
+  $('#ringArc').setAttribute('stroke-dashoffset',String(295.3*(1-t.s0/(30*86400))))}
 tick();setInterval(tick,1000);
 
 /* ---------- toast / banner ---------- */
@@ -633,7 +676,7 @@ function open(id){
   if(id==='calendar'||id==='clock'||id==='safari')mark('offer');
   if(id==='notes')renderNotes();
   if(stack[stack.length-1]===id)return;
-  $('#'+id).classList.add('open');$('#home').classList.add('dim');stack.push(id);setStatus();
+  $('#'+id).classList.add('open');$('#home').classList.add('dim');stack.push(id);setStatus();if(id!=='call'&&stack.length===1)setTimeout(showHomeHint,900);
 }
 function closeTop(){const id=stack.pop();if(!id)return;$('#'+id).classList.remove('open');
   if(id==='viewer')stopFeed();if(id==='chat')chatRun++;
@@ -645,6 +688,12 @@ document.addEventListener('click',e=>{
   const d=e.target.closest('[data-deco]');if(d){d.classList.remove('wiggle');void d.offsetWidth;d.classList.add('wiggle');toast('جرّب التطبيقات اللامعة ✨')}
 });
 $('#hb').onclick=()=>{if(!unlocked)unlock();else goHome()};
+let hbY=null;$('#hb').addEventListener('pointerdown',e=>hbY=e.clientY);$('#hb').addEventListener('pointerup',e=>{if(hbY!==null&&hbY-e.clientY>20){if(!unlocked)unlock();else goHome()}hbY=null});
+// swipe up from the bottom edge anywhere on the screen
+let edgeY=null;$('#screen').addEventListener('pointerdown',e=>{const r=$('#screen').getBoundingClientRect();edgeY=(r.bottom-e.clientY)<(56*r.height/852)?e.clientY:null},true);
+$('#screen').addEventListener('pointerup',e=>{if(edgeY!==null&&edgeY-e.clientY>40&&unlocked)goHome();edgeY=null},true);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&unlocked){if(stack.length>1)closeTop();else goHome()}});
+let hintCount=0;function showHomeHint(){if(hintCount>=3)return;hintCount++;const h=$('#hbhint');h.classList.add('on');clearTimeout(h._t);h._t=setTimeout(()=>h.classList.remove('on'),3200)}
 
 /* ---------- phone / call ---------- */
 $('#recents').innerHTML=[['نواف الصقر','جوال · مكالمة فائتة (٢)','قبل ٣ د',1],['الكاليسثنكس','جوال','أمس'],['الجوس بار','جوال','أمس'],['هايروكس','فيس تايم صوتي','الأحد'],['كروس فيت','جوال','السبت']]
@@ -656,7 +705,7 @@ function ringtone(){if(!AC)return;const notes=[[659,0],[880,.16],[988,.32],[1319
 function ringNow(){calledOnce=true;goHome();const c=$('#call');c.classList.remove('active');$('#callSub').textContent='جوال';$('#caps').innerHTML='';
   open('call');ringtone();clearInterval(ringTimer);ringTimer=setInterval(ringtone,2200);try{navigator.vibrate&&navigator.vibrate([400,250,400])}catch(e){}}
 // Captions = the head coach's own message (owner-supplied). Voice: generated narrator voice, placeholder until Nawaf records his own.
-const LINES=["أخيرًا رديت! معك نواف، المدرب الرئيسي في قاعة الأبطال.", "كرّست نفسي قبل التدريب لخوض جميع أقسام هذه الرياضة الأربعة: Dynamic، Static، Sets and Reps، وStreet Lifting.", "للتمكّن منها، والخوض في صعابها وعقباتها، ومعرفة أسرارها لنقلها لمجتمعي.", "وبحمد الله، جاءت ثمار هذا التكريس بفوزي بعدة بطولات محلية ودولية، في قطر والإمارات والكويت، بالمراكز الأولى.", "وبتوفيق من الله، أنا الوحيد في الخليج الذي فاز بالمركز الأول في أقسام الكاليسثنكس الأربعة في نفس السنة.", "والحين دورك. نشوفك في القاعة!"];const STARTS=[0.0, 4.79, 13.39, 18.99, 28.93, 38.03];
+const LINES=["هلا والله! أخيرًا رديت! معك نواف، المدرب الرئيسي في قاعة الأبطال.", "اسمع… قبل لا أدرّب أحد، حطّيت نفسي في أقسام الكاليسثنكس الأربعة كلها: Dynamic، Static، Sets and Reps، وStreet Lifting.", "تعبت عليها، ودخلت في صعوبتها وعقباتها، وعرفت أسرارها… عشان أنقلها لكم.", "والحمد لله، طلع التعب بفايدة: فزت ببطولات محلية ودولية، في قطر والإمارات والكويت، وكلها بالمركز الأول!", "وبتوفيق من الله، أنا الوحيد في الخليج اللي فاز بالمركز الأول في الأقسام الأربعة كلها، بنفس السنة!", "والحين جا دورك يا بطل! لا تطوّفها… نشوفك في القاعة!"];const STARTS=[0.07, 4.92, 14.21, 20.91, 30.07, 38.36];
 function showLine(i){let n=0;const t=LINES[i].replace('Dynamic، Static، Sets and Reps، وStreet Lifting','§');$('#caps').innerHTML='<small>رسالة المدرب<i>نسخ مباشر</i></small>'+t.split(/(§)/).map(p=>p==='§'?`<bdi dir="ltr" class="w" style="--i:${n++}">(Dynamic · Static · Sets &amp; Reps · Street Lifting)</bdi> `:p.split(' ').filter(Boolean).map(w=>`<span class="w" style="--i:${n++}">${w}</span> `).join('')).join('')}
 $('#accept').onclick=()=>{clearInterval(ringTimer);const run=++callRun;$('#call').classList.add('active');const v=$('#voice');v.currentTime=0;v.play().catch(()=>{});
   let cur=-1;const t0=Date.now();
@@ -705,13 +754,13 @@ renderList();
 document.addEventListener('click',e=>{const r=e.target.closest('[data-chat]');if(r)openChat(r.dataset.chat)});
 let chatRun=0;
 async function openChat(id){curChat=id;const c=chats[id];c.unread=0;renderList();if(stack[stack.length-1]==='chat')closeTop();
-  $('#cName').textContent=c.name+' ›';$('#cAv').style.backgroundImage=`url(${c.av})`;$('#msgs').innerHTML='';$('#sugg').innerHTML='';
+  $('#cName').textContent=c.name+' ›';$('#cAv').style.backgroundImage=`url(${c.av})`;$('#msgs').innerHTML='';$('#sugg').innerHTML='';prevWho=null;
   if(!stack.includes('messages'))open('messages');open('chat');const run=++chatRun;
-  const st=document.createElement('div');st.className='stamp';st.innerHTML='<b>iMessage</b><br>اليوم '+new Date().toLocaleTimeString(LOC,{hour:'numeric',minute:'2-digit'});$('#msgs').appendChild(st);
+  const st=document.createElement('div');st.className='stamp';st.innerHTML='<b>اليوم</b> '+new Date().toLocaleTimeString(LOC,{hour:'numeric',minute:'2-digit'});$('#msgs').appendChild(st);
   await sleep(300);await play(c,c.steps,run)}
 const add=el=>{$('#msgs').appendChild(el);$('#msgs').scrollTop=1e6;return el};
 const div=(cls,html)=>{const d=document.createElement('div');d.className=cls;d.innerHTML=html;return d};
-let lastWho=null;
+let lastWho=null,prevWho=null;
 async function play(c,steps,run){
   for(const s of steps){if(run!==chatRun)return;
     if(s.stamp){add(div('stamp',s.stamp));await sleep(400);continue}
@@ -725,22 +774,40 @@ async function play(c,steps,run){
     if(c.group&&s.who&&s.who!==lastWho)add(div('sender',s.who));lastWho=s.who;
     const ty=add(div('typing','<i></i><i></i><i></i>'));await sleep(s.t?Math.min(450+s.t.length*16,1500):800);ty.remove();if(run!==chatRun)return;
     if(s.img)add(div('bub img',`<img src="${s.img}" alt="">`));
-    else if(s.vid){const m=add(div('bub img',`<img src="${A('/assets/media/'+s.vid+'.webp')}" alt=""><span class="pl"><i>▶</i></span>`));m.onclick=()=>openViewer(s.vid)}
+    else if(s.vid){const m=add(div('bub img',`<img src="${A('/assets/media/'+s.vid+'.webp')}" alt=""><span class="pl"><i>▶</i></span>`));m.onclick=()=>openViewer(s.vid,'interviews')}
+    else if(c.group){const ini=(s.who||'ر').replace(/^(ال)/,'').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('');const row=div('brow'+(s.who===prevWho?' cont':''),`<span class="av">${ini}</span>`);row.appendChild(div('bub them',s.t));add(row)}
     else add(div('bub them',s.t));
+    prevWho=s.who;
     await sleep(320)}}
 
 /* ---------- photos & viewer ---------- */
-const VIDS=[["sessions-calisthenics-reel", "حصص", "لقطات من تمارين الكاليسثنكس في النادي", "0:06"], ["championships-highlights", "بطولات", "أبرز لحظات بطولة الكبار", "0:30"], ["interviews-members", "لقاءات", "لقاءات من داخل النادي", "0:53"], ["kids-first-skills", "الأطفال", "أول المهارات في برنامج الأطفال", "0:30"], ["community-open-night", "المجتمع", "ليلة تدريب مفتوحة مع مجتمع ريشيب", "0:30"], ["championships-kids-final", "بطولات", "بطولة الأطفال أمام الجمهور", "0:16"], ["sessions-bar-flow", "حصص", "حركات على البار فوق المراتب", "0:16"], ["community-tug-of-war", "المجتمع", "شد الحبل بين الأطفال والآباء", "0:15"], ["interviews-young-athletes", "لقاءات", "لقاء مع أبطالنا الصغار يوم البطولة", "0:18"]];
-const SHOTS=[['t-warrior','منطقة المحارب'],['t-rig','حيث يبدأ الأساس'],['t-juice','الجوس بار'],['t-strength','القوة'],['t-turf','العشب'],['t-chevron','هوية القاعة'],['t-functional','التحمّل'],['t-vanity','مرافق بفخامة وهدوء'],['t-lockers','غرف التبديل']];
-function renderPhotos(f='all'){const items=[];VIDS.forEach((v,i)=>{items.push(['v',v]);if(SHOTS[i])items.push(['p',SHOTS[i]])});
-  $('#pgrid').innerHTML=items.filter(([t])=>f==='all'||f===t).map(([t,x])=>t==='v'?`<button class="vd" data-l="${x[3]}" data-vid="${x[0]}" style="background-image:url(${A('/assets/media/'+x[0]+'.webp')})"></button>`:`<button data-shot="${x[0]}" data-cap="${x[1]}" style="background-image:url(${IMG(x[0])})"></button>`).join('')}
+const VIDS=[["sessions-calisthenics-reel", "sessions", "لقطات من تمارين الكاليسثنكس في النادي", "0:06"], ["sessions-bar-flow", "sessions", "حركات على البار فوق المراتب", "0:16"], ["sessions-pushup-class", "sessions", "حصة جماعية: تمارين الضغط", "0:08"], ["sessions-inverted-rows", "sessions", "حصة جماعية: سحب مقلوب", "0:08"], ["championships-highlights", "championships", "أبرز لحظات بطولة الكبار", "0:30"], ["championships-athletes-day", "championships", "يوم البطولة: الرياضيون أمام الحكام", "0:30"], ["championships-judges-clock", "championships", "تحدي الوقت في البطولة", "0:30"], ["championships-kids-final", "championships", "بطولة الأطفال أمام الجمهور", "0:16"], ["community-open-night", "community", "ليلة تدريب مفتوحة مع مجتمع ريشيب", "0:30"], ["community-open-gym", "community", "تدريب مفتوح للجميع", "0:29"], ["community-tug-of-war", "community", "شد الحبل بين الأطفال والآباء", "0:15"], ["community-kids-event", "community", "فعالية الأطفال: تحديات وفرحة", "0:30"], ["kids-first-skills", "kids", "أول المهارات في برنامج الأطفال", "0:30"], ["kids-one-two-three", "kids", "برنامج الأطفال خطوة بخطوة", "0:22"], ["kids-dead-hang", "kids", "تحدي التعلق للأطفال", "0:30"], ["kids-splits-with-coach", "kids", "تمارين المرونة مع المدرب", "0:17"], ["interviews-members", "interviews", "لقاءات من داخل النادي", "0:53"], ["interviews-young-athletes", "interviews", "لقاء مع أبطالنا الصغار يوم البطولة", "0:18"], ["interviews-parents", "interviews", "ضيوف البطولة: هل تنصح بهذه الرياضة؟", "1:00"], ["interviews-supporters", "interviews", "الجمهور: لو كنت لاعبًا؟", "0:25"]];
+const GROUPS={sessions:'حصص',championships:'بطولات',community:'المجتمع',kids:'الأطفال',interviews:'لقاءات'};
+const V=id=>VIDS.find(v=>v[0]===id);const poster=id=>A('/assets/media/'+id+'.webp');
+function sec(title,extra,cards){return `<div class="ph-sec"><div class="ph-sh"><b>${title}</b><span>${extra||''}<i class="cv"><svg class="sf" width="16" height="16"><use href="#s-chev"/></svg></i></span></div><div class="ph-row">${cards}</div></div>`}
+function renderPhotos(tab='col'){
+  $('#phTitle').textContent=tab==='col'?'المجموعات':'المكتبة';
+  document.querySelectorAll('[data-pt]').forEach(b=>b.classList.toggle('on',b.dataset.pt===tab));
+  if(tab==='lib'){$('#phScroll').innerHTML=`<div class="pgrid">${VIDS.map(v=>`<button class="vd" data-l="${v[3]}" data-vid="${v[0]}" data-list="all" style="background-image:url(${poster(v[0])})"></button>`).join('')}</div>`;return}
+  const feat=['championships-highlights','community-open-night','kids-first-skills','interviews-members'];
+  const mem=[['championships-athletes-day','يوم البطولة'],['community-kids-event','فعالية الأطفال'],['community-open-gym','تدريب مفتوح'],['interviews-young-athletes','أبطالنا الصغار']];
+  $('#phScroll').innerHTML=
+    sec('صور مميزة','',feat.map(id=>`<button class="ph-card big" data-vid="${id}" data-list="feat" style="background-image:url(${poster(id)})"><i class="play">▶ ${V(id)[3]}</i><span>${V(id)[2]}</span></button>`).join(''))+
+    sec('الألبومات المشتركة','<i class="act">النشاط</i>',Object.entries(GROUPS).map(([g,n])=>{const f=VIDS.find(v=>v[1]===g)[0];return `<button class="ph-card sm" data-vid="${f}" data-list="${g}" style="background-image:url(${poster(VIDS.filter(v=>v[1]===g)[g==='kids'?0:1][0])})"><em></em><span>${n}</span></button>`}).join(''))+
+    sec('ذكريات','',mem.map(([id,n])=>`<button class="ph-card sm" data-vid="${id}" data-list="mem" style="background-image:url(${poster(id)})"><span>${n}</span></button>`).join(''))+
+    sec('مثبّتة','',VIDS.filter(v=>v[1]==='sessions').map(v=>`<button class="ph-card sm" data-vid="${v[0]}" data-list="sessions" style="background-image:url(${poster(v[0])})"><span>${v[3]}</span></button>`).join(''))+
+    '<div style="height:110px"></div>';
+}
 renderPhotos();
-$('#pseg').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#pseg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderPhotos(b.dataset.f)};
-document.addEventListener('click',e=>{const v=e.target.closest('[data-vid]');if(v)openViewer(v.dataset.vid);const s=e.target.closest('[data-shot]');if(s){$('#lbImg').src=IMG(s.dataset.shot);$('#lbCap').textContent=s.dataset.cap;$('#lb').classList.add('open')}});
-$('#lbClose').onclick=()=>$('#lb').classList.remove('open');
-$('#feed').innerHTML=VIDS.map(([id,gp,c])=>`<div class="reel" data-id="${id}"><video playsinline muted loop preload="none" poster="${A('/assets/media/'+id+'.webp')}" data-p="/assets/media/${id}.mp4"></video><div class="cap"><b>${gp}</b>${c}</div><div class="pb"><i></i></div></div>`).join('');
+document.addEventListener('click',e=>{const t=e.target.closest('[data-pt]');if(t){renderPhotos(t.dataset.pt);return}
+  const v=e.target.closest('[data-vid]');if(v)openViewer(v.dataset.vid,v.dataset.list)});
 let obs=null,soundOn=false,seen=0;
-function openViewer(id){open('viewer');startFeed();const r=document.querySelector(`.reel[data-id="${id}"]`);r&&r.scrollIntoView()}
+function listFor(key){if(key==='feat')return ['championships-highlights','community-open-night','kids-first-skills','interviews-members'].map(V);
+  if(key==='mem')return ['championships-athletes-day','community-kids-event','community-open-gym','interviews-young-athletes'].map(V);
+  if(GROUPS[key])return VIDS.filter(v=>v[1]===key);return VIDS}
+function openViewer(id,key){stopFeed();const list=listFor(key);
+  $('#feed').innerHTML=list.map(([vid,g,c])=>`<div class="reel" data-id="${vid}"><video playsinline muted loop preload="none" poster="${poster(vid)}" data-p="/assets/media/${vid}.mp4"></video><div class="cap"><b>${GROUPS[g]}</b>${c}</div><div class="pb"><i></i></div></div>`).join('');
+  open('viewer');const r=document.querySelector(`.reel[data-id="${id}"]`);r&&r.scrollIntoView();startFeed()}
 function startFeed(){if(obs)return;obs=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target.querySelector('video');
   if(en.isIntersecting&&en.intersectionRatio>.6){(async()=>{if(!v.src)v.src=await blobURL(v.dataset.p);v.muted=!soundOn;v.play().catch(()=>{})})();if(++seen>=2)mark('people')}else v.pause()}),{root:$('#feed'),threshold:[.6]});
   document.querySelectorAll('.reel').forEach(r=>obs.observe(r))}

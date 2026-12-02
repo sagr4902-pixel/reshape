@@ -5,10 +5,11 @@ import { registerHref } from '@/content';
 import { LocaleSwitch } from './LocaleSwitch';
 
 const NAV = [
-  ['/programs', 'programs'],
-  ['/kids', 'kids'],
+  ['/about', 'about'],
+  ['/training', 'training'],
+  ['/community', 'community'],
+  ['/club', 'club'],
   ['/memberships', 'memberships'],
-  ['/contact', 'contact'],
 ] as const;
 
 export async function Header({ locale }: { locale: Locale }) {

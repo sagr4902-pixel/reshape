@@ -7,9 +7,11 @@ const SUCCESS = { ar: 'تم استلام اهتمامك بنجاح.', en: 'Your 
 
 for (const l of LOCALES) {
   test.describe(`customer journeys [${l}]`, () => {
-    test('A — adult athlete: home → calisthenics → memberships → a priced Dhahran package on the official store', async ({ page }) => {
+    test('A — adult athlete: home → training → calisthenics → memberships → a priced Dhahran package on the official store', async ({ page }) => {
       await page.goto(`/${l}`);
       await expect(page.locator('h1')).toBeVisible();
+      await page.getByTestId('door-training').click();
+      await expect(page).toHaveURL(new RegExp(`/${l}/training$`));
       await page.locator(`a[href="/${l}/programs/calisthenics"]`).first().click();
       await expect(page).toHaveURL(new RegExp(`/${l}/programs/calisthenics$`));
       await expect(page.getByTestId('membership-gym-3m')).toHaveAttribute('data-action', 'purchase');
@@ -75,23 +77,47 @@ for (const l of LOCALES) {
       expect((await leadByPhone(phone))[0]).toMatchObject({ program_id: 'football-performance', intent: 'membership-consultation' });
     });
 
-    test('E — the homepage is the official site: facade, the story in order, and the offer last', async ({ page }) => {
+    test('E — the home page is a short lobby: facade, four chapter doors, the coach record, clips, then the offer', async ({ page }) => {
       await page.goto(`/${l}`);
-      const facade = page.locator('.facade');
-      await expect(facade.locator('img').first()).toHaveAttribute('src', /\/assets\/design\/facade-/);
+      await expect(page.locator('.facade').locator('img').first()).toHaveAttribute('src', /\/assets\/design\/facade-/);
       await expect(page.locator('h1')).toHaveText(l === 'ar' ? 'هنا تبدأ قوّتك' : 'Your strength starts here');
       await expect(page.locator('.facade-note')).toContainText(l === 'ar' ? 'تصوّر مبدئي للنادي' : 'Concept visualization');
-      // sections in the order the owner asked for
       const ids = await page.locator('main h2').evaluateAll((hs) => hs.map((h) => h.id));
-      expect(ids).toEqual(['about-h', 'identity-h', 'sports-h', 'gallery-h', 'method-h', 'hybrid-h', 'zone-h', 'outcomes-h', 'coaches-h', 'team-h', 'beyond-h', 'juice-h', 'fac-h', 'schedule-h', 'offer-h']);
-      // real material (stories, coaches, titles, media, partners, timetable) is not invented: previews mark what is awaited
-      expect(await page.getByTestId('awaiting').count()).toBe(3); // titles, partners and timetable still awaited
-      await expect(page.getByTestId('coach-nawaf-alsaqr')).toContainText(l === 'ar' ? 'نواف الصقر' : 'Nawaf Al-Saqr');
-      await expect(page.locator('#stories .story')).toHaveCount(6);
-      // the hero button goes to the offer at the end of the page
+      expect(ids).toEqual(['doors-h', 'record-h', 'gallery-h', 'offer-h']);
+      for (const d of ['about', 'training', 'community', 'club']) await expect(page.getByTestId(`door-${d}`)).toHaveAttribute('href', `/${l}/${d}`);
       await page.getByTestId('hero-offer').click();
       await expect(page).toHaveURL(/#offer$/);
       await expect(page.locator('#offer')).toBeInViewport();
+    });
+
+    test('E2 — the four chapters: each opens on its own page, lists its sections, and leads to the next, ending at the offer', async ({ page }) => {
+      const chapters: [string, string[]][] = [
+        ['about', ['about-h', 'identity-h', 'coaches-h']],
+        ['training', ['sports-h', 'method-h', 'hybrid-h', 'zone-h']],
+        ['community', ['gallery-h', 'outcomes-h', 'team-h']],
+        ['club', ['juice-h', 'fac-h', 'beyond-h', 'schedule-h']],
+      ];
+      let awaiting = 0;
+      await page.goto(`/${l}`);
+      await page.getByTestId('door-about').click();
+      for (const [i, [id, sections]] of chapters.entries()) {
+        await expect(page).toHaveURL(new RegExp(`/${l}/${id}$`));
+        await expect(page.locator('h1')).toBeVisible();
+        expect(await page.locator('main h2').evaluateAll((hs) => hs.map((h) => h.id).filter(Boolean))).toEqual(sections);
+        // the jump links in the opening point at this page's sections
+        expect(await page.locator('.chapter-jump').evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(sections.map((x) => `#${x}`));
+        awaiting += await page.getByTestId('awaiting').count();
+        const next = page.getByTestId('chapter-next');
+        await expect(next).toHaveAttribute('href', i < chapters.length - 1 ? `/${l}/${chapters[i + 1][0]}` : `/${l}#offer`);
+        await next.click();
+      }
+      await expect(page).toHaveURL(new RegExp(`/${l}#offer$`));
+      // real material (titles, partners, timetable) is not invented: previews mark what is still awaited
+      expect(awaiting).toBe(3);
+      await page.goto(`/${l}/about`);
+      await expect(page.getByTestId('coach-nawaf-alsaqr')).toContainText(l === 'ar' ? 'نواف الصقر' : 'Nawaf Al-Saqr');
+      await page.goto(`/${l}/community`);
+      await expect(page.locator('#stories .story')).toHaveCount(6);
     });
 
     test('F — the offer: real name, running countdown, and the subscribe button goes to the official store', async ({ page }) => {

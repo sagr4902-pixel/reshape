@@ -7,6 +7,10 @@ export type L = (typeof LOCALES)[number];
 
 export const ROUTES = [
   '',
+  '/about',
+  '/training',
+  '/community',
+  '/club',
   '/programs',
   '/programs/calisthenics',
   '/programs/hybrid-endurance',

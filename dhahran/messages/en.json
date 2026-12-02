@@ -16,7 +16,11 @@
     "main": "Main navigation",
     "switchLabel": "العربية",
     "switchAria": "التحويل إلى العربية",
-    "logoAlt": "RESHAPE — home"
+    "logoAlt": "RESHAPE — home",
+    "about": "About",
+    "training": "Training",
+    "community": "Community",
+    "club": "The club"
   },
   "common": {
     "conceptNote": "Concept visualization — details may change before opening.",
@@ -631,5 +635,62 @@
     "retry": "Try again",
     "home": "Back to home",
     "loading": "Loading…"
+  },
+  "chapters": {
+    "progress": "RESHAPE chapters",
+    "inThisChapter": "In this chapter",
+    "next": "Next chapter",
+    "finale": "The last step",
+    "enter": "Enter",
+    "about": {
+      "nav": "About",
+      "title": "About us",
+      "sub": "More than a gym: an identity, an athletic mindset, and a champion coach beside you.",
+      "teaser": "Identity, philosophy and the coach"
+    },
+    "training": {
+      "nav": "Training",
+      "title": "Training",
+      "sub": "Choose your sport and leave the plan to us. You will never be lost.",
+      "teaser": "Sports, your plan, and hybrid"
+    },
+    "community": {
+      "nav": "Community",
+      "title": "Our community",
+      "sub": "Live moments, real stories, and a team that competes.",
+      "teaser": "Clips, stories and titles"
+    },
+    "club": {
+      "nav": "The club",
+      "title": "The club",
+      "sub": "A sports juice bar, fine facilities, and a whole system around your training.",
+      "teaser": "Juice bar, facilities and classes"
+    },
+    "lobby": {
+      "eyebrow": "Discover RESHAPE",
+      "title": "Four chapters. Choose where to start."
+    },
+    "record": {
+      "title": "Head coach Nawaf Al-Saqr — in numbers",
+      "more": "Meet the coach",
+      "items": {
+        "gulf": {
+          "n": "2021",
+          "l": "Gulf calisthenics champion"
+        },
+        "talent": {
+          "n": "1 / 11,000",
+          "l": "Best talent in Saudi Arabia, 2019"
+        },
+        "years": {
+          "n": "6+",
+          "l": "Years competing in championships"
+        },
+        "four": {
+          "n": "4 / 4",
+          "l": "All four calisthenics categories — first place in one year"
+        }
+      }
+    }
   }
 }

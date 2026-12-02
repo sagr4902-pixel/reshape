@@ -9,6 +9,10 @@ export async function Footer({ locale }: { locale: Locale }) {
   const n = await getTranslations({ locale, namespace: 'nav' });
   const c = await getTranslations({ locale, namespace: 'contact' });
   const links = [
+    ['/about', n('about')],
+    ['/training', n('training')],
+    ['/community', n('community')],
+    ['/club', n('club')],
     ['/programs', n('programs')],
     ['/kids', n('kids')],
     ['/football-performance', locale === 'ar' ? 'أداء لاعبي كرة القدم' : 'Football performance'],

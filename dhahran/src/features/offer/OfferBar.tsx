@@ -7,7 +7,7 @@ import { splitTime, useTimeLeft } from './Countdown';
  * Slim bar that follows the reader down the page with the time left, until the
  * offer section itself comes into view. Gone once the offer has ended.
  */
-export function OfferBar({ endsAt, title, cta, dayLabel }: { endsAt: string; title: string; cta: string; dayLabel: string }) {
+export function OfferBar({ endsAt, title, cta, dayLabel, href = '#offer' }: { endsAt: string; title: string; cta: string; dayLabel: string; href?: string }) {
   const left = useTimeLeft(endsAt);
   const [show, setShow] = useState(false);
   useEffect(() => {
@@ -15,7 +15,8 @@ export function OfferBar({ endsAt, title, cta, dayLabel }: { endsAt: string; tit
     const update = () => {
       raf = 0;
       const offer = document.getElementById('offer');
-      setShow(window.scrollY > 480 && !!offer && offer.getBoundingClientRect().top > window.innerHeight);
+      // on pages without the offer section, show it once the reader is past the opening
+      setShow(window.scrollY > 480 && (!offer || offer.getBoundingClientRect().top > window.innerHeight));
     };
     const onScroll = () => {
       if (!raf) raf = window.requestAnimationFrame(update);
@@ -44,7 +45,7 @@ export function OfferBar({ endsAt, title, cta, dayLabel }: { endsAt: string; tit
           </bdi>
         </span>
       </p>
-      <a href="#offer" className="btn btn-primary offer-bar-cta" tabIndex={show ? 0 : -1}>
+      <a href={href} className="btn btn-primary offer-bar-cta" tabIndex={show ? 0 : -1}>
         {cta}
       </a>
     </div>

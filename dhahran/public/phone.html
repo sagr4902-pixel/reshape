@@ -35,6 +35,9 @@ body.nocap{padding-bottom:0}
 .full .island{top:max(11px,env(safe-area-inset-top))}
 .status{position:absolute;top:0;inset-inline:0;height:54px;display:flex;justify-content:space-between;align-items:center;padding:4px 34px 0 34px;font-weight:600;font-size:1.02rem;z-index:99;pointer-events:none;color:var(--ink);transition:color .3s}
 .screen.light .status{color:#fff}
+.crumb{position:absolute;top:13px;inset-inline-start:16px;z-index:102;display:none;align-items:center;gap:3px;background:rgba(255,255,255,.94);color:#0a84ff;font-size:.86rem;font-weight:700;padding:6px 12px 6px 10px;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,.18);animation:pop .35s cubic-bezier(.3,1.5,.5,1) both}
+.crumb.on{display:flex}
+.screen.crumbs #sbTime{visibility:hidden}
 .status .ic{display:flex;gap:6px;align-items:center;direction:ltr}
 .status svg{display:block}
 .full .status{display:none}
@@ -109,13 +112,69 @@ body.nocap{padding-bottom:0}
 .homebar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:140px;height:5px;border-radius:3px;background:#000;z-index:98;pointer-events:none;transition:background .3s}
 .screen.light .homebar{background:#fff}
 .hb-hit{position:absolute;bottom:0;left:0;right:0;height:34px;z-index:99;touch-action:none}
-.hbhint{position:absolute;bottom:22px;left:50%;transform:translate(-50%,8px);z-index:99;pointer-events:none;background:rgba(20,20,22,.82);color:#fff;font-size:.78rem;padding:7px 13px;border-radius:14px;white-space:nowrap;opacity:0;transition:.35s;backdrop-filter:blur(10px)}
+.hbhint{display:none;position:absolute;bottom:22px;left:50%;transform:translate(-50%,8px);z-index:99;pointer-events:none;background:rgba(20,20,22,.82);color:#fff;font-size:.78rem;padding:7px 13px;border-radius:14px;white-space:nowrap;opacity:0;transition:.35s;backdrop-filter:blur(10px)}
 .hbhint.on{opacity:1;transform:translate(-50%,0);animation:hbb 1.3s ease-in-out infinite}
 @keyframes hbb{50%{transform:translate(-50%,-4px)}}
 /* ---------- banner & toast ---------- */
 .banner{position:absolute;top:56px;inset-inline:10px;z-index:97;transform:translateY(calc(-100% - 90px));transition:transform .55s cubic-bezier(.2,.9,.2,1.1)}
 .banner.show{transform:none}
 .banner .notif{animation:none}
+/* ---------- instagram ---------- */
+#instagram{background:#fff}
+.ig-top{display:flex;justify-content:space-between;align-items:center;padding:58px 18px 8px}
+.ig-top b{font-size:1.3rem;direction:ltr}
+.ig-prof{display:flex;gap:16px;align-items:center;padding:8px 16px}
+.ig-av{width:86px;height:86px;border-radius:50%;padding:3px;background:conic-gradient(#fdd243,#fd8a33,#f6075f,#c41aa5,#8a3bd1,#fdd243);flex:none}
+.ig-av i{display:block;width:100%;height:100%;border-radius:50%;border:3px solid #fff;background:#ec572e url(/assets/brand/reshape-mark.png) center/58% no-repeat}
+.ig-name b{display:block;font-size:1rem}.ig-name span{display:block;font-size:.86rem;color:#3a3a3c;line-height:1.5}
+.ig-btns{display:flex;gap:6px;padding:12px 16px}
+.ig-btns a{flex:1;text-align:center;background:#efefef;border-radius:9px;padding:8px;font-size:.88rem;font-weight:600;color:#000;text-decoration:none}
+.ig-btns a.f{background:#0095f6;color:#fff}
+.ig-hl{display:flex;gap:14px;overflow-x:auto;padding:6px 16px 12px;scrollbar-width:none}
+.ig-hl button{flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:.74rem}
+.ig-hl i{width:64px;height:64px;border-radius:50%;background:#ddd center/cover;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #d1d1d6}
+.ig-tabs{display:flex;border-top:.5px solid #dbdbdb}
+.ig-tabs i{flex:1;display:grid;place-items:center;padding:10px;color:#8e8e8e}
+.ig-tabs i.on{color:#000;box-shadow:inset 0 -1.5px 0 #000}
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.ig-grid button{aspect-ratio:4/5;background:#ddd center/cover;position:relative}
+.ig-grid button::after{content:"";position:absolute;top:6px;left:6px;width:14px;height:14px;background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect x=%272%27 y=%276.5%27 width=%2713.5%27 height=%2711%27 rx=%272.6%27/%3E%3Cpath d=%27M17 10.6l3.6-2.5c.6-.4 1.4 0 1.4.8v6.2c0 .8-.8 1.2-1.4.8L17 13.4z%27/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 1px 2px #000)}
+.ig-more{display:block;text-align:center;padding:16px 16px 40px;color:#0095f6;font-weight:600;font-size:.9rem;text-decoration:none}
+/* ---------- whatsapp ---------- */
+#whatsapp,#wachat{background:#fff}
+.wa-note{margin:0 18px 6px;font-size:.78rem;color:#25a244}
+#waList .li time{color:#25d366;font-weight:600}
+#waList .li .wbadge{position:absolute;inset-inline-end:14px;bottom:12px;min-width:20px;height:20px;border-radius:10px;background:#25d366;color:#fff;font-size:.7rem;font-weight:700;display:grid;place-items:center;padding:0 6px}
+.wa-head{display:flex;align-items:center;gap:8px;padding:52px 10px 8px;background:rgba(248,248,248,.96);border-bottom:.5px solid var(--sep)}
+.wa-bk{color:#0a84ff;display:grid;place-items:center}
+.wa-av{width:38px;height:38px;border-radius:50%;background:#ccc center/cover;flex:none}
+.wa-who{flex:1;min-width:0}.wa-who b{display:block;font-size:.98rem}.wa-who span{font-size:.72rem;color:#8e8e93}
+.wa-ic{display:flex;gap:16px;color:#0a84ff;padding:0 6px}
+.wa-msgs{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:5px;background:#efe7de;background-image:radial-gradient(rgba(140,110,80,.09) 1.2px,transparent 1.4px),radial-gradient(rgba(140,110,80,.06) 1px,transparent 1.2px);background-size:22px 22px,13px 13px;background-position:0 0,7px 9px}
+.wb{max-width:78%;padding:6px 9px 4px;border-radius:12px;font-size:.98rem;line-height:1.45;box-shadow:0 1px .5px rgba(0,0,0,.13);animation:bub .3s cubic-bezier(.2,.9,.3,1.25) both;position:relative}
+.wb.them{background:#fff;align-self:flex-start;border-start-start-radius:3px}
+.wb.me{background:#d9fdd3;align-self:flex-end;border-start-end-radius:3px}
+.wb time{float:left;font-size:.66rem;color:#8a8a8e;margin:6px 8px 0 0;display:flex;gap:3px;align-items:center}
+.wb.me time b{color:#34b7f1;font-weight:700;letter-spacing:-3px}
+.wb.pic{padding:3px}
+.wb.pic img{display:block;width:220px;max-height:290px;object-fit:cover;border-radius:9px}
+.wb.pic time{position:absolute;bottom:8px;left:10px;color:#fff;text-shadow:0 1px 3px #000;margin:0}
+.wb.vn{display:flex;align-items:center;gap:9px;width:250px;padding:7px 9px}
+.wb.vn .vav{position:relative;width:42px;height:42px;border-radius:50%;background:#ccc center/cover;flex:none}
+.wb.vn .vav::after{content:"";position:absolute;bottom:-2px;left:-3px;width:16px;height:16px;border-radius:50%;background:#34b7f1 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27white%27%3E%3Crect x=%279%27 y=%273%27 width=%276%27 height=%2711%27 rx=%273%27/%3E%3Cpath d=%27M6 11a6 6 0 0 0 12 0%27 stroke=%27white%27 stroke-width=%272%27 fill=%27none%27/%3E%3C/svg%3E") center/70% no-repeat;border:1.5px solid #fff}
+.wb.vn .pp{width:30px;height:30px;display:grid;place-items:center;color:#8a8a8e;flex:none}
+.wb.vn .wave{flex:1;display:flex;align-items:center;gap:2px;height:30px}
+.wb.vn .wave i{flex:1;background:#b8bdc2;border-radius:2px;min-height:3px}
+.wb.vn .wave i.on{background:#34b7f1}
+.wb.vn small{position:absolute;bottom:3px;inset-inline-start:62px;font-size:.66rem;color:#8a8a8e}
+.wb.vn time{position:absolute;bottom:3px;left:9px;margin:0}
+.wtyping{align-self:flex-start;background:#fff;border-radius:12px;padding:10px 13px;display:flex;gap:4px;box-shadow:0 1px .5px rgba(0,0,0,.13)}
+.wtyping i{width:7px;height:7px;border-radius:50%;background:#9b9ba0;animation:dot 1.2s infinite}.wtyping i:nth-child(2){animation-delay:.15s}.wtyping i:nth-child(3){animation-delay:.3s}
+.wa-sugg{display:flex;flex-wrap:wrap;gap:7px;padding:0 10px;background:#efe7de}
+.wa-sugg:not(:empty){padding:8px 10px}
+.wa-sugg button{background:#fff;color:#128c7e;border:1px solid #c9e9dd;border-radius:18px;padding:8px 14px;font-size:.92rem;font-weight:600;animation:bub .3s both}
+.wa-in{display:flex;align-items:center;gap:10px;padding:8px 12px 32px;background:#f6f6f6;border-top:.5px solid var(--sep);color:#0a84ff}
+.wa-in span{flex:1;height:34px;border-radius:18px;background:#fff;border:.5px solid #d8d8dc}
 /* ---------- guide ---------- */
 .live{position:absolute;top:9px;left:50%;transform:translate(-50%,-90px);width:372px;max-width:calc(100% - 16px);min-height:56px;border-radius:30px;background:#000;color:#fff;z-index:101;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 10px;transition:transform .55s cubic-bezier(.3,1.25,.4,1);box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .guided .live{transform:translate(-50%,0)}
@@ -184,7 +243,7 @@ body.nocap{padding-bottom:0}
 .brow.cont .av{visibility:hidden}
 .bub.me{background:#1a8cff;color:#fff;align-self:flex-end;border-end-end-radius:6px}
 .bub.img{padding:0;background:none;overflow:hidden;border-radius:18px;cursor:pointer;position:relative}
-.bub.img img{display:block;width:220px}
+.bub.img img{display:block;width:220px;max-height:300px;object-fit:cover}
 .bub.img .pl{position:absolute;inset:0;display:grid;place-items:center}
 .bub.img .pl i{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;color:#000;font-style:normal;font-size:1.2rem;padding-inline-start:4px}
 .sender{font-size:.72rem;color:var(--gray);margin:10px 0 2px;margin-inline-start:52px;align-self:flex-start}
@@ -213,6 +272,7 @@ body.nocap{padding-bottom:0}
 #call.active .c-top h3{font-size:1.9rem}
 .caps{position:absolute!important;inset-inline:16px;bottom:262px;font-size:1.02rem;line-height:1.75;text-align:start;display:none;background:rgba(255,255,255,.13);border:.5px solid rgba(255,255,255,.3);border-radius:24px;padding:14px 18px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
 #call.active .caps{display:block}
+#call.active .caps:empty{display:none}
 .caps small{display:block;font-size:.95rem;font-weight:600;opacity:1;margin-bottom:2px}.caps small i{font-style:normal;font-weight:400;opacity:.6;font-size:.78rem;margin-inline-start:6px}
 .caps .w{opacity:0;display:inline-block;animation:wordin .45s forwards;animation-delay:calc(var(--i)*60ms)}
 @keyframes wordin{from{opacity:0;transform:translateY(6px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
@@ -402,6 +462,7 @@ body.nocap{padding-bottom:0}
   <i class="btn-side" style="right:-3px;top:262px;height:96px"></i>
   <div class="screen" id="screen">
     <div class="island" id="island"><span>📞</span><span id="islandT">0:00</span></div>
+    <button class="crumb" id="crumb"><svg class="sf" width="14" height="14"><use href="#s-back"/></svg>الرئيسية</button>
     <div class="status"><span id="sbTime">9:41</span><span class="ic">
       <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
       <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><path d="M8.5 2.4c2.4 0 4.6.9 6.2 2.5l1.2-1.2A10.3 10.3 0 0 0 8.5.7 10.3 10.3 0 0 0 1.1 3.7l1.2 1.2a8.7 8.7 0 0 1 6.2-2.5zm0 3.4c1.5 0 2.8.6 3.8 1.5l1.2-1.2a7 7 0 0 0-10 0l1.2 1.2a5.4 5.4 0 0 1 3.8-1.5zm0 3.3c.6 0 1.1.2 1.5.6L8.5 11.2 7 9.7c.4-.4.9-.6 1.5-.6z"/></svg>
@@ -461,6 +522,34 @@ body.nocap{padding-bottom:0}
       <div class="ph-head"><h2 id="phTitle">المجموعات</h2><span class="ph-btns"><i><svg class="sf" width="20" height="20"><use href="#s-more"/></svg></i><i class="me"></i></span></div>
       <div class="scroll" id="phScroll"></div>
       <div class="ph-tabs"><div class="pill"><button data-pt="lib"><svg class="sf" width="22" height="22"><use href="#s-photos"/></svg>المكتبة</button><button data-pt="col" class="on"><svg class="sf" width="22" height="22"><use href="#s-albums"/></svg>المجموعات</button></div><i class="sr"><svg class="sf" width="22" height="22"><use href="#s-search"/></svg></i></div>
+    </div>
+
+    <!-- INSTAGRAM -->
+    <div class="view win" id="instagram">
+      <div class="ig-top"><b>reshape.sa</b><span><svg class="sf" width="24" height="24"><use href="#s-more"/></svg></span></div>
+      <div class="scroll">
+        <div class="ig-prof"><div class="ig-av"><i></i></div><div class="ig-name"><b>RESHAPE · ريشيب</b><span>قاعة الأبطال · الظهران</span><span dir="ltr">Re.Build · Re.Create · Reshape your lifestyle</span></div></div>
+        <div class="ig-btns"><a class="f" href="https://www.instagram.com/reshape.sa/" target="_blank" rel="noopener">متابعة</a><a href="https://www.instagram.com/reshape.sa/" target="_blank" rel="noopener">فتح الحساب في إنستقرام</a></div>
+        <div class="ig-hl" id="igHl"></div>
+        <div class="ig-tabs"><i class="on"><svg class="sf" width="22" height="22"><use href="#s-keypad"/></svg></i><i><svg class="sf" width="22" height="22"><use href="#s-video"/></svg></i></div>
+        <div class="ig-grid" id="igGrid"></div>
+        <a class="ig-more" href="https://www.instagram.com/reshape.sa/" target="_blank" rel="noopener">شوف كل المنشورات في إنستقرام ›</a>
+      </div>
+    </div>
+
+    <!-- WHATSAPP -->
+    <div class="view win" id="whatsapp">
+      <div class="nav"><span style="color:#0a84ff">تعديل</span><span style="color:#0a84ff"><svg class="sf" width="22" height="22"><use href="#s-camera"/></svg></span></div>
+      <h2 class="large">الدردشات</h2>
+      <div class="sbar"><svg class="sf" width="15" height="15"><use href="#s-search"/></svg> اسأل Meta AI أو ابحث</div>
+      <p class="wa-note">تجارب حقيقية من لقاءات أعضائنا وضيوف البطولة 🎤</p>
+      <div class="scroll"><div class="list plain" id="waList" style="margin:0"></div></div>
+    </div>
+    <div class="view win" id="wachat">
+      <div class="wa-head"><button data-back class="wa-bk"><svg class="sf" width="24" height="24"><use href="#s-back"/></svg></button><i class="wa-av" id="waAv"></i><div class="wa-who"><b id="waName"></b><span>من لقاءات ريشيب</span></div><span class="wa-ic"><svg class="sf" width="22" height="22"><use href="#s-video"/></svg><svg class="sf" width="20" height="20"><use href="#s-bubble"/></svg></span></div>
+      <div class="wa-msgs" id="waMsgs"></div>
+      <div class="wa-sugg" id="waSugg"></div>
+      <div class="wa-in"><i><svg class="sf" width="22" height="22"><use href="#s-plus"/></svg></i><span></span><i><svg class="sf" width="22" height="22"><use href="#s-camera"/></svg></i><i><svg class="sf" width="22" height="22"><use href="#s-mic"/></svg></i></div>
     </div>
 
     <!-- VIEWER -->
@@ -569,7 +658,7 @@ const $=s=>document.querySelector(s);
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const LOC='ar-SA-u-ca-gregory-nu-arab';
-$('#voice').src='/assets/media/coach-call.mp3';
+$('#voice').src='/assets/media/coach-call-v2.mp3';$('#voice').preload='auto';
 
 /* ---------- fit device ---------- */
 function fit(){const capH=innerHeight>720?40:0;document.body.classList.toggle('nocap',!capH);const s=Math.min(1,(innerHeight-24-capH)/880,(innerWidth-20)/421);$('#device').style.transform=`scale(${s})`;$('#device').style.margin=`${(880*s-880)/2}px ${(421*s-421)/2}px`}
@@ -597,21 +686,19 @@ const ICON={
  maps:()=>`<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#f4efe4"/><path d="M0 40 60 22v14L0 54z" fill="#d6ecc3"/><path d="M38 0h9L22 60h-9z" fill="#fcd96b"/><path d="M0 18 60 38" stroke="#fff" stroke-width="5"/><circle cx="44" cy="40" r="7" fill="#0a84ff" stroke="#fff" stroke-width="2.5"/><path d="M41 42.5 44 35.5l3 7-3-1.5z" fill="#fff"/></svg>`,
  health:()=>`<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#fff"/><path d="M42 26c-4.5-3-7.5-6.4-7.5-10 0-2.5 2-4.5 4.3-4.5 1.4 0 2.6.7 3.2 1.8.6-1.1 1.8-1.8 3.2-1.8 2.3 0 4.3 2 4.3 4.5 0 3.6-3 7-7.5 10z" fill="#ff2d55" transform="translate(-3 4) scale(1.12)"/></svg>`,
  wallet:()=>`<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#000"/><rect x="9" y="12" width="42" height="30" rx="4" fill="#d7d7d9"/><rect x="9" y="17" width="42" height="30" rx="4" fill="#29a7f0"/><rect x="9" y="22" width="42" height="30" rx="4" fill="#ffb52e"/><rect x="9" y="27" width="42" height="30" rx="4" fill="#ff5f4c"/><path d="M9 38h14c2 0 3 3 7 3s5-3 7-3h14v14H9z" fill="#1c1c1e"/></svg>`,
+ instagram:()=>`<svg viewBox="0 0 60 60"><defs><radialGradient id="gig" cx=".25" cy="1.05" r="1.2"><stop offset="0" stop-color="#fdd243"/><stop offset=".25" stop-color="#fd8a33"/><stop offset=".55" stop-color="#f6075f"/><stop offset=".85" stop-color="#c41aa5"/><stop offset="1" stop-color="#8a3bd1"/></radialGradient></defs><rect width="60" height="60" fill="url(#gig)"/><rect x="14" y="14" width="32" height="32" rx="10" fill="none" stroke="#fff" stroke-width="3.6"/><circle cx="30" cy="30" r="7.6" fill="none" stroke="#fff" stroke-width="3.6"/><circle cx="39.6" cy="20.4" r="2.3" fill="#fff"/></svg>`,
+ whatsapp:()=>`<svg viewBox="0 0 60 60">${g('gwa','#5ef87a','#1fb84c')}<rect width="60" height="60" fill="url(#gwa)"/><path d="M30 12.5a17.5 17.5 0 0 0-15.1 26.3L12.5 47.5l9-2.4A17.5 17.5 0 1 0 30 12.5z" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/><path d="M23.6 21.6c.5-.4 1.2-.3 1.6.2l2 3c.3.5.3 1.2-.1 1.6l-1.1 1.1c1 2.2 2.6 3.8 4.8 4.8l1.1-1.1c.4-.4 1.1-.5 1.6-.1l3 2c.5.4.6 1.1.2 1.6l-1 1.3c-.8 1-2.1 1.4-3.3 1-5.4-1.6-9.4-5.6-11-11-.4-1.2 0-2.5 1-3.3z" fill="#fff"/></svg>`,
  settings:()=>`<svg viewBox="0 0 60 60">${g('gt','#9d9da3','#68686e')}<rect width="60" height="60" fill="url(#gt)"/><circle cx="30" cy="30" r="17" fill="none" stroke="#3f3f44" stroke-width="7" stroke-dasharray="4.2 2.5"/><circle cx="30" cy="30" r="14" fill="#c7c7cc"/><circle cx="30" cy="30" r="10" fill="#8e8e93"/><g stroke="#c7c7cc" stroke-width="2.4">${[0,60,120].map(r=>`<line x1="30" y1="21" x2="30" y2="39" transform="rotate(${r} 30 30)"/>`).join('')}</g><circle cx="30" cy="30" r="4" fill="#5b5b60"/></svg>`,
 };
 // Arabic iOS names; `open` = an app that is part of the story, otherwise it only wiggles.
-const APPS=[
- ['facetime','فيس تايم'],['calendar','التقويم','calendar'],['photos','الصور','photos'],['camera','الكاميرا'],
- ['mail','البريد'],['notes','الملاحظات','notes'],['reminders','التذكيرات'],['clock','الساعة','clock'],
- ['weather','الطقس'],['fitness','اللياقة','fitness'],['podcasts','بودكاست'],['wallet','المحفظة'],
- ['maps','الخرائط'],['health','الصحة'],['settings','الإعدادات'],['safari','سفاري','safari'],
-];
-const DOCK=[['phone','الهاتف','phone'],['safari','سفاري','safari'],['messages','الرسائل','messages'],['music','الموسيقى']];
+const APPS=[['calendar','التقويم','calendar'],['photos','الصور','photos'],['notes','الملاحظات','notes'],['clock','الساعة','clock'],
+ ['whatsapp','واتساب','whatsapp'],['instagram','إنستقرام','instagram'],['fitness','اللياقة','fitness']];
+const DOCK=[['phone','الهاتف','phone'],['safari','سفاري','safari'],['messages','الرسائل','messages']];
 const appHTML=([k,l,o])=>`<button class="app" ${o?`data-open="${o}"`:'data-deco'} id="app-${k}${o&&k==='safari'?'':''}"><span class="ico">${ICON[k]()}</span><span>${l}</span></button>`;
 $('#grid').innerHTML=APPS.filter(a=>a[0]!=='safari'||true).slice(0,16).map(appHTML).join('');
 $('#dock').innerHTML=DOCK.map(appHTML).join('');
 function badge(sel,n){const a=document.querySelector(sel);if(!a)return;a.querySelector('.badge')?.remove();if(n)a.insertAdjacentHTML('afterbegin',`<span class="badge">${ar(n)}</span>`)}
-const BADGES={phone:2,messages:5,photos:4,notes:5,calendar:1,clock:1,safari:1};
+const BADGES={phone:1,messages:4,whatsapp:5,instagram:1,photos:4,notes:5,calendar:1,clock:1,safari:1};
 document.querySelectorAll('[data-open]').forEach(a=>{if(a.classList.contains('app'))a.classList.add('hot')});
 Object.entries(BADGES).forEach(([k,n])=>document.querySelectorAll(`.app[data-open="${k}"]`).forEach(a=>badge('#'+(a.closest('#dock')?'dock':'grid')+` [data-open="${k}"]`,n)));badge('#grid [data-open="fitness"]',4);
 document.querySelectorAll('.app.hot').forEach((a,i)=>a.style.setProperty('--d',(i*.55)+'s'));
@@ -642,7 +729,7 @@ const notif=(k,title,txt,tm='الآن',face)=>`<div class="notif">${face?`<span 
 function banner(html,onTap){const b=$('#banner');b.innerHTML=html;b.onclick=()=>{b.classList.remove('show');onTap&&onTap()};b.classList.add('show');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('show'),5500)}
 
 /* ---------- journey (Fitness rings) ---------- */
-const RINGS=[['coach','المدرب','رد على مكالمة نواف','#fa114f','phone'],['base','الأساس','افتح محادثة الكاليسثنكس','#a6ff00','messages'],['people','المجتمع','شاهد مقاطع المجتمع','#00f0ff','photos'],['offer','العرض','افتح التقويم أو الساعة','#ff9f0a','calendar']];
+const RINGS=[['coach','المدرب','اتصل على نواف واسمع رسالته','#fa114f','phone'],['base','الأساس','افتح محادثة الكاليسثنكس','#a6ff00','messages'],['people','المجتمع','اسمع تجارب أعضائنا في واتساب','#00f0ff','whatsapp'],['offer','العرض','افتح التقويم أو الساعة','#ff9f0a','calendar']];
 const done=new Set();
 function drawRings(){
   $('#rings').innerHTML=RINGS.map(([k,,,c],i)=>{const r=44-i*10.5,L=2*Math.PI*r;return `<circle cx="50" cy="50" r="${r}" stroke="${c}" stroke-opacity=".22" stroke-width="8.5"/><circle cx="50" cy="50" r="${r}" stroke="${c}" stroke-width="8.5" stroke-dasharray="${L}" stroke-dashoffset="${done.has(k)?0:L*.97}" transform="rotate(-90 50 50)"/>`}).join('');
@@ -660,7 +747,7 @@ let unlocked=false,AC=null;
 function unlock(){if(unlocked)return;unlocked=true;$('#lock').classList.add('gone');setStatus();
   try{AC=new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}
   const v=$('#voice');v.muted=true;v.play().then(()=>{v.pause();v.currentTime=0;v.muted=false}).catch(()=>{v.muted=false}); // unlock audio on iOS
-  setTimeout(()=>{if(!calledOnce&&!stack.length)ringNow()},2600)}
+}
 let y0=null;
 $('#lock').addEventListener('pointerdown',e=>y0=e.clientY);
 $('#lock').addEventListener('pointerup',e=>{if(y0!==null&&(y0-e.clientY>30||Math.abs(y0-e.clientY)<8))unlock();y0=null});
@@ -668,7 +755,7 @@ $('#lock').addEventListener('pointerup',e=>{if(y0!==null&&(y0-e.clientY>30||Math
 /* ---------- windows ---------- */
 const DARK=new Set(['call','viewer','clock','fitness']);
 let stack=[];
-function setStatus(){const top=stack[stack.length-1];$('#screen').classList.toggle('light',!unlocked||DARK.has(top))}
+function setStatus(){const top=stack[stack.length-1];$('#screen').classList.toggle('light',!unlocked||DARK.has(top));const cr=unlocked&&stack.length&&!stack.includes('call');$('#crumb').classList.toggle('on',!!cr);$('#screen').classList.toggle('crumbs',!!cr)}
 function open(id){
   if(BADGES[id]){BADGES[id]=0;document.querySelectorAll(`.app[data-open="${id}"]`).forEach(a=>{a.querySelector('.badge')?.remove();a.classList.remove('hot')})}lastAct=Date.now();
   if(id==='phone')badge('#dock [data-open="phone"]',0);
@@ -679,7 +766,7 @@ function open(id){
   $('#'+id).classList.add('open');$('#home').classList.add('dim');stack.push(id);setStatus();if(id!=='call'&&stack.length===1)setTimeout(showHomeHint,900);
 }
 function closeTop(){const id=stack.pop();if(!id)return;$('#'+id).classList.remove('open');
-  if(id==='viewer')stopFeed();if(id==='chat')chatRun++;
+  if(id==='viewer')stopFeed();if(id==='chat')chatRun++;if(id==='wachat'){waRun++;vnA.pause();if(vnBtn)vnBtn.innerHTML=PLAY}
   if(!stack.length)$('#home').classList.remove('dim');setStatus()}
 function goHome(){if(stack.includes('call'))return;while(stack.length)closeTop()}
 document.addEventListener('click',e=>{
@@ -688,6 +775,7 @@ document.addEventListener('click',e=>{
   const d=e.target.closest('[data-deco]');if(d){d.classList.remove('wiggle');void d.offsetWidth;d.classList.add('wiggle');toast('جرّب التطبيقات اللامعة ✨')}
 });
 $('#hb').onclick=()=>{if(!unlocked)unlock();else goHome()};
+$('#crumb').onclick=e=>{e.stopPropagation();goHome()};
 let hbY=null;$('#hb').addEventListener('pointerdown',e=>hbY=e.clientY);$('#hb').addEventListener('pointerup',e=>{if(hbY!==null&&hbY-e.clientY>20){if(!unlocked)unlock();else goHome()}hbY=null});
 // swipe up from the bottom edge anywhere on the screen
 let edgeY=null;$('#screen').addEventListener('pointerdown',e=>{const r=$('#screen').getBoundingClientRect();edgeY=(r.bottom-e.clientY)<(56*r.height/852)?e.clientY:null},true);
@@ -698,7 +786,7 @@ let hintCount=0;function showHomeHint(){if(hintCount>=3)return;hintCount++;const
 /* ---------- phone / call ---------- */
 $('#recents').innerHTML=[['نواف الصقر','جوال · مكالمة فائتة (٢)','قبل ٣ د',1],['الكاليسثنكس','جوال','أمس'],['الجوس بار','جوال','أمس'],['هايروكس','فيس تايم صوتي','الأحد'],['كروس فيت','جوال','السبت']]
  .map(([n,s,t,m])=>`<button class="li ${m?'miss':''}" ${m?'data-call':''}><div class="m"><b>${n}<time>${t}</time></b><span>${s}</span></div><span class="info"><svg class="sf" width="22" height="22"><use href="#s-info"/></svg></span></button>`).join('');
-document.addEventListener('click',e=>{if(e.target.closest('[data-call]'))ringNow()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-call]'))callOut()});
 let calledOnce=false,ringTimer=null,callRun=0,callT=null;
 function ringtone(){if(!AC)return;const notes=[[659,0],[880,.16],[988,.32],[1319,.48],[988,.64],[880,.8]];
   notes.forEach(([f,t])=>{const o=AC.createOscillator(),gn=AC.createGain();o.type='sine';o.frequency.value=f;const s=AC.currentTime+t;gn.gain.setValueAtTime(0,s);gn.gain.linearRampToValueAtTime(.18,s+.01);gn.gain.exponentialRampToValueAtTime(.001,s+.35);o.connect(gn).connect(AC.destination);o.start(s);o.stop(s+.4)})}
@@ -707,12 +795,16 @@ function ringNow(){calledOnce=true;goHome();const c=$('#call');c.classList.remov
 // Captions = the head coach's own message (owner-supplied). Voice: generated narrator voice, placeholder until Nawaf records his own.
 const LINES=["هلا والله! أخيرًا رديت! معك نواف، المدرب الرئيسي في قاعة الأبطال.", "اسمع… قبل لا أدرّب أحد، حطّيت نفسي في أقسام الكاليسثنكس الأربعة كلها: Dynamic، Static، Sets and Reps، وStreet Lifting.", "تعبت عليها، ودخلت في صعوبتها وعقباتها، وعرفت أسرارها… عشان أنقلها لكم.", "والحمد لله، طلع التعب بفايدة: فزت ببطولات محلية ودولية، في قطر والإمارات والكويت، وكلها بالمركز الأول!", "وبتوفيق من الله، أنا الوحيد في الخليج اللي فاز بالمركز الأول في الأقسام الأربعة كلها، بنفس السنة!", "والحين جا دورك يا بطل! لا تطوّفها… نشوفك في القاعة!"];const STARTS=[0.07, 4.92, 14.21, 20.91, 30.07, 38.36];
 function showLine(i){let n=0;const t=LINES[i].replace('Dynamic، Static، Sets and Reps، وStreet Lifting','§');$('#caps').innerHTML='<small>رسالة المدرب<i>نسخ مباشر</i></small>'+t.split(/(§)/).map(p=>p==='§'?`<bdi dir="ltr" class="w" style="--i:${n++}">(Dynamic · Static · Sets &amp; Reps · Street Lifting)</bdi> `:p.split(' ').filter(Boolean).map(w=>`<span class="w" style="--i:${n++}">${w}</span> `).join('')).join('')}
-$('#accept').onclick=()=>{clearInterval(ringTimer);const run=++callRun;$('#call').classList.add('active');const v=$('#voice');v.currentTime=0;v.play().catch(()=>{});
+function callOut(){calledOnce=true;goHome();const run=++callRun;$('#caps').innerHTML='';$('#call').classList.add('active');$('#callSub').textContent='جارٍ الاتصال…';open('call');
+  const v=$('#voice');v.muted=false;v.play().then(()=>{v.pause();v.currentTime=0}).catch(()=>{}); // keep the user gesture for iOS
+  setTimeout(()=>{if(run===callRun)startCall()},1600)}
+$('#accept').onclick=()=>startCall();
+function startCall(){clearInterval(ringTimer);const run=++callRun;$('#call').classList.add('active');const v=$('#voice');v.currentTime=0;v.play().catch(()=>{});
   let cur=-1;const t0=Date.now();
   callT=setInterval(()=>{if(run!==callRun)return clearInterval(callT);
     const s=Math.floor((Date.now()-t0)/1000),txt=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;$('#callSub').textContent=ar(txt);$('#islandT').textContent=txt;
-    const ct=v.paused&&v.currentTime===0?(Date.now()-t0)/1000:v.currentTime;let i=STARTS.filter(x=>x<=ct+.15).length-1;if(i!==cur&&i>=0){cur=i;showLine(i)}
-    if(v.ended||(v.paused&&ct>STARTS[STARTS.length-1]+4))endCall(true)},150)};
+    const failed=!!v.error||(v.paused&&v.currentTime===0&&Date.now()-t0>3500);const ct=failed?(Date.now()-t0)/1000:v.currentTime;let i=STARTS.filter(x=>x<=ct+.15).length-1;if(i!==cur&&i>=0){cur=i;showLine(i)}
+    if(failed&&ct>STARTS[STARTS.length-1]+7)endCall(true)},150)}
 $('#voice').addEventListener('ended',()=>setTimeout(()=>endCall(true),900));
 $('#decline').onclick=()=>endCall(false);$('#hang').onclick=()=>endCall($('#voice').currentTime>8);
 $('#kMute').onclick=e=>{const b=e.currentTarget;b.classList.toggle('on');$('#voice').muted=b.classList.contains('on')};
@@ -720,7 +812,7 @@ $('#kSpk').onclick=e=>e.currentTarget.classList.toggle('on');
 function endCall(heard){if(!stack.includes('call'))return;callRun++;clearInterval(ringTimer);clearInterval(callT);const v=$('#voice');v.pause();
   while(stack.length)closeTop();$('#island').classList.remove('call');
   if(heard){mark('coach');setTimeout(()=>banner(notif('messages','الكاليسثنكس','المدرب قال لي أكلمك… عندك دقيقة؟','الآن',IMG('t-rig')),()=>{open('messages');openChat('cal')}),1800)}
-  else{toast('بيرجع يتصل… 😉');setTimeout(()=>{if(!stack.length&&!done.has('coach'))ringNow()},12000)}}
+}
 
 /* ---------- messages ---------- */
 const IMG=n=>A(`/assets/design/${n}-480.webp`);
@@ -729,25 +821,15 @@ const chats={
   steps:[{t:'هلا 👋 أنا الكاليسثنكس… أساس قاعة الأبطال.'},{t:'قبل أي شيء، نبدأ بجسمك: تعلّق، توازن، دفع، سحب، وتحكّم.'},{ask:[['بصراحة ما أقدر أسوي ولا عقلة 😅','zero'],['أبي أوصل للمسل أب 🔥','mu']]}],
   branches:{zero:[{t:'ولا يهمك، كلنا بدأنا من هنا.'},{t:'ابدأ بالتعلّق. تعلّم التحكّم. وابنِ من هناك.'},{t:'زيارتك الأولى: نتعرّف على مستواك ونسجّل نقطة بدايتك. وبعدها خطة واضحة، وخطوة تالية تفهمها.'},{next:'end'}],
    mu:[{t:'حلو الطموح 💪'},{t:'المسل أب يجي من الأساس: سحب قوي، تحكّم، وتكرار مع مدرب يعرف الطريق.'},{t:'ومدربنا الرئيسي بطل الخليج في الكاليسثنكس 2021 🥇'},{next:'end'}],
-   end:[{stamp:'بعد دقيقتين'},{t:'وتذكّر: هنا ما راح تكون ضايع. فيه من يتذكّر العدّة اللي فاتتك الأسبوع الماضي.'},{t:'ولما تقوى… الهايروكس والكروس فيت ينتظرونك يختبرون تحمّلك 👀'},{ask:[['التالي: الهايروكس والكروس فيت','go:hy'],['خلني أشوف المجتمع','go:grp']]}]}},
- hy:{name:'هايروكس',av:IMG('t-turf'),preview:'جاهز تختبر تحمّلك؟',unread:1,
-  steps:[{t:'أنا اللي أختبر قوتك وتحمّلك 🏃‍♂️'},{t:'الكاليسثنكس يبني الأساس… وأنا أختبره: جري ومحطات وتحمّل.'},{ask:[['أحب التحدي','a'],['خلني أبدأ بالأساس أول','b']]}],
+   end:[{stamp:'بعد دقيقتين'},{t:'وتذكّر: هنا ما راح تكون ضايع. فيه من يتذكّر العدّة اللي فاتتك الأسبوع الماضي.'},{t:'ولما تقوى… الهايروكس والكروس فيت ينتظرونك يختبرون تحمّلك 👀'},{ask:[['التالي: الهايروكس والكروس فيت','go:hy'],['اسمع تجارب أعضائنا','go:whatsapp']]}]}},
+ hy:{name:'هايروكس',av:A('/assets/phone/hy-sled.webp'),preview:'جاهز تختبر تحمّلك؟',unread:1,
+  steps:[{t:'أنا اللي أختبر قوتك وتحمّلك 🏃‍♂️'},{img:A('/assets/phone/hy-sled.webp')},{t:'الكاليسثنكس يبني الأساس… وأنا أختبره: جري ومحطات وتحمّل.'},{img:A('/assets/phone/hy-ropes.webp')},{ask:[['أحب التحدي','a'],['خلني أبدأ بالأساس أول','b']]}],
   branches:{a:[{t:'إذن مكانك معنا. والكروس فيت بعد عنده كلام لك 😉'},{ask:[['افتح الكروس فيت','go:cf']]}],b:[{t:'قرار ذكي 👌 الأساس أولًا، وأنا أنتظرك.'},{ask:[['افتح الكروس فيت','go:cf']]}]}},
- cf:{name:'كروس فيت',av:IMG('t-strength'),preview:'ولا حصة تشبه اللي قبلها',unread:1,
-  steps:[{t:'شدّة، تنوّع، وحصة ما تشبه اللي قبلها 🔥'},{t:'وكلها مبنية على نفس الأساس: جسم تتحكّم فيه.'},{t:'بعد التمرين لا تطلع على طول… الجوس بار عنده رسالة لك 🥤'},{ask:[['افتح الجوس بار','go:juice']]}]},
- juice:{name:'الجوس بار',av:IMG('t-juice'),preview:'بعد التمرين لا تطلع على طول 🥤',unread:1,
-  steps:[{t:'بعد التمرين لا تطلع على طول 🥤'},{img:IMG('t-juice')},{t:'جوس بار رياضي داخل النادي، ومقعد يجمعك بمن تدرّبت بجانبه.'},{ask:[['وش فيه بالضبط؟','x']]}],
-  branches:{x:[{t:'نخليها مفاجأة الافتتاح 😉'},{t:'تعال شوف وش يقولون أعضاؤنا 👇'},{ask:[['التالي: مجتمع ريشيب','go:grp']]}]}},
- grp:{name:'مجتمع ريشيب',av:A('/assets/brand/reshape-mark.png'),preview:'ماجد: أجواء النادي؟ أسطورية…',unread:4,group:true,k:'people',
-  steps:[{stamp:'كلماتهم من لقاءات البطولة والنادي'},
-   {who:'ماجد جابر',t:'أجواء النادي؟ أسطورية صراحة، أسطورية.'},
-   {who:'محمد عطيش',t:'المنافسة صعبة، لكن إن شاء الله نقول: النادي الأفضل.'},
-   {who:'بطل صغير — يوم البطولة',t:'عمري خمس سنوات، وما كنت خايف، بالعكس، كان عندي شغف إني أتمرّن.'},
-   {who:'ريشيب',vid:'interviews-members'},
-   {who:'ضيف يوم البطولة',t:'أول ما شفتها كانت غريبة على مجتمعنا… تابعت عليها ومارستها، الحمد لله، والآن فوق السبع سنوات.'},
-   {who:'ولي أمر',t:'أنصح بهذه الرياضة: محفّزة وتجدّد الشباب، وتعطيهم طاقة وحيوية بدل ما كانوا يجلسون على الآيباد والكمبيوتر.'},
-   {ask:[['أبي أنضم للمجموعة 🙋‍♂️','j'],['وريني مقاطع أكثر','r']]}],
-  branches:{j:[{who:'ريشيب',t:'المقعد محجوز لك 👇 عرض شركاء النجاح للمشتركين الجدد، ومدته محدودة.'},{ask:[['افتح العرض','go:safari']]}],r:[{who:'ريشيب',t:'افتح الصور 🎬 فيها البطولات والحصص والأطفال.'},{ask:[['افتح الصور','go:photos']]}]}},
+ cf:{name:'كروس فيت',av:A('/assets/phone/cf-tire.webp'),preview:'ولا حصة تشبه اللي قبلها',unread:1,
+  steps:[{t:'شدّة، تنوّع، وحصة ما تشبه اللي قبلها 🔥'},{img:A('/assets/phone/cf-tire.webp')},{t:'وكلها مبنية على نفس الأساس: جسم تتحكّم فيه.'},{img:A('/assets/phone/cf-ropes.webp')},{t:'بعد التمرين لا تطلع على طول… الجوس بار عنده رسالة لك 🥤'},{ask:[['افتح الجوس بار','go:juice']]}]},
+ juice:{name:'الجوس بار',av:A('/assets/phone/juice-banana.webp'),preview:'بعد التمرين لا تطلع على طول 🥤',unread:1,
+  steps:[{t:'بعد التمرين لا تطلع على طول 🥤'},{img:A('/assets/phone/juice-oats.webp')},{t:'جوس بار رياضي داخل النادي، ومقعد يجمعك بمن تدرّبت بجانبه.'},{ask:[['وش فيه بالضبط؟','x']]}],
+  branches:{x:[{t:'نخليها مفاجأة الافتتاح 😉'},{img:A('/assets/phone/juice-splash.webp')},{img:A('/assets/phone/juice-shaker.webp')},{img:A('/assets/phone/juice-scoop.webp')},{t:'تعال اسمع وش يقولون أعضاؤنا 👇'},{ask:[['التالي: تجارب أعضائنا','go:whatsapp']]}]}},
 };
 function renderList(){$('#chatList').innerHTML=Object.entries(chats).map(([id,c])=>`<button class="li" data-chat="${id}">${c.unread?'<i class="dot"></i>':''}<span class="av" style="background-image:url(${c.av})"></span><div class="m"><b>${c.name}<time>الآن</time></b><span>${c.preview}</span></div></button>`).join('')}
 renderList();
@@ -815,6 +897,53 @@ function stopFeed(){document.querySelectorAll('.reel video').forEach(v=>v.pause(
 $('#snd').onclick=()=>{soundOn=!soundOn;document.querySelectorAll('.reel video').forEach(v=>v.muted=!soundOn);$('#snd').innerHTML=`<svg class="sf" width="18" height="18"><use href="#s-${soundOn?'speaker':'mute'}"/></svg>`};
 setInterval(()=>document.querySelectorAll('.reel video').forEach(v=>{if(v.duration)v.parentNode.querySelector('.pb i').style.width=(v.currentTime/v.duration*100)+'%'}),200);
 
+/* ---------- instagram ---------- */
+(function(){const hl=[['championships','البطولات'],['kids','الأطفال'],['sessions','الحصص'],['community','المجتمع'],['interviews','لقاءات']];
+  $('#igHl').innerHTML=hl.map(([g,n])=>`<button data-vid="${VIDS.find(v=>v[1]===g)[0]}" data-list="${g}"><i style="background-image:url(${poster(VIDS.filter(v=>v[1]===g)[g==='kids'?0:1][0])})"></i>${n}</button>`).join('');
+  $('#igGrid').innerHTML=VIDS.slice(0,15).map(v=>`<button data-vid="${v[0]}" data-list="all" style="background-image:url(${poster(v[0])})"></button>`).join('')})();
+
+/* ---------- whatsapp: members tell their own story (voice notes = their own words from the club's interviews) ---------- */
+const WA={
+ majed:{name:'ماجد جابر',photo:'/assets/media/story-majed.webp',vn:'majed',dur:'0:04',time:'٩:٤١ م',
+  steps:[{t:'هلا والله 👋'},{t:'ما دريت عن النادي؟'},{ask:'لا والله، وش السالفة؟'},{img:1},{t:'هذا أنا 😄 صار لي قرابة ثلاث سنين أتمرّن هنا'},{t:'اسمع 👇'},{vn:1},{t:'تعال جرّب بنفسك 💪'}]},
+ mohammed:{name:'محمد عطيش',photo:'/assets/media/story-mohammed.webp',vn:'mohammed',dur:'0:07',time:'٩:٢٠ م',
+  steps:[{t:'السلام عليكم 🙌'},{t:'سمعت إنك تفكر تشترك؟'},{ask:'إيه، كيف الجو عندكم؟'},{vn:1},{img:1},{t:'صار لي قرابة سنتين… تعال وشوف بنفسك 🔥'}]},
+ seven:{name:'لاعب منذ ٧ سنوات',photo:'/assets/media/story-seven-years.webp',vn:'seven',dur:'0:17',time:'أمس',
+  steps:[{t:'مساء الخير'},{t:'أول ما شفت هالرياضة كانت غريبة على مجتمعنا…'},{ask:'وبعدين؟'},{vn:1},{img:1},{t:'والحين فوق السبع سنوات 🙏'}]},
+ energy:{name:'من جمهور البطولة',photo:'/assets/media/story-energy.webp',vn:'energy',dur:'0:17',time:'أمس',
+  steps:[{t:'هلا 👋'},{t:'تسألني أنصح فيها؟'},{ask:'إيه، تنصح فيها؟'},{vn:1},{img:1}]},
+ young:{name:'بطلنا الصغير',photo:'/assets/media/story-young-fearless.webp',vn:'young',dur:'0:06',time:'الأحد',
+  steps:[{t:'هلا! 😃'},{t:'تبي تعرف كيف بدأت؟'},{ask:'إيه احكِ لي!'},{vn:1},{img:1},{t:'كان عندي شغف أتمرّن 💪'}]},
+};
+const waUnread={majed:3,mohammed:2,seven:1,energy:1,young:2};
+function renderWA(){$('#waList').innerHTML=Object.entries(WA).map(([id,c])=>`<button class="li" data-wa="${id}"><span class="av" style="background-image:url(${A(c.photo)})"></span><div class="m"><b>${c.name}<time style="${waUnread[id]?'':'color:#8e8e93;font-weight:400'}">${c.time}</time></b><span>🎤 رسالة صوتية (${c.dur})</span></div>${waUnread[id]?`<i class="wbadge">${ar(waUnread[id])}</i>`:''}</button>`).join('')}
+renderWA();
+document.addEventListener('click',e=>{const r=e.target.closest('[data-wa]');if(r)openWA(r.dataset.wa)});
+let waRun=0,waSeen=new Set();const vnA=new Audio();vnA.preload='none';
+const wnow=()=>new Date().toLocaleTimeString(LOC,{hour:'numeric',minute:'2-digit'});
+function waAdd(el){$('#waMsgs').appendChild(el);$('#waMsgs').scrollTop=1e6;return el}
+function waBars(seed){let x=seed;return Array.from({length:30},()=>{x=(x*9301+49297)%233280;return 4+Math.round(22*Math.abs(Math.sin(x)))})}
+async function openWA(id){const c=WA[id];waUnread[id]=0;renderWA();vnA.pause();
+  if(stack[stack.length-1]==='wachat')closeTop();if(!stack.includes('whatsapp'))open('whatsapp');
+  $('#waName').textContent=c.name;$('#waAv').style.backgroundImage=`url(${A(c.photo)})`;$('#waMsgs').innerHTML='';$('#waSugg').innerHTML='';open('wachat');
+  const run=++waRun;waSeen.add(id);if(waSeen.size>=2)mark('people');
+  for(const s of c.steps){if(run!==waRun)return;
+    if(s.ask){await new Promise(res=>{$('#waSugg').innerHTML=`<button>${s.ask}</button>`;$('#waSugg').onclick=()=>{$('#waSugg').innerHTML='';waAdd(div('wb me',`${s.ask}<time>${wnow()} <b>✓✓</b></time>`));res()}});await sleep(600);continue}
+    const ty=waAdd(div('wtyping','<i></i><i></i><i></i>'));await sleep(s.t?Math.min(500+s.t.length*18,1500):(s.vn?1400:900));ty.remove();if(run!==waRun)return;
+    if(s.img)waAdd(div('wb them pic',`<img src="${A(c.photo)}" alt=""><time>${wnow()}</time>`));
+    else if(s.vn){const b=waBars(c.vn.length*7+c.dur.length);waAdd(div('wb them vn',`<button class="pp" data-vn="${c.vn}"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></button><span class="wave">${b.map(h=>`<i style="height:${h}px"></i>`).join('')}</span><span class="vav" style="background-image:url(${A(c.photo)})"></span><small>${c.dur}</small><time>${wnow()}</time>`))}
+    else waAdd(div('wb them',`${s.t}<time>${wnow()}</time>`));
+    await sleep(380)}}
+const PLAY='<svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>',PAUSE='<svg width="22" height="22" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor"/></svg>';
+let vnBtn=null;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vn]');if(!b)return;
+  if(vnBtn===b&&!vnA.paused){vnA.pause();b.innerHTML=PLAY;return}
+  if(vnBtn&&vnBtn!==b)vnBtn.innerHTML=PLAY;
+  if(vnBtn!==b){vnA.src=A(`/assets/phone/vn-${b.dataset.vn}.m4a`);vnBtn=b}
+  vnA.play().then(()=>{b.innerHTML=PAUSE;mark('people')}).catch(()=>{})});
+vnA.addEventListener('timeupdate',()=>{if(!vnBtn||!vnA.duration)return;const bars=vnBtn.parentNode.querySelectorAll('.wave i'),k=Math.round(bars.length*vnA.currentTime/vnA.duration);bars.forEach((x,i)=>x.classList.toggle('on',i<k))});
+vnA.addEventListener('ended',()=>{if(vnBtn)vnBtn.innerHTML=PLAY});
+
 /* ---------- notes ---------- */
 const NOTES=[['Re.Build · Re.Create · Reshape your lifestyle','الشعار','نعيد بناءك، ونصنع معك عادات جديدة، ونعيد تشكيل أسلوب حياتك.','ltr'],
  ['ابدأ بالتعلّق. تعلّم التحكّم. وابنِ من هناك.','الأساس','الكاليسثنكس أساس القاعة: تعلّق، توازن، دفع، سحب، وتحكّم بجسمك. ثم يأتي الهايروكس والكروس فيت ليختبرا قوتك وتحمّلك.'],
@@ -848,6 +977,8 @@ $('#screen').classList.add('light');
 /* ---------- gentle nudges: a native notification when the visitor is idle on the home screen ---------- */
 let lastAct=Date.now();['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>lastAct=Date.now(),true));
 const NUDGES=[
+ ()=>!done.has('coach')&&[notif('phone','نواف الصقر','مكالمة فائتة — اضغط لمعاودة الاتصال','الآن','ن'),()=>callOut()],
+ ()=>!done.has('people')&&[notif('whatsapp','ماجد جابر','🎤 رسالة صوتية','الآن',A('/assets/media/story-majed.webp')),()=>{open('whatsapp');openWA('majed')}],
  ()=>!done.has('base')&&[notif('messages','الكاليسثنكس','لسّا ما رديت علي 👀','الآن',IMG('t-rig')),()=>{open('messages');openChat('cal')}],
  ()=>!done.has('people')&&[notif('photos','الصور','ذكريات جديدة: يوم البطولة في ريشيب 🎬'),()=>open('photos')],
  ()=>[notif('safari','عرض شركاء النجاح',`ينتهي بعد ${ar(left().d)} يوم — للمشتركين الجدد`),()=>open('safari')],

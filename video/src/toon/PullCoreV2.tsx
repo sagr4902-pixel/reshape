@@ -51,7 +51,7 @@ const Hook: React.FC = () => {
   return (
     <AbsoluteFill>
       <Clip name="pull" />
-      <Title y={250} f={f} plate>يسوّي <Hl>بول أب</Hl> كل يوم 💪</Title>
+      <Title y={1390} f={f} plate size={74}>يسوّي <Hl>بول أب</Hl> كل يوم{"\u00a0"}💪</Title>
     </AbsoluteFill>
   );
 };
@@ -65,11 +65,11 @@ const Weeks: React.FC = () => {
   const at = S(w.k) - base;
   return (
     <AbsoluteFill>
-      <Clip name="pull" rate={1.35} start={20} />
-      <Pill key={w.k + "l"} x={540} y={300} bg={INK} f={f} at={at} size={66}>{w.label}</Pill>
-      <div key={w.k + "n"} style={{ position: "absolute", top: 1180, left: 0, right: 0, textAlign: "center", fontFamily: FONTS.latin, fontWeight: 800, fontStyle: "italic", fontSize: 220,
+      <Clip name="pull" />
+      <Pill key={w.k + "l"} x={540} y={1395} bg={INK} f={f} at={at} size={60}>{w.label}</Pill>
+      <div key={w.k + "n"} style={{ position: "absolute", top: 1440, left: 0, right: 0, textAlign: "center", fontFamily: FONTS.latin, fontWeight: 800, fontStyle: "italic", fontSize: 170,
         color: idx === 2 ? GREEN : INK, transform: `scale(${spring({ frame: f - at, fps: 30, config: { damping: 9 } })})` }}>{w.n}<span style={{ fontFamily: FONTS.display, fontStyle: "normal", fontSize: 70, marginRight: 18 }}> بول أب</span></div>
-      <Pill x={540} y={1560} bg={RED} f={f} at={18} size={54}>تمارين الكور: 0 ❌</Pill>
+      <Pill x={540} y={1735} bg={RED} f={f} at={18} size={50}>تمارين الكور: 0 ❌</Pill>
     </AbsoluteFill>
   );
 };
@@ -80,7 +80,7 @@ const FLDay: React.FC = () => {
   const shake = f > fall && f < fall + 14 ? Math.sin(f * 2.4) * 14 * (1 - (f - fall) / 14) : 0;
   return (
     <AbsoluteFill style={{ transform: `translateX(${shake}px)` }}>
-      <Clip name="fail" />
+      <Clip name="fail" start={16} />
       <Title y={250} f={f} plate>يوم <Hl>الفرونت ليفر</Hl> 😎</Title>
       {f >= fall ? <Pill x={540} y={1560} bg={RED} f={f} at={fall} size={90}>الحوض طاح! 😅</Pill> : null}
     </AbsoluteFill>
@@ -93,14 +93,14 @@ const Why: React.FC = () => {
   const half = (side: "l" | "r"): React.CSSProperties => ({ position: "absolute", top: 0, bottom: 0, width: 540, [side === "l" ? "left" : "right"]: 0, overflow: "hidden" });
   return (
     <AbsoluteFill style={{ background: "#F4DCC8" }}>
-      <div style={half("l")}><Clip name="fail" start={140} style={{ width: 1080, left: -300, filter: "saturate(0.35)" }} /></div>
-      <div style={half("r")}><Clip name="hold" style={{ width: 1080, left: -300 }} /></div>
+      <div style={half("l")}><Clip name="fail" start={100} rate={0.4} style={{ width: 540, height: 960, top: 420, filter: "saturate(0.35)" }} /></div>
+      <div style={half("r")}><Clip name="hold" style={{ width: 540, height: 960, top: 420 }} /></div>
       <div style={{ position: "absolute", left: 537, top: 0, bottom: 0, width: 6, background: WHITE }} />
       <Pill x={270} y={330} bg="#5A5E66" f={f} size={50}>بول أب بس</Pill>
       <Pill x={810} y={330} bg={OR} f={f} at={6} size={50}>بول أب + كور</Pill>
-      <Pill x={270} y={1180} bg={RED} f={f} at={14} size={60}>❌</Pill>
-      <Pill x={810} y={1180} bg={GREEN} f={f} at={14} size={60}>0:{String(Math.min(10, Math.floor(t))).padStart(2, "0")} ✅</Pill>
-      <Title y={1400} f={f} at={22} size={76} plate>مو بس <Hl>سحب</Hl>… يبي له <Hl c={GREEN}>كور قوي</Hl></Title>
+      <Pill x={270} y={1330} bg={RED} f={f} at={14} size={60}>❌</Pill>
+      <Pill x={810} y={1330} bg={GREEN} f={f} at={14} size={60}>0:{String(Math.min(10, Math.floor(t))).padStart(2, "0")} ✅</Pill>
+      <Title y={1480} f={f} at={22} size={60} plate>مو بس <Hl>سحب</Hl>… يبي له <Hl c={GREEN}>كور قوي</Hl></Title>
     </AbsoluteFill>
   );
 };
@@ -112,22 +112,22 @@ const Cta: React.FC = () => {
   const s = spring({ frame: f - 4, fps, config: { damping: 13 } });
   return (
     <AbsoluteFill>
-      <Clip name="proud" rate={0.97} style={{ transform: `scale(${1.02 + 0.03 * prog(f, 0, 120)})` }} />
-      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(247,240,233,0.95) 0%, rgba(247,240,233,0.0) 30%, rgba(247,240,233,0) 62%, rgba(247,240,233,0.96) 84%)" }} />
-      <div style={{ position: "absolute", top: 200, left: 0, right: 0, display: "flex", justifyContent: "center", transform: `scale(${s})` }}>
+      <Clip name="proud" rate={0.97} style={{ transformOrigin: "50% 0%", transform: `translateY(230px) scale(${1 + 0.02 * prog(f, 0, 120)})` }} />
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(249,221,198,1) 0%, rgba(249,221,198,1) 14%, rgba(249,221,198,0) 26%, rgba(249,221,198,0) 66%, rgba(249,221,198,0.96) 80%)" }} />
+      <div style={{ position: "absolute", top: 140, left: 0, right: 0, display: "flex", justifyContent: "center", transform: `scale(${s})` }}>
         <LogoLockup width={620} wordReveal={prog(f, 6, 24)} wordColor={INK} />
       </div>
-      <Title y={1500} f={f} at={12} size={84}>برنامج <Hl>متوازن</Hl> يوصلك للمهارة</Title>
-      <div style={{ position: "absolute", top: 1660, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: prog(f, 22, 34), transform: `translateY(${(1 - prog(f, 22, 34)) * 30}px)` }}>
+      <Title y={1470} f={f} at={12} size={64} plate>برنامج <Hl>متوازن</Hl> يوصلك للمهارة</Title>
+      <div style={{ position: "absolute", top: 1610, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: prog(f, 22, 34), transform: `translateY(${(1 - prog(f, 22, 34)) * 30}px)` }}>
         <div style={{ background: OR, borderRadius: 70, padding: "20px 60px", fontFamily: FONTS.latin, fontWeight: 700, fontSize: 64, color: WHITE, direction: "ltr", boxShadow: "0 18px 40px rgba(255,84,32,0.35)" }}>reshape-online.com</div>
       </div>
-      <Title y={1800} f={f} at={30} size={48} color="#6E6A66">الرابط في البايو 👆</Title>
+      <Title y={1745} f={f} at={30} size={46} color="#6E6A66">الرابط في البايو 👆</Title>
     </AbsoluteFill>
   );
 };
 
 export const PullCoreV2: React.FC = () => (
-  <AbsoluteFill style={{ background: "#F4DCC8" }}>
+  <AbsoluteFill style={{ background: "#F9DDC6" }}>
     <Sequence from={0} durationInFrames={S("weeks")}><Hook /></Sequence>
     <Sequence from={S("weeks")} durationInFrames={S("fl") - S("weeks")}><Weeks /></Sequence>
     <Sequence from={S("fl")} durationInFrames={S("why") - S("fl")}><FLDay /></Sequence>

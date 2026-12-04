@@ -15,6 +15,7 @@ import { OneDay } from "./oneday/OneDay";
 import { OD_DURATION } from "./oneday/timeline";
 import { Hype, HYPE_DURATION } from "./hype/Hype";
 import { Study, STUDY_DURATION } from "./study/Study";
+import { PullCore, PULLCORE_DURATION } from "./toon/PullCore";
 
 // A single scene rendered in isolation (with the global finish), for look-dev and review.
 const ScenePreview: React.FC<{ Component: React.FC }> = ({ Component }) => (
@@ -28,6 +29,7 @@ const ScenePreview: React.FC<{ Component: React.FC }> = ({ Component }) => (
 export const RemotionRoot = () => {
   return (
     <>
+      <Composition id="ToonPullCore916" component={PullCore} durationInFrames={PULLCORE_DURATION} fps={30} width={1080} height={1920} />
       <Composition id="ReshapeStudy916" component={Study} durationInFrames={STUDY_DURATION} fps={30} width={1080} height={1920} />
       <Composition id="ReshapeHype916" component={Hype} durationInFrames={HYPE_DURATION} fps={30} width={1080} height={1920} />
       <Composition id="ReshapeCinematic169" component={Cinematic} durationInFrames={CINE_DURATION} fps={30} width={1920} height={1080} defaultProps={{ portrait: false }} />

@@ -38,7 +38,8 @@
 | `src/launch/kit.tsx` | Palette, fonts, easing, camera model, headline / tag / pill components |
 | `src/launch/timeline.json` | Every beat and voice cue (edit times here; audio and picture both read it) |
 | `src/launch/Cal.tsx` | Calibration still for the typed text |
-| `public/launch/v2/` | App captures (`shots.json` holds the measured boxes) |
+| `src/launch/shots.json` | Measured boxes of every screen element |
+| `public/launch/v2/` | App captures |
 | `public/audio/launch/` | `mix_vo.wav`, `mix_novo.wav` |
 | `audio-src/launch/` | Voice takes and stems (`voice`, `effects`, `bed` FLAC) |
 | `scripts/launch/` | `capture.spec.js` (Playwright capture), `stitch_dashboard.py`, `calibrate_input.py`, `build_audio.py`, `stills.mjs`, `make_deliverables.sh` |

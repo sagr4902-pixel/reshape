@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Composition } from "remotion";
+import { AbsoluteFill, Composition, Still } from "remotion";
 import { Lab } from "./cgi/Lab";
 import { TypeTest } from "./components/TypeTest";
 import { MotionLab } from "./motion/Lab";
@@ -17,6 +17,8 @@ import { Hype, HYPE_DURATION } from "./hype/Hype";
 import { Study, STUDY_DURATION } from "./study/Study";
 import { PullCore, PULLCORE_DURATION } from "./toon/PullCore";
 import { PullCoreV2, PC2_DURATION } from "./toon/PullCoreV2";
+import { AssistantLaunch, LAUNCH_DURATION } from "./launch/AssistantLaunch";
+import { LaunchCal } from "./launch/Cal";
 
 // A single scene rendered in isolation (with the global finish), for look-dev and review.
 const ScenePreview: React.FC<{ Component: React.FC }> = ({ Component }) => (
@@ -30,6 +32,10 @@ const ScenePreview: React.FC<{ Component: React.FC }> = ({ Component }) => (
 export const RemotionRoot = () => {
   return (
     <>
+      <Composition id="AssistantLaunch" component={AssistantLaunch} durationInFrames={LAUNCH_DURATION} fps={60} width={1080} height={1920} defaultProps={{ voice: true }} />
+      <Composition id="AssistantLaunchNoVO" component={AssistantLaunch} durationInFrames={LAUNCH_DURATION} fps={60} width={1080} height={1920} defaultProps={{ voice: false }} />
+      <Still id="AssistantLaunchThumb" component={AssistantLaunch} width={1080} height={1920} defaultProps={{ voice: false, at: 8.4, dy: 90 }} />
+      <Composition id="LaunchCal" component={LaunchCal} durationInFrames={1} fps={60} width={1170} height={2532} defaultProps={{ text: "كيف أسوي العقلة الأفقية؟" }} />
       <Composition id="ToonPullCoreV2916" component={PullCoreV2} durationInFrames={PC2_DURATION} fps={30} width={1080} height={1920} />
       <Composition id="ToonPullCore916" component={PullCore} durationInFrames={PULLCORE_DURATION} fps={30} width={1080} height={1920} />
       <Composition id="ReshapeStudy916" component={Study} durationInFrames={STUDY_DURATION} fps={30} width={1080} height={1920} />

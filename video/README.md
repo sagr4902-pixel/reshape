@@ -32,6 +32,10 @@ npx remotion render ReshapeOneDay169 out/oneday/RESHAPE_OneDay_16x9.mp4 --codec=
 npx remotion render ReshapeOneDay916 out/oneday/RESHAPE_OneDay_9x16.mp4 --codec=h264 --crf=17 --audio-codec=aac --audio-bitrate=320k --pixel-format=yuv420p --color-space=bt709
 ```
 
+## Personal Assistant launch (`AssistantLaunch`)
+
+35.8 s, 1080×1920 at 60 fps. The real app on a 3D phone, a camera that pushes into each answer, and a Saudi voiceover. `AssistantLaunchNoVO` has the same picture with effects only, `AssistantLaunchThumb` is the cover still, and `LaunchCal` is the typed-text calibration still. Code is in `src/launch/`, beat times are in `src/launch/timeline.json`, and captures are in `public/launch/v2/`. Scripts (capture, audio, stills, delivery) are in `scripts/launch/`. Files, accuracy notes and rebuild commands: `../deliverables/launch-assistant/README.md`.
+
 ## Motion-graphics version
 
 ```

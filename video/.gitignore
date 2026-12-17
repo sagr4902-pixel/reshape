@@ -1,0 +1,7 @@
+reel-src/site/
+reel-src/crops/
+reel-src/photos/
+reel-src/i2v/*.jpg
+reel-src/i2v/*.png
+reel/sheet.sh
+deliverables/*master*

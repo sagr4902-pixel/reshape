@@ -87,10 +87,14 @@
 
   /* ── The lockup: a word whose joining stroke is stretched into a bar ───── */
   .lock { container-type: inline-size; width: 100%; }
-  .lock-in { display: block; font-family: var(--font-display); font-weight: 800; font-size: min(calc(var(--fill, 74) * 1cqi / var(--em)), var(--cap, 11rem)); }
-  .lock-lead, .lock-after { display: block; font-size: max(0.36em, 1.35rem); line-height: 1.25; }
+  .lock-in { display: block; font-family: var(--font-display); font-weight: 800; font-size: min(calc(var(--fill, 74) * 1cqi / var(--em)), var(--cap, 11rem), var(--short, 99rem)); }
+  .lock-lead, .lock-after { display: block; text-wrap: balance; font-size: max(0.36em, 1.35rem); line-height: 1.25; }
   .lock-lead { margin-bottom: calc(var(--lift, 0.5) * -1em); }
-  :lang(en) .lock-lead { margin-bottom: 0.12em; }
+  /* capitals leave the air that Arabic letters fill */
+  :lang(en) .lock-lead { margin-bottom: 0; }
+  :lang(en) .lock-lead + .lock-word { margin-top: -0.17em; }
+  :lang(en) .lock-word:has(+ .lock-after) { margin-bottom: -0.19em; }
+  :lang(en) .hero .lock-word { margin-top: 0; }
   .lock-word { display: flex; align-items: baseline; white-space: nowrap; line-height: 1.32; }
   :lang(en) .lock-word { line-height: 1.12; text-transform: uppercase; }
   :lang(en) .lock-in { letter-spacing: -0.01em; }
@@ -204,8 +208,8 @@
   .motion .puff { animation: puff 1.5s 0.72s ease-out; }
   @keyframes puff { from { transform: scale(0.2); opacity: 0.95; } to { transform: scale(2.2) translateY(-18%); opacity: 0; } }
   @media (min-width: 1000px) {
-    .hero { --fs: min(23.5vw - 19px, 336px); --ath: min(25vw, 390px); min-height: calc(92px + var(--fs) * 1.19 + var(--ath) * 2.3); }
-    .hero .wrap { display: block; padding-inline: var(--g); padding-top: 92px; }
+    .hero { --short: max(9rem, 43svh - 66px); --fs: min(23.5vw - 19px, 336px, var(--short)); --ath: min(25vw, 390px); min-height: calc(92px + var(--fs) * 1.19 + var(--ath) * 2.3); }
+    .hero .wrap { display: block; padding-inline: var(--g); padding-top: min(92px, 11svh); }
     .hero-txt { position: absolute; inset-inline-start: var(--g); margin: 0; padding: 0; width: min(31rem, 34vw); background: none; color: inherit; }
     .hero-join { display: inline-flex; }
     .hero-visit { min-height: 44px; padding: 0; border: 0; background: none; text-decoration: underline; text-decoration-thickness: 2px; }
@@ -232,20 +236,22 @@
   .phead-pic { position: relative; height: var(--pic, 58svh); margin-top: -70px; }
   .phead-pic img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); filter: grayscale(1) contrast(1.18) brightness(1.06); }
   .phead-photo.on-fire .phead-pic img { mix-blend-mode: multiply; }
+  @media (max-width: 999px) { .head-lift .phead-in { padding-top: 0.9rem; } }
   .phead-photo .phead-in { margin-top: calc(var(--over, 4.4rem) * -1); }
   @media (min-width: 1000px) {
-    .phead { padding-top: 112px; }
+    .phead { --short: max(7rem, 43svh - 140px); padding-top: min(112px, 13.5svh); }
     .phead-txt { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0 3rem; }
     .phead-eye { grid-column: 1 / -1; }
     .phead .acts { margin-top: 1rem; }
     .phead-over .phead-txt, .phead-under .phead-txt { display: block; width: min(33rem, 40%); }
     .phead-over .phead-txt { position: absolute; top: 1.6rem; inset-inline-start: var(--g); margin: 0; }
-    .phead-over .acts, .phead-under .acts { margin-top: 1.5rem; }
+    .phead-plain .phead-txt { display: block; max-width: 34rem; }
+    .phead-over .acts, .phead-under .acts, .phead-plain .acts { margin-top: 1.5rem; }
     .phead-under .phead-in { min-height: var(--tall, 0px); }
     .phead-under .phead-txt { margin-top: 1.4rem; }
     .phead-photo { display: grid; align-items: end; min-height: min(46rem, 92svh); }
     .phead-pic { position: absolute; inset-block: 0; inset-inline-end: 0; width: 47%; height: auto; margin: 0; }
-    .phead-photo .phead-in { margin-top: 0; padding-top: 14rem; }
+    .phead-photo .phead-in { margin-top: 0; padding-top: min(14rem, 18svh); }
     .phead-photo .phead-txt { width: 50%; display: block; }
   }
 
@@ -272,8 +278,8 @@
   .head-load { --fig: clamp(150px, 45vw, 190px); --air: calc(var(--fig) * 1.12); padding-bottom: clamp(2.4rem, 5vw, 4.4rem); }
   .head-load .plans { margin-top: 0.8rem; }
   @media (min-width: 1000px) {
-    .head-stand { --fig: min(17vw, 252px); --air: calc(var(--fig) * 2.323 - min(18.5vw - 15px, 240px) * 1.31); }
-    .head-dip { --fig: clamp(296px, 21.5vw, 324px); --air: calc(var(--fig) * 1.02); --fill: 72; }
+    .head-stand { --fig: min(17vw, 252px, 30svh); --air: max(15.2rem, calc(var(--fig) * 2.323 - min(18.5vw - 15px, 240px, var(--short)) * 1.31)); }
+    .head-dip { --fig: min(clamp(296px, 21.5vw, 324px), 38svh); --air: calc(var(--fig) * 1.02); --fill: 72; }
     .head-dip .kash { position: relative; }
     .head-dip .kash > b { position: absolute; height: auto; }
     .art-grip { top: 50%; margin-top: calc(var(--fig) * -1.225); }
@@ -286,11 +292,30 @@
     .head-lift .phead-txt { position: absolute; bottom: calc(100% + 1.4rem); inset-inline-start: var(--g); width: 36%; }
     .head-goal { --drop: min(23vw, 340px); --post: 15px; padding-bottom: 0; }
     .head-goal .net { left: 0; right: 30%; }
-    .head-goal .phead-txt { margin-top: 1rem; padding-bottom: 2.4rem; }
+    .phead.head-goal .phead-txt { width: min(33rem, 34%); margin-top: 1rem; padding-bottom: 2.4rem; }
     .head-kid { --fig: min(14.2vw, 232px); --tall: calc(var(--fig) * 1.22 + 90px); }
     .head-live { --fig: min(14.2vw, 232px); --tall: calc(var(--fig) * 1.22 + 90px); }
     .phead.head-kid .phead-txt, .phead.head-live .phead-txt { width: min(30rem, 33%); min-height: calc(var(--fig) * 1.22 + 118px); }
     .head-board { --fig: min(33vw, 520px); --rope: 40px; padding-bottom: 5rem; }
+    /* English puts the stroke elsewhere in the word: the figure, the words and the clips change places */
+    :lang(en) .head-dip .phead-txt { margin-inline-start: 50%; width: 46%; }
+    :lang(en) .head-load .lock-lead { font-size: 0.3em; }
+  }
+  @media (min-width: 1000px) and (max-height: 820px) {
+    .phead.head-dip .phead-txt { position: absolute; top: 0.6rem; inset-inline-start: var(--g); width: min(30rem, 42%); }
+    :lang(en) .phead.head-dip .phead-txt { inset-inline-start: 50%; margin: 0; }
+    .head-dip .phead-in { padding-bottom: calc(var(--fig) * 0.3); }
+  }
+  /* small laptops and tablets on their side */
+  @media (min-width: 1000px) and (max-width: 1399px) {
+    .phead.head-kid .phead-txt { width: 30%; }
+    .phead.head-live .phead-txt { width: 28%; }
+  }
+
+  /* phones: the English lead is long enough to run into the figure, so it goes above it */
+  @media (max-width: 999px) {
+    :lang(en) .head-load .lock { position: relative; }
+    :lang(en) .head-load .lock-lead { position: absolute; top: -0.7em; font-size: 0.31em; }
   }
 
   /* what the stroke turns into */
@@ -515,8 +540,8 @@
   /* prices, wide screens: the plates hang from the title’s own stroke. The four numbers are where
      that stroke starts, ends and how far it sits above the line’s foot, in the title’s size. */
   @media (min-width: 1000px) {
-    .head-load { --fig: 188px; --air: 0px; --wem: 2.62; --a: 1.673; --b: 0.904; --foot: 0.3575; --fs: min(50 * (min(100vw, var(--max)) - 2 * var(--g)) / 100 / var(--wem), 15rem, 25svh); }
-    :lang(en) .head-load { --wem: 2.35; --a: 0.975; --b: 1.256; --foot: 0.2575; }
+    .head-load { padding-top: min(112px, 11svh); --fig: min(188px, 21svh); --air: 0px; --wem: 2.62; --a: 1.673; --b: 0.904; --foot: 0.3575; --fs: min(50 * (min(100vw, var(--max)) - 2 * var(--g)) / 100 / var(--wem), 15rem, 25svh, var(--short)); }
+    :lang(en) .head-load { padding-top: min(130px, 14.5svh); --wem: 2.35; --a: 0.975; --b: 1.256; --foot: 0.2575; }
     .load-plans { display: grid; grid-template-columns: calc(var(--a) * var(--fs)) minmax(0, 1fr) calc(var(--b) * var(--fs)); grid-template-rows: auto auto auto 1fr; align-items: start; margin-top: calc(var(--foot) * var(--fs) * -1); }
     .load-plans :is(.plans, .plan-set) { display: contents; }
     .load-plans :is(.switch, .plan-note, .plan-foot, .ask) { grid-column: 1; justify-self: start; }
@@ -534,6 +559,19 @@
     .load-plans .plate { margin-top: 2.6rem; }
     .load-plans .plate::before { height: calc(2.6rem + 8px); bottom: calc(100% - 8px); }
     .load-plans .plan-go { min-width: 9.4rem; }
+  }
+  @media (min-width: 1000px) and (max-height: 820px) {
+    .load-plans .plan, .load-plans .plan:first-child { grid-template-rows: 10rem 1fr auto; }
+    .load-plans .plan[data-months='1'] { --p: 72px; }
+    .load-plans .plan[data-months='3'] { --p: 88px; }
+    .load-plans .plan[data-months='6'] { --p: 110px; }
+    .load-plans .plan[data-months='12'] { --p: 134px; }
+    .load-plans .plate { margin-top: 1.7rem; }
+    .load-plans .plate::before { height: calc(1.7rem + 8px); }
+  }
+  @media (min-width: 1000px) and (max-width: 1279px) {
+    .load-plans .plan-p .num { font-size: 1.42rem; }
+    .load-plans .plan-go { min-width: 0; width: 100%; }
   }
   /* contact, register, privacy, not found */
   .head-call { padding-bottom: 1.6rem; }

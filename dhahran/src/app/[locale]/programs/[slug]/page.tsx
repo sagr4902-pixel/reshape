@@ -65,14 +65,16 @@ export default async function ProgramPage({ params }: Props) {
   const c = await getTranslations({ locale, namespace: 'common' });
   const t = await getTranslations({ locale, namespace: 'programs' });
   const r = await getTranslations({ locale, namespace: 'r.program' });
+  const h = await getTranslations({ locale, namespace: 'r.hero' });
   const { word, ...head } = look;
   const core = program.id === 'calisthenics';
   const child = program.audiences.includes('guardian');
   return (
     <>
       <PageHead word={WORDS[word][locale]} eyebrow={core ? t('flagship') : child ? undefined : r('inside')} sub={program.summary[locale]} {...head}>
-        <Link href={registerHref({ program: program.id, intent: program.ctaIntent, src: 'program' })} className={`btn ${head.tone === 'ink' ? 'btn-fire' : 'btn-ink'}`} data-testid="program-cta">
-          {c('registerInterest')}
+        {/* a sport on the timetable is worth a visit; one still being planned only takes interest */}
+        <Link href={registerHref({ program: program.id, intent: child ? program.ctaIntent : 'trial-request', src: 'program' })} className={`btn ${head.tone === 'ink' ? 'btn-fire' : 'btn-ink'}`} data-testid="program-cta">
+          {child ? c('registerInterest') : h('visit')}
         </Link>
         <a href="#plans" className="go">
           {t('membershipTitle')}

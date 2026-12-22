@@ -25,7 +25,7 @@ export const WORDS = {
   crossfit: w({ text: 'كروس فيت', a: 'كروس في', b: 'ت', em: 5.23 }, { text: 'CrossFit', a: 'CrossFit', em: 4.21, top: true }),
   martial: w({ text: 'الفنون القتالية للأطفال', lead: 'الفنون', a: 'القتالي', b: 'ة', after: 'للأطفال', em: 3.36, lift: 0.1 }, { text: 'Kids martial arts', lead: 'Kids', a: 'Martial', after: 'arts', em: 3.95 }),
   football: w({ text: 'أداء لاعبي كرة القدم', lead: 'أداء لاعبي كرة', a: 'الق', b: 'دم', em: 2.57, lift: 0.1 }, { text: 'Football performance', a: 'Football', after: 'performance', em: 4.38 }),
-  kidsPage: w({ text: 'هنا يبدأ بطلك', lead: 'هنا يبدأ', a: 'بطل', b: 'ك', em: 2.5, lift: 0.1 }, { text: 'Your little champion starts here', lead: 'Your', a: 'Little', after: 'champion starts here', em: 2.69 }),
+  kidsPage: w({ text: 'هنا يبدأ بطلك', lead: 'هنا يبدأ', a: 'بطل', b: 'ك', em: 2.5, lift: 0.1 }, { text: 'Your little champion starts here', lead: 'Your little champion starts', a: 'Here', em: 2.31 }),
   community: w({ text: 'لا أحد يتدرّب وحده هنا', lead: 'لا أحد يتدرّب', a: 'وح', b: 'ده', after: 'هنا.', em: 2.39 }, { text: 'Nobody trains alone here', lead: 'Nobody trains', a: 'Alone', after: 'here.', em: 2.94 }),
   about: w({ text: 'من نحن', a: 'من نح', b: 'ن', em: 3.24 }, { text: 'Who we are', lead: 'Who we', a: 'Are', em: 1.79 }),
   club: w({ text: 'كل ما حول التمرين', lead: 'كل ما حول', a: 'التمري', b: 'ن', em: 3.1, lift: 0.05 }, { text: 'The whole club', lead: 'The', a: 'Whole', after: 'club', em: 3.2 }),

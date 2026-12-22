@@ -16,7 +16,7 @@ export function OfferBar({ endsAt, title, cta, dayLabel, href = '#offer' }: { en
       raf = 0;
       const offer = document.getElementById('offer');
       // on pages without the offer section, show it once the reader is past the opening
-      setShow(window.scrollY > 480 && (!offer || offer.getBoundingClientRect().top > window.innerHeight));
+      setShow(window.scrollY > 160 && (!offer || offer.getBoundingClientRect().top > window.innerHeight));
     };
     const onScroll = () => {
       if (!raf) raf = window.requestAnimationFrame(update);

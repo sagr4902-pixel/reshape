@@ -143,6 +143,21 @@ for (const l of LOCALES) {
       await expect(cta).toHaveAttribute('rel', /noopener/);
     });
 
+    test('F2 — always within reach: the offer bar sticks to the bottom of the screen, WhatsApp and the phone tour are one tap away', async ({ page }) => {
+      await page.goto(`/${l}`);
+      await expect(page.getByTestId('hero-phone')).toHaveAttribute('href', '/phone.html');
+      await expect(page.getByTestId('wa-fab')).toHaveAttribute('href', /^https:\/\/wa\.me\/966575954545\?text=/);
+      await page.evaluate(() => window.scrollTo({ top: 700, behavior: 'instant' }));
+      const bar = page.getByTestId('offer-bar');
+      await expect(bar).toHaveAttribute('data-show', 'true');
+      await expect.poll(() => bar.evaluate((b) => Math.round(window.innerHeight - b.getBoundingClientRect().bottom))).toBe(0);
+      // the button never sits on top of the bar
+      await expect.poll(async () => {
+        const [f, b] = [await page.getByTestId('wa-fab').boundingBox(), await bar.boundingBox()];
+        return f!.y + f!.height <= b!.y + 1;
+      }).toBe(true);
+    });
+
     test('H — the club clips: easy to find, filter by group, and play full screen with sound', async ({ page }) => {
       await page.goto(`/${l}#s-people`);
       const cards = page.getByTestId('reel-card');

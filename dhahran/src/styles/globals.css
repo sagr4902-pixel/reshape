@@ -49,6 +49,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-bottom: 6rem; /* focused items stay clear of the offer bar */
     -webkit-text-size-adjust: 100%;
   }
   body {
@@ -748,6 +749,15 @@
     transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.2, 1), visibility 0.35s;
   }
   .offer-bar[data-show='true'] { transform: none; visibility: visible; }
+  .wa-fab {
+    position: fixed; inset-inline-end: max(16px, env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 41;
+    display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
+    background: #25d366; color: #fff; box-shadow: 0 8px 24px rgb(0 0 0 / 0.28);
+    transition: bottom 0.35s cubic-bezier(0.2, 0.9, 0.2, 1), transform 0.2s;
+  }
+  .wa-fab:hover { transform: scale(1.06); }
+  .wa-fab:focus-visible { outline: 3px solid var(--color-paper); outline-offset: 3px; }
+  body:has(.offer-bar[data-show='true']) .wa-fab { bottom: calc(84px + env(safe-area-inset-bottom)); }
   .offer-bar-text { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.7rem; margin: 0; min-width: 0; font-weight: 600; }
   .offer-bar-time { font-family: var(--font-latin); font-size: 1.2rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--color-accent); }
   .offer-bar-time small { font-family: var(--font-sans, inherit); font-size: 0.75em; margin-inline: 0.1em 0.2em; }
@@ -889,7 +899,7 @@
 @layer components {
   /* ── Page entry: every navigation opens with a short reveal ───────────── */
   @media (prefers-reduced-motion: no-preference) {
-    .page-enter { animation: page-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+    .page-enter { animation: page-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
   }
   @keyframes page-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
   [id$='-h'] { scroll-margin-top: 6rem; }
@@ -1070,13 +1080,16 @@
   .story-bar { position: fixed; inset-inline: 0; top: 0; z-index: 60; height: 3px; pointer-events: none; }
   .story-bar span { display: block; height: 100%; background: var(--color-accent); transform-origin: right; transform: scaleX(0); }
   [dir='ltr'] .story-bar span { transform-origin: left; }
-  .story-rail { position: fixed; top: 50%; inset-inline-start: 1.1rem; z-index: 40; transform: translateY(-50%); display: none; }
-  @media (min-width: 1280px) { .story-rail { display: block; } }
+  .story-rail { position: fixed; top: 50%; inset-inline-start: 1.1rem; z-index: 40; transform: translateY(-50%); display: none; pointer-events: none; transition: opacity 0.3s, visibility 0.3s; }
+  @media (min-width: 1440px) { .story-rail { display: block; } }
+  /* the opening picture has its own buttons on this side; the rail joins from the second scene */
+  .story-rail[data-hidden='true'] { opacity: 0; visibility: hidden; }
   .story-rail ol { display: flex; flex-direction: column; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
-  .story-rail-link { display: flex; align-items: center; gap: 0.6rem; min-height: 28px; color: var(--color-mute); font-size: 0.82rem; font-weight: 700; }
+  .story-rail-link { position: relative; width: 28px; pointer-events: auto; display: flex; align-items: center; gap: 0.6rem; min-height: 28px; color: var(--color-mute); font-size: 0.82rem; font-weight: 700; }
   .story-rail-dot { width: 9px; height: 9px; border-radius: 50%; border: 2px solid currentColor; transition: background-color 0.3s, transform 0.3s; }
-  .story-rail-label { opacity: 0; transform: translateX(6px); transition: opacity 0.25s, transform 0.25s; white-space: nowrap; padding: 0.15rem 0.5rem; border-radius: 999px; background: rgb(29 29 31 / 0.85); color: var(--color-paper); }
-  .story-rail:hover .story-rail-label, .story-rail li[aria-current='step'] .story-rail-label { opacity: 1; transform: none; }
+  .story-rail-label { position: absolute; inset-inline-start: 20px; pointer-events: none; opacity: 0; transform: translateX(6px); transition: opacity 0.25s, transform 0.25s; white-space: nowrap; padding: 0.15rem 0.5rem; border-radius: 999px; background: rgb(29 29 31 / 0.85); color: var(--color-paper); }
+  .story-rail:hover .story-rail-label, .story-rail:focus-within .story-rail-label { opacity: 1; transform: none; }
+  @media (min-width: 1700px) { .story-rail li[aria-current='step'] .story-rail-label { opacity: 1; transform: none; } }
   .story-rail li[aria-current='step'] .story-rail-link { color: var(--color-accent); }
   .story-rail li[aria-current='step'] .story-rail-dot { background: currentColor; transform: scale(1.35); }
   .story-rail-count { margin: 0.75rem 0 0; font-family: var(--font-latin); font-weight: 700; font-size: 1.1rem; color: var(--color-accent); }

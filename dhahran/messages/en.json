@@ -566,7 +566,9 @@
     "locationBody": "The club is in Dhahran. The exact address and map location will be announced before opening.",
     "hoursTitle": "Opening hours",
     "hoursBody": "To be announced with the opening.",
-    "registerTitle": "Prefer that we contact you?"
+    "registerTitle": "Prefer that we contact you?",
+    "fab": "Ask us on WhatsApp",
+    "fabMsg": "Hello, I would like to know about joining RESHAPE Dhahran"
   },
   "privacy": {
     "metaTitle": "Privacy notice",
@@ -702,7 +704,8 @@
       "eyebrow": "The Champions Chamber · Dhahran",
       "sub": "The Champions Chamber by RESHAPE: a calisthenics-led club in Dhahran. You train with a plan, among people you know, with a champion coach.",
       "start": "Start the story",
-      "offer": "The offer"
+      "offer": "The offer",
+      "phone": "Try the RESHAPE phone"
     },
     "origin": {
       "label": "Where it began",

@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing, dirOf, type Locale } from '@/i18n/routing';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { WhatsAppFab } from '@/components/layout/WhatsAppFab';
 import { Reveal } from '@/components/motion/Reveal';
 import '@/styles/globals.css';
 
@@ -41,6 +42,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             {children}
           </main>
           <Footer locale={locale as Locale} />
+          <WhatsAppFab locale={locale as Locale} />
           <Reveal />
         </NextIntlClientProvider>
       </body>

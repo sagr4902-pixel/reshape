@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f3e9e2">
+<link rel="preload" as="image" href="/assets/design/facade-800.webp" fetchpriority="high">
 <title>جوال ريشيب — نموذج</title>
 <style>
 @font-face{font-family:Plex;src:url(/fonts/plex-ar-400.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -57,6 +58,7 @@ body.nocap{padding-bottom:0}
 .slides{position:absolute!important;inset:0;z-index:0;overflow:hidden}
 .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease;transform:scale(1.02)}
 .slides img.on{opacity:1;animation:kb 7s linear forwards}
+.slides img:first-child.on{transition:none}
 @keyframes kb{to{transform:scale(1.14) translateY(-8px)}}
 .slides::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,6,4,.62),rgba(10,6,4,.12) 38%,rgba(10,6,4,.2) 55%,rgba(10,6,4,.78))}
 .lk-logo{width:118px;margin-bottom:6px;filter:drop-shadow(0 2px 10px rgba(0,0,0,.4))}
@@ -647,7 +649,7 @@ body.nocap{padding-bottom:0}
   </div>
 </div>
 <div class="caption">افتح الجوال وشوف مين يتصل · نموذج غير منشور</div>
-<audio id="voice" preload="auto"></audio>
+<audio id="voice" preload="none"></audio>
 
 <script>
 const BASE='';const ASSETS={};const A=p=>ASSETS[p]||BASE+p;
@@ -658,7 +660,7 @@ const $=s=>document.querySelector(s);
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const LOC='ar-SA-u-ca-gregory-nu-arab';
-$('#voice').src='/assets/media/coach-call-v2.mp3';$('#voice').preload='auto';
+$('#voice').src='/assets/media/coach-call-v2.mp3';$('#voice').preload='none';
 
 /* ---------- fit device ---------- */
 function fit(){const capH=innerHeight>720?40:0;document.body.classList.toggle('nocap',!capH);const s=Math.min(1,(innerHeight-24-capH)/880,(innerWidth-20)/421);$('#device').style.transform=`scale(${s})`;$('#device').style.margin=`${(880*s-880)/2}px ${(421*s-421)/2}px`}
@@ -969,7 +971,8 @@ document.addEventListener('click',e=>{const n=e.target.closest('[data-note]');if
 let curChat=null;
 $('#lkLogo').src=A('/assets/brand/reshape-wordmark-light.png');
 const SLIDES=['/assets/design/facade-800.webp','/assets/design/t-rig-480.webp','/assets/design/t-warrior-480.webp','/assets/design/t-juice-480.webp','/assets/design/t-strength-480.webp','/assets/design/t-turf-480.webp'];
-$('#slides').innerHTML=SLIDES.map((u,i)=>`<img src="${A(u)}" alt="" class="${i?'':'on'}">`).join('');
+$('#slides').innerHTML=SLIDES.map((u,i)=>i?`<img data-src="${A(u)}" alt="">`:`<img src="${A(u)}" alt="" class="on" fetchpriority="high">`).join('');
+addEventListener('load',()=>setTimeout(()=>document.querySelectorAll('#slides img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')}),700));
 let si=0;setInterval(()=>{if(unlocked)return;const im=$('#slides').children;im[si].classList.remove('on');si=(si+1)%im.length;void im[si].offsetWidth;im[si].classList.add('on')},4200);
 $('#startBtn').onclick=e=>{e.stopPropagation();unlock()};
 $('#screen').classList.add('light');

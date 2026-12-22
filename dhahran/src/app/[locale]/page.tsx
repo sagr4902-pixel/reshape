@@ -88,6 +88,9 @@ export default async function HomePage({ params }: Props) {
             <a href="#offer" className="btn btn-line" data-testid="hero-offer">
               {s('hero.offer')}
             </a>
+            <a href="/phone.html" className="btn btn-line" data-testid="hero-phone">
+              {s('hero.phone')} <span aria-hidden="true">📱</span>
+            </a>
           </div>
         </FacadeHero>
       </div>

@@ -47,7 +47,7 @@ export function StoryRail({ steps, label, of }: { steps: { id: string; label: st
       <div className="story-bar" aria-hidden="true">
         <span style={{ transform: `scaleX(${progress})` }} />
       </div>
-      <nav className="story-rail" aria-label={label} data-testid="story-rail">
+      <nav className="story-rail" data-hidden={active === 0} aria-label={label} data-testid="story-rail">
         <ol>
           {steps.map((s, i) => (
             <li key={s.id} aria-current={i === active ? 'step' : undefined}>

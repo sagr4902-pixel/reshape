@@ -48,7 +48,7 @@ export async function ClipStrip({ locale, only }: { locale: Locale; only?: strin
           ))}
         </div>
       )}
-      <ul className="strip-row" data-strip="">
+      <ul className={`strip-row ${items.length < 5 ? 'strip-few' : ''}`} data-strip="">
         {items.map((m) => (
           <li key={m.id} data-group={m.group}>
             <button type="button" className="clip" data-clip={m.src} data-poster={m.poster} data-caption={m.caption[locale]} data-testid="reel-card">

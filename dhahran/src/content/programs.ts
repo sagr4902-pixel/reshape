@@ -32,8 +32,8 @@ export const programs: Program[] = [
       en: ['Pulling and pushing strength', 'Core stability and body control', 'Mobility and joint range', 'Static and dynamic skills'],
     },
     benefits: {
-      ar: ['تدرّج واضح يناسب مستواك الحالي', 'تدريب يركّز على جودة الحركة قبل صعوبتها', 'عقلات على امتداد جدران الصالة، مع حلق وسلّم سويدي'],
-      en: ['A clear progression that fits your current level', 'Training that puts movement quality before difficulty', 'Bars along the walls of the hall, with rings and wall bars'],
+      ar: ['تدرّج واضح يناسب مستواك الحالي', 'تدريب يركّز على جودة الحركة قبل صعوبتها', 'عقلة وحلق وعوارض، لكل مستوى'],
+      en: ['A clear progression that fits your current level', 'Training that puts movement quality before difficulty', 'Bars, rings and low bars for every level'],
     },
     availability: 'planned',
     audiences: ['adult'],
@@ -128,8 +128,8 @@ export const programs: Program[] = [
       en: ['Interval running and pacing', 'Sled, carry and push stations', 'Muscular endurance', 'Transitions between stations'],
     },
     benefits: {
-      ar: ['مسار عشبي داخلي وأجهزة جري وتجديف ودراجات هوائية', 'جلسات تتدرّج بحسب المستوى', 'هدف تدريبي واضح لكل جلسة'],
-      en: ['An indoor turf lane with treadmills, rowers and air bikes', 'Sessions that scale by level', 'A clear training purpose for every session'],
+      ar: ['جري وتجديف ودراجات هوائية إلى جانب محطات القوة', 'جلسات تتدرّج بحسب المستوى', 'هدف تدريبي واضح لكل جلسة'],
+      en: ['Running, rowing and air bikes alongside the strength stations', 'Sessions that scale by level', 'A clear training purpose for every session'],
     },
     availability: 'planned',
     audiences: ['adult'],

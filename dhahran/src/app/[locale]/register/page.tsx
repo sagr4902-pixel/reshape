@@ -9,6 +9,9 @@ import { HELP_ME_CHOOSE } from '@/features/leads/constants';
 import { LeadForm, type LeadFormLabels } from '@/features/leads/LeadForm';
 import { WhatsAppRequest } from '@/features/leads/WhatsAppRequest';
 import { ExternalLink } from '@/components/ui/ExternalLink';
+import { Caret } from '@/components/type/strokes';
+import { WORDS } from '@/features/reps/words';
+import { PageHead } from '@/features/reps/PageHead';
 
 type SP = Record<string, string | string[] | undefined>;
 type Props = { params: Promise<{ locale: Locale }>; searchParams: Promise<SP> };
@@ -33,6 +36,7 @@ export default async function RegisterPage({ params, searchParams }: Props) {
   const e = env();
   const t = await getTranslations({ locale, namespace: 'register' });
   const c = await getTranslations({ locale, namespace: 'contact' });
+  const r = await getTranslations({ locale, namespace: 'r.register' });
 
   // Context arrives as IDs only and is checked against allow-lists; unknown values are ignored.
   const qp = one(sp.program);
@@ -88,68 +92,65 @@ export default async function RegisterPage({ params, searchParams }: Props) {
   };
 
   const whatsapp = (
-    <ExternalLink href={site.channels.whatsapp.url} event="contact_click" location="register" className="btn btn-dark">
+    <ExternalLink href={site.channels.whatsapp.url} event="contact_click" location="register" className="btn btn-ink">
       {c('whatsapp')} <bdi className="ltr">{site.channels.whatsapp.e164}</bdi>
     </ExternalLink>
   );
+  // “Book a first visit” buttons lead here with their own title.
+  const visit = intent === 'trial-request';
 
   return (
-    <section className="sec">
-      <div className="wrap grid gap-10 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <h1 className="t-1">{t('title')}</h1>
-          <div className="bar mt-6 w-[min(100%,300px)]" aria-hidden="true" />
-          <p className="lead mt-9">{e.leadsEnabled ? t('intro') : t('wa.intro')}</p>
-          {program && (
-            <p className="mt-6 rounded-lg bg-sand/70 p-4" data-testid="register-context">
-              <span className="font-semibold">{t('contextProgram', { program: program.title[locale] })}</span>
-              <span className="mute block text-[0.92rem]">{t('contextChange')}</span>
-            </p>
-          )}
-        </div>
-        <div className="lg:col-span-7">
-          {e.leadsEnabled ? (
-            <div className="rounded-lg border border-line bg-panel p-5 sm:p-8">
-              {!e.privacyNoticeFinal && (
-                <p className="mb-6 rounded border border-steel bg-white px-3 py-2 text-[0.9rem]" data-testid="draft-notice">
-                  {t('draftNotice')}
-                </p>
-              )}
-              <LeadForm
-                locale={locale}
-                labels={labels}
-                programs={programs.map((p) => ({ id: p.id, title: p.title[locale], guardian: p.audiences.includes('guardian') && !p.audiences.includes('adult') && p.id !== 'football-performance' }))}
-                intents={INTENTS}
-                initial={{ programId, intent, zoneId, source }}
-                noticeVersion={e.privacyNoticeVersion}
-              />
-              <noscript>
-                <p className="mt-6 rounded border-2 border-ink p-4">{t('noscript')}</p>
-                <p className="mt-3">{whatsapp}</p>
-              </noscript>
-            </div>
-          ) : (
-            // Requests cannot be stored: the visitor sends theirs on WhatsApp instead. No form, no fake success.
-            <WhatsAppRequest
-              labels={{
-                program: t('program.label'),
-                programHelp: t('program.help'),
-                intent: t('intent.label'),
-                intents: labels.intents,
-                trialNote: t('trialNote'),
-                greeting: t('wa.greeting'),
-                previewTitle: t('wa.previewTitle'),
-                send: t('wa.send'),
-                note: t('wa.note', { phone: site.channels.whatsapp.e164 }),
-              }}
-              programs={programs.map((p) => ({ id: p.id, title: p.shortTitle[locale] }))}
-              intents={WHATSAPP_INTENTS}
-              initial={{ programId, intent: (WHATSAPP_INTENTS as readonly string[]).includes(intent) ? intent : WHATSAPP_INTENTS[0] }}
-              url={site.channels.whatsapp.url}
+    <div className="on-sand reg">
+      <PageHead word={WORDS[visit ? 'visit' : 'register'][locale]} tone="sand" fill={80} cap="7.5rem" className="head-form" sub={visit ? r('visitNote') : e.leadsEnabled ? t('intro') : t('wa.intro')} art={<Caret />}>
+        {program && (
+          <p className="reg-context" data-testid="register-context">
+            <span className="font-semibold">{t('contextProgram', { program: program.title[locale] })}</span>
+            <span className="soft block text-[0.94rem]">{t('contextChange')}</span>
+          </p>
+        )}
+      </PageHead>
+      <div className="wrap reg-form">
+        {e.leadsEnabled ? (
+          <div className="card">
+            {!e.privacyNoticeFinal && (
+              <p className="mb-6 border-2 border-steel bg-white px-3 py-2 text-[0.94rem]" data-testid="draft-notice">
+                {t('draftNotice')}
+              </p>
+            )}
+            <LeadForm
+              locale={locale}
+              labels={labels}
+              programs={programs.map((p) => ({ id: p.id, title: p.title[locale], guardian: p.audiences.includes('guardian') && !p.audiences.includes('adult') && p.id !== 'football-performance' }))}
+              intents={INTENTS}
+              initial={{ programId, intent, zoneId, source }}
+              noticeVersion={e.privacyNoticeVersion}
             />
-          )}
-        </div>
+            <noscript>
+              <p className="mt-6 border-2 border-ink p-4">{t('noscript')}</p>
+              <p className="mt-3">{whatsapp}</p>
+            </noscript>
+          </div>
+        ) : (
+          // Requests cannot be stored: the visitor sends theirs on WhatsApp instead. No form, no fake success.
+          <WhatsAppRequest
+            labels={{
+              program: t('program.label'),
+              programHelp: t('program.help'),
+              intent: t('intent.label'),
+              intents: labels.intents,
+              trialNote: t('trialNote'),
+              greeting: t('wa.greeting'),
+              previewTitle: t('wa.previewTitle'),
+              send: t('wa.send'),
+              note: t('wa.note', { phone: site.channels.whatsapp.e164 }),
+            }}
+            programs={programs.map((p) => ({ id: p.id, title: p.shortTitle[locale] }))}
+            intents={WHATSAPP_INTENTS}
+            initial={{ programId, intent: (WHATSAPP_INTENTS as readonly string[]).includes(intent) ? intent : WHATSAPP_INTENTS[0] }}
+            url={site.channels.whatsapp.url}
+          />
+        )}
       </div>
-    </section>
+    </div>
   );
 }

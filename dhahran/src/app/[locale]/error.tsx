@@ -11,12 +11,12 @@ export default function ErrorPage({ reset }: { error: Error; reset: () => void }
   const locale = useParams()?.locale === 'en' ? 'en' : 'ar';
   const t = COPY[locale];
   return (
-    <section className="sec">
-      <div className="wrap max-w-2xl" role="alert">
-        <h1 className="t-1">{t.title}</h1>
-        <p className="lead mt-4">{t.body}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <button type="button" onClick={reset} className="btn btn-dark">
+    <section className="head phead on-ink">
+      <div className="wrap" role="alert">
+        <h1 className="h2">{t.title}</h1>
+        <p className="sub mt-3">{t.body}</p>
+        <div className="acts">
+          <button type="button" onClick={reset} className="btn btn-fire">
             {t.retry}
           </button>
           <a href={`/${locale}`} className="btn btn-line">

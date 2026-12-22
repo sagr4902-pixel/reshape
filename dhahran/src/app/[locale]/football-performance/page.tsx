@@ -3,8 +3,12 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/seo';
-import { designImage, programById, registerHref } from '@/content';
-import { ProgramHero, ProgramSections } from '@/features/programs/ProgramSections';
+import { programById, registerHref } from '@/content';
+import { GoalNet } from '@/components/type/strokes';
+import { WORDS } from '@/features/reps/words';
+import { PageHead } from '@/features/reps/PageHead';
+import { NextStep } from '@/features/reps/NextStep';
+import { Answers, Themes } from '@/features/reps/ProgramBody';
 
 type Props = { params: Promise<{ locale: Locale }> };
 
@@ -18,35 +22,48 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({ locale, path: '/football-performance', title: t('metaTitle'), description: t('metaDescription'), siteName: m('siteName') });
 }
 
+/** No packages are sold for this program: the one step is a conversation. */
 export default async function FootballPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'football' });
-  const c = await getTranslations({ locale, namespace: 'common' });
   const program = programById('football-performance')!;
   const cta = registerHref({ program: program.id, intent: 'membership-consultation', src: 'football' });
   return (
     <>
-      <ProgramHero eyebrow={t('eyebrow')} title={program.title[locale]} summary={program.summary[locale]} imageId={program.imageId} imageAlt={designImage(program.imageId).alt[locale]} note={c('conceptNote')}>
-        <Link href={cta} className="btn btn-primary mt-8" data-testid="football-cta">
+      <PageHead word={WORDS.football[locale]} tone="ink" kind="under" fill={46} sub={program.summary[locale]} className="head-goal" art={<GoalNet />}>
+        <Link href={cta} className="btn btn-fire" data-testid="football-cta">
           {t('cta')}
         </Link>
-      </ProgramHero>
-      <section className="border-b border-line bg-panel py-12">
+      </PageHead>
+      <Themes program={program} locale={locale} tone="fire" />
+      <section className="sec on-chalk" aria-labelledby="how-h">
         <div className="wrap">
-          <h2 className="t-3">{t('processTitle')}</h2>
-          <ol className="mt-6 grid gap-6 md:grid-cols-3">
+          <h2 id="how-h" className="h2">
+            {t('processTitle')}
+          </h2>
+          <ol className="ladder ladder-3 mt-8" data-in="">
             {(['one', 'two', 'three'] as const).map((k, i) => (
-              <li key={k} className="border-t-4 border-ink pt-4">
-                <span className="ltr font-[family-name:var(--font-latin)] text-accent-ink">{`0${i + 1}`}</span>
-                <p className="mt-1 text-[1.15rem] font-semibold">{t(`process.${k}.t`)}</p>
-                <p className="mute mt-1">{t(`process.${k}.d`)}</p>
+              <li key={k} style={{ '--n': i, '--w': `${(i + 1) * 33}%` } as React.CSSProperties}>
+                <i aria-hidden="true" />
+                <span className="d ladder-t">{t(`process.${k}.t`)}</span>
+                <span className="soft">{t(`process.${k}.d`)}</span>
               </li>
             ))}
           </ol>
         </div>
       </section>
-      <ProgramSections program={program} locale={locale} source="football" />
+      <Answers program={program} locale={locale} location="football">
+        <div className="clauses mt-8">
+          <h2 className="h3">{t('boundTitle')}</h2>
+          <ul className="mt-2">
+            {program.boundaries![locale].map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
+        </div>
+      </Answers>
+      <NextStep locale={locale} source="football" first={{ href: cta, label: t('cta') }} sub={program.audienceNote[locale]} tone="ink" />
     </>
   );
 }

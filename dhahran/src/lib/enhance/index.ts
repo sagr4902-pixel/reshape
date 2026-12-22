@@ -2,6 +2,7 @@ import { track, type EventName } from '@/lib/analytics';
 import { currentCampaign, withCampaign } from '@/lib/campaign';
 import { clips } from './clips';
 import { hold } from './hold';
+import { live } from './live';
 
 /**
  * Everything on the page that moves or reacts, attached to server-rendered
@@ -131,6 +132,6 @@ function menu(): Off {
 }
 
 export function enhance(): Off {
-  const offs = [reveal(), reps(), header(), clocks(), outbound(), menu(), clips(), hold()];
+  const offs = [reveal(), reps(), header(), clocks(), outbound(), menu(), clips(), hold(), live(calm())];
   return () => offs.forEach((off) => off());
 }

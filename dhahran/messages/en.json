@@ -1052,6 +1052,103 @@
           "a": "Choose a package here and complete the payment in the official RESHAPE store."
         }
       }
+    },
+    "programs": {
+      "eyebrow": "Training",
+      "sub": "Three sports for adults, plus programs for kids. You choose, we plan.",
+      "list": "Programs",
+      "tiles": {
+        "calisthenics": {
+          "t": "Calisthenics",
+          "s": "The core sport: pull, push and control your own body"
+        },
+        "hybrid-endurance": {
+          "t": "HYROX",
+          "s": "Running and strength stations"
+        },
+        "functional-training": {
+          "t": "CrossFit",
+          "s": "Lift, jump and carry"
+        },
+        "kids": {
+          "t": "Kids",
+          "s": "Movement, balance, confidence"
+        },
+        "football-performance": {
+          "t": "Football",
+          "s": "Physical preparation for players"
+        },
+        "kids-martial-arts": {
+          "t": "For kids too: martial arts",
+          "s": "The discipline and details will be announced later"
+        }
+      },
+      "band": "One membership opens every calisthenics, HYROX and CrossFit class. Combine them as you like."
+    },
+    "program": {
+      "train": "What you train",
+      "who": "Who it’s for",
+      "find": "What you’ll find here",
+      "plans": "Prices and packages",
+      "watch": "Watch them train",
+      "start": "How do we start?",
+      "layers": "Four layers of strength",
+      "ask": "Have a question?",
+      "inside": "Part of the adult membership"
+    },
+    "next": {
+      "sub": "Pick your package now, or book a first visit and we’ll find your starting point.",
+      "subKids": "Pick your child’s package now, or ask us first."
+    },
+    "kidsPage": {
+      "eyebrow": "Kids programs",
+      "learn": "What will your child learn?",
+      "promise": "At the end of each term we show you a skill your child has mastered, and what comes next.",
+      "voices": "Heard on championship day",
+      "watch": "Tap any picture to watch the clip",
+      "data": "We ask for nothing about your child"
+    },
+    "community": {
+      "eyebrow": "Community",
+      "stories": "Hear it from them",
+      "clips": "All clips",
+      "changes": "What changes?",
+      "phoneT": "Try the RESHAPE phone",
+      "phoneD": "A phone you can open and explore: members’ chats and voice notes, clips and plans.",
+      "phoneCta": "Open the phone",
+      "teamT": "We train champions, and compete with them"
+    },
+    "about": {
+      "eyebrow": "RESHAPE Dhahran",
+      "board": "Reshape the way you live",
+      "juice": "Juice bar",
+      "care": "Facilities",
+      "more": "More than training",
+      "sub": "A Saudi sports and movement company. The Champions Chamber in Dhahran is its first club.",
+      "coach": "Who leads you"
+    },
+    "members": {
+      "eyebrow": "Memberships",
+      "sub": "The longer you stay, the less each month costs.",
+      "extras": "Extras",
+      "faq": "Before you join",
+      "help": "Not sure? Tell us your goal and we’ll suggest the right package."
+    },
+    "contact": {
+      "eyebrow": "Contact",
+      "sub": "WhatsApp is fastest. The message is already written; you just send it.",
+      "write": "Write to us",
+      "follow": "Follow us",
+      "shop": "Join",
+      "soon": "Before we open"
+    },
+    "register": {
+      "visitNote": "The club has not opened yet. We’ll contact you as soon as visit times are available."
+    },
+    "lost": "Your next rep starts here:",
+    "live": {
+      "stop": "Pause motion",
+      "go": "Play motion"
     }
   }
 }

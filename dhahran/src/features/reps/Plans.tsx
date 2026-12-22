@@ -107,6 +107,54 @@ export async function PlanSet({ locale, source, groups = ['adult', 'kids'], prog
   );
 }
 
+/** Services beside a membership: a pause, travel days, a personal session. */
+export async function Extras({ locale }: { locale: Locale }) {
+  const t = await getTranslations({ locale, namespace: 'memberships' });
+  const r = await getTranslations({ locale, namespace: 'r.plans' });
+  const c = await getTranslations({ locale, namespace: 'common' });
+  return (
+    <ul className="extras">
+      {publicMemberships(locale)
+        .filter((m) => m.group === 'extra')
+        .map((m) => {
+          const a = m.action;
+          const exact = a.kind === 'purchase' && a.price.kind === 'exact' ? a.price : null;
+          const was = exact?.previousAmountMinor ? formatPrice(exact.previousAmountMinor, locale) : null;
+          return (
+            <li key={m.id} data-testid={`membership-${m.id}`} data-action={a.kind}>
+              <span className="extras-t">{m.title}</span>
+              {exact ? (
+                <span className="extras-p" data-testid="membership-price">
+                  <span className="num">{formatPrice(exact.amountMinor, locale)}</span>
+                  {was && (
+                    <s className="ltr soft" aria-label={`${t('price.was')} ${was}`}>
+                      {was}
+                    </s>
+                  )}
+                </span>
+              ) : (
+                <span className="soft">{a.kind === 'purchase' ? t('price.seeStore') : t('price.pending')}</span>
+              )}
+              {a.kind === 'purchase' ? (
+                <Out href={a.url} event="membership_outbound_click" location="memberships" className="go">
+                  {r('buy')}
+                  <span className="sr-only">
+                    : {m.title} ({c('opensNewTab')})
+                  </span>
+                </Out>
+              ) : (
+                <Link href={registerHref({ intent: 'membership-consultation', src: 'memberships' })} className="go">
+                  {t('action.interest')}
+                  <span className="sr-only">: {m.title}</span>
+                </Link>
+              )}
+            </li>
+          );
+        })}
+    </ul>
+  );
+}
+
 /** Help for those who cannot decide: a message to the club, already written. */
 export async function AskLine({ locale, location }: { locale: Locale; location: string }) {
   const r = await getTranslations({ locale, namespace: 'r.plans' });

@@ -163,13 +163,13 @@ export function LeadForm({ locale, labels, programs, intents, initial, noticeVer
 
   if (status === 'success') {
     return (
-      <div className="rounded-lg border-2 border-ok bg-white p-6 sm:p-8" role="status" data-testid="lead-success">
-        <h2 ref={successRef} tabIndex={-1} className="t-3 outline-none">
+      <div className="border-4 border-ok bg-white p-6 sm:p-8" role="status" data-testid="lead-success">
+        <h2 ref={successRef} tabIndex={-1} className="h3 outline-none">
           {labels.successTitle}
         </h2>
         <p className="mt-3">{labels.successBody}</p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/programs" className="btn btn-dark">
+          <Link href="/programs" className="btn btn-ink">
             {labels.explore}
           </Link>
           <button
@@ -197,12 +197,12 @@ export function LeadForm({ locale, labels, programs, intents, initial, noticeVer
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-6" data-testid="lead-form" aria-describedby={id('note')}>
-      <p id={id('note')} className="mute text-[0.92rem]">
+      <p id={id('note')} className="note">
         {labels.requiredNote}
       </p>
 
       {errorList.length > 0 && (
-        <div ref={summaryRef} tabIndex={-1} role="alert" className="rounded-lg border-2 border-danger bg-white p-4 outline-none" data-testid="lead-errors">
+        <div ref={summaryRef} tabIndex={-1} role="alert" className="border-4 border-danger bg-white p-4 outline-none" data-testid="lead-errors">
           <p className="font-semibold text-danger">{labels.errors.summary}</p>
           <ul className="mt-2 list-disc space-y-1 ps-5">
             {errorList.map((er) => (
@@ -364,7 +364,7 @@ export function LeadForm({ locale, labels, programs, intents, initial, noticeVer
         </div>
       </div>
 
-      <button type="submit" className="btn btn-primary w-full sm:w-auto sm:min-w-[220px]" aria-disabled={status === 'submitting'} data-testid="lead-submit">
+      <button type="submit" className="btn btn-fire w-full sm:w-auto sm:min-w-[220px]" aria-disabled={status === 'submitting'} data-testid="lead-submit">
         {status === 'submitting' ? labels.submitting : labels.submit}
       </button>
     </form>

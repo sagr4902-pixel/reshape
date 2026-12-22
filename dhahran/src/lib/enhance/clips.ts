@@ -28,7 +28,7 @@ export function clips(): () => void {
     const el = e.target as Element;
     const card = el.closest<HTMLButtonElement>('[data-clip]');
     if (card) {
-      list = $$<HTMLButtonElement>('[data-clip]', card.closest('[data-clips]') ?? document).filter((x) => !x.closest('[hidden]'));
+      list = $$<HTMLButtonElement>('[data-clip]', card.closest('[data-clips]') ?? document).filter((x) => x.getClientRects().length); // only what is shown now
       dlg.showModal();
       return show(list.indexOf(card));
     }

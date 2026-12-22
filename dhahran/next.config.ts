@@ -50,6 +50,9 @@ const nextConfig: NextConfig = {
       { source: `/${l}/programs/crossfit`, destination: `/${l}/programs/functional-training`, permanent: true },
       // The club tour was withdrawn at the owner's request.
       { source: `/${l}/explore`, destination: `/${l}`, permanent: false },
+      // Folded into other pages in the new site.
+      { source: `/${l}/training`, destination: `/${l}/programs`, permanent: false },
+      { source: `/${l}/club`, destination: `/${l}/about#club`, permanent: false },
       { source: `/${l}/pricing`, destination: `/${l}/memberships`, permanent: true },
     ]);
   },

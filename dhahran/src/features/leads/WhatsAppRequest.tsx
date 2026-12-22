@@ -59,18 +59,18 @@ export function WhatsAppRequest({
   );
 
   return (
-    <div className="rounded-lg border border-line bg-panel p-5 sm:p-8" data-testid="wa-request">
+    <div className="card" data-testid="wa-request">
       {chips('program', labels.program, options, programId, setProgramId)}
       {chips('intent', labels.intent, intents.map((id) => ({ id, title: labels.intents[id] })), intent, setIntent)}
-      {intent === 'trial-request' && <p className="mute mt-3 text-[0.92rem]">{labels.trialNote}</p>}
+      {intent === 'trial-request' && <p className="note mt-3">{labels.trialNote}</p>}
       <p className="mt-7 font-semibold">{labels.previewTitle}</p>
       <p className="wa-bubble" data-testid="wa-preview" aria-live="polite">
         {message}
       </p>
-      <ExternalLink href={whatsappHref(url, message)} event="contact_click" location="register" className="btn btn-primary mt-6 w-full justify-center text-[1.1rem]" testId="wa-request-send">
+      <ExternalLink href={whatsappHref(url, message)} event="contact_click" location="register" className="btn btn-fire mt-6 w-full text-[1.1rem]" testId="wa-request-send">
         {labels.send}
       </ExternalLink>
-      <p className="mute mt-3 text-[0.92rem]">{labels.note}</p>
+      <p className="note mt-3">{labels.note}</p>
     </div>
   );
 }

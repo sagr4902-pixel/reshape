@@ -9,7 +9,9 @@ import type { CSSProperties, ReactNode } from 'react';
  *
  * `a` and `b` are the letters on either side of the stroke (`b` empty in English)
  * and `em` is their width at font-size 1, measured once, so the word can be sized
- * to its line without scripts. The whole phrase is given to assistive technology.
+ * to its line without scripts. The heading itself is the whole phrase as plain text;
+ * the drawn word beside it is hidden from assistive technology, letter by letter, so
+ * that what hangs from the stroke may still be pressed.
  */
 export interface Word {
   text: string;
@@ -20,6 +22,8 @@ export interface Word {
   em: number;
   /** How far the lead sits down into the word, in its own size; less where the letters below carry dots. */
   lift?: number;
+  /** The stroke leaves from the top of the last letter: a final T has no foot to draw out. */
+  top?: boolean;
 }
 
 const ZWJ = '\u200d';
@@ -41,35 +45,43 @@ export function Lockup({
   /** Largest font size, any CSS length. */
   cap?: string;
   className?: string;
-  /** Decoration attached to the bar. */
+  /** Whatever stands on the bar or hangs from it. */
   children?: ReactNode;
 }) {
   const style = { '--em': word.em, ...(word.lift !== undefined ? { '--lift': word.lift } : {}), ...(fill ? { '--fill': fill } : {}), ...(cap ? { '--cap': cap } : {}) } as CSSProperties;
   return (
     <div className={`lock ${className}`} data-in="">
-      <Tag id={id} className="lock-in" style={style}>
-        <span className="sr-only">{word.text}</span>
-        <span aria-hidden="true">
-          {word.lead && <span className="lock-lead">{word.lead}</span>}
-          <span className="lock-word">
-            <span>
-              {word.a}
-              {word.b && ZWJ}
-            </span>
-            <span className="kash">
-              <b />
-              {children}
-            </span>
-            {word.b && (
-              <span className="lock-tail">
-                {ZWJ}
-                {word.b}
-              </span>
-            )}
-          </span>
-          {word.after && <span className="lock-after">{word.after}</span>}
-        </span>
+      <Tag id={id} className="sr-only">
+        {word.text}
       </Tag>
+      <div className="lock-in" style={style}>
+        {word.lead && (
+          <span aria-hidden="true" className="lock-lead">
+            {word.lead}
+          </span>
+        )}
+        <span className="lock-word">
+          <span aria-hidden="true">
+            {word.a}
+            {word.b && ZWJ}
+          </span>
+          <span className={word.top ? 'kash kash-top' : 'kash'}>
+            <b />
+            {children}
+          </span>
+          {word.b && (
+            <span aria-hidden="true" className="lock-tail">
+              {ZWJ}
+              {word.b}
+            </span>
+          )}
+        </span>
+        {word.after && (
+          <span aria-hidden="true" className="lock-after">
+            {word.after}
+          </span>
+        )}
+      </div>
     </div>
   );
 }
@@ -78,15 +90,22 @@ export function Lockup({
 export function Stretch({ children }: { children: string }) {
   const [a, b] = children.split('~');
   if (b === undefined) return children;
+  // The stretched word itself never breaks over two lines.
+  const from = a.lastIndexOf(' ') + 1;
+  const to = b.includes(' ') ? b.indexOf(' ') : b.length;
   return (
     <>
       <span className="sr-only">{a + b}</span>
       <span aria-hidden="true">
-        {a}
-        {ZWJ}
-        <i className="k" />
-        {ZWJ}
-        {b}
+        {a.slice(0, from)}
+        <span className="whitespace-nowrap">
+          {a.slice(from)}
+          {ZWJ}
+          <i className="k" />
+          {ZWJ}
+          {b.slice(0, to)}
+        </span>
+        {b.slice(to)}
       </span>
     </>
   );

@@ -13,9 +13,10 @@ import { live } from './live';
 type Off = () => void;
 const $$ = <T extends HTMLElement>(q: string, root: ParentNode = document) => Array.from(root.querySelectorAll<T>(q));
 
+/** Less motion was asked for, data is being saved, the line is slow or the phone is weak: show the page still. */
 export const calm = () => {
-  const c = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches || !!c?.saveData;
+  const n = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean; effectiveType?: string } };
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches || !!n.connection?.saveData || /2g/.test(n.connection?.effectiveType ?? '') || (n.deviceMemory ?? 8) <= 2;
 };
 
 /** Words stretch and things are hung as they come into view. */

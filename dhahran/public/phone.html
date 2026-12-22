@@ -92,6 +92,8 @@ body.nocap{padding-bottom:0}
 .widget .l p{font-size:.78rem;color:var(--gray);margin:16px 0 0}
 .widget .r small{display:block;font-size:.72rem;color:var(--gray);font-weight:700;margin-bottom:4px}
 .ev{display:block;border-inline-start:3px solid var(--accent);background:rgba(236,87,46,.12);border-radius:5px;padding:4px 8px;font-size:.76rem;margin-bottom:5px;line-height:1.35}
+/* offer running / offer over: one class on <html>, set by the deadline */
+html:not(.over) .o-over,html.over .o-live{display:none!important}
 .ev.g{border-color:#34c759;background:rgba(52,199,89,.14)}
 .ev em{font-style:normal;display:block;color:#6e6e73;font-size:.68rem;font-variant-numeric:tabular-nums}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);row-gap:20px;justify-items:center}
@@ -409,6 +411,7 @@ body.nocap{padding-bottom:0}
 @keyframes tick{0%{transform:translateY(-8px);opacity:.2}}
 .cd span{font-size:.68rem;opacity:.7}
 .kick{color:var(--accent);font-weight:700;font-size:.85rem;margin-bottom:10px}
+.plans{display:block;text-align:center;margin-top:14px;padding:10px;color:var(--accent);font-weight:700;text-decoration:none}
 .cta{display:block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;border-radius:14px;padding:15px;font-size:1.05rem;margin-top:18px;position:relative;overflow:hidden}
 .cta::after{content:"";position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:sheen 2.4s infinite}
 @keyframes sheen{from{left:-50%}to{left:120%}}
@@ -485,10 +488,11 @@ body.nocap{padding-bottom:0}
     <!-- HOME -->
     <div class="view wall" id="home">
       <button class="widget" data-open="calendar">
-        <div class="l"><small id="wDow"></small><b id="wDay"></b><p>عرضك ينتهي خلال <b id="wDays" style="font-size:.95rem;color:var(--accent)"></b></p></div>
+        <div class="l"><small id="wDow"></small><b id="wDay"></b><p><span class="o-live">عرضك ينتهي خلال <b id="wDays" style="font-size:.95rem;color:var(--accent)"></b></span><b class="o-over" style="font-size:.95rem;color:var(--accent)">الاشتراك مفتوح</b></p></div>
         <div class="r"><small>القادم</small>
           <span class="ev g">مكالمة: نواف الصقر<em>فائتة · قبل ٣ د</em></span>
-          <span class="ev">عرض شركاء النجاح<em>آخر يوم · ٢٣ ديسمبر</em></span>
+          <span class="ev o-live">عرض شركاء النجاح<em>آخر يوم · ٢٣ ديسمبر</em></span>
+          <span class="ev o-over">العضويات والأسعار<em>من متجر ريشيب الرسمي</em></span>
           <span class="ev" style="opacity:.75">زيارتك الأولى<em>نسجّل نقطة بدايتك</em></span>
         </div>
       </button>
@@ -582,9 +586,9 @@ body.nocap{padding-bottom:0}
     <!-- CLOCK -->
     <div class="view win" id="clock">
       <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" stroke="#2a2a2c" stroke-width="2" fill="none"/><circle id="ringArc" cx="50" cy="50" r="47" stroke="#f4a33b" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-dasharray="295.3" stroke-dashoffset="0"/></svg>
-        <div class="in"><small>عرض شركاء النجاح</small><b id="tmr"></b><em id="tmrD"></em></div></div>
+        <div class="in"><small>عرض شركاء النجاح</small><b id="tmr" class="o-live"></b><em id="tmrD" class="o-live"></em><b class="o-over" style="font-family:inherit">انتهى</b><em class="o-over">والاشتراك مفتوح</em></div></div>
       <div class="ctl"><button class="c1">إلغاء</button><button class="c2" data-open="safari">احجز</button></div>
-      <button class="tend" data-open="safari"><span>عند انتهاء العرض</span><span class="r">ينتهي الخصم ›</span></button>
+      <button class="tend" data-open="safari"><span>عند الانتهاء</span><span class="r">العضويات ›</span></button>
       <div class="tabs"><span><svg class="sf" width="28" height="28"><use href="#s-globe"/></svg><br>الساعة العالمية</span><span><svg class="sf" width="28" height="28"><use href="#s-alarm"/></svg><br>المنبه</span><span><svg class="sf" width="28" height="28"><use href="#s-stopwatch"/></svg><br>ساعة الإيقاف</span><span class="on"><svg class="sf" width="28" height="28"><use href="#s-timer"/></svg><br>المؤقت</span></div>
     </div>
 
@@ -609,10 +613,13 @@ body.nocap{padding-bottom:0}
             <div style="--i:2"><b>قوة تستمر</b>خطة ومتابعة</div>
             <div style="--i:3"><b>قوة تُرى</b>مجتمع وبطولات</div>
           </div>
-          <div class="kick">عرض شركاء النجاح · ينتهي خلال</div>
-          <div class="cd" id="finCd"></div>
-          <p style="margin-top:16px">المشتركون الأوائل هم من يبنون معنا هذا النادي من يومه الأول — ولذلك أنتم أول من يستحق الدعم.</p>
+          <div class="kick o-live">عرض شركاء النجاح · ينتهي خلال</div>
+          <div class="cd o-live" id="finCd"></div>
+          <p class="o-live" style="margin-top:16px">المشتركون الأوائل هم من يبنون معنا هذا النادي من يومه الأول — ولذلك أنتم أول من يستحق الدعم.</p>
+          <div class="kick o-over">الاشتراك مفتوح</div>
+          <p class="o-over">اختر باقتك وأكمل اشتراكك من متجر ريشيب الرسمي.</p>
           <a class="cta" id="payLink" target="_blank" rel="noopener">اشترك الآن من المتجر الرسمي</a>
+          <a class="plans" href="/ar/memberships">شاهد الباقات والأسعار أولًا ›</a>
         </div>
       </div>
       <div class="sbar2"><div class="url">reshape-sa.com</div><div class="tools"><button data-back style="color:var(--blue)"><svg class="sf" width="24" height="24"><use href="#s-fwd"/></svg></button><span style="opacity:.35"><svg class="sf" width="24" height="24"><use href="#s-back"/></svg></span><span><svg class="sf" width="24" height="24"><use href="#s-share"/></svg></span><span><svg class="sf" width="24" height="24"><use href="#s-book"/></svg></span><span><svg class="sf" width="24" height="24"><use href="#s-tabs"/></svg></span></div></div>
@@ -705,7 +712,11 @@ document.querySelectorAll('[data-open]').forEach(a=>{if(a.classList.contains('ap
 Object.entries(BADGES).forEach(([k,n])=>document.querySelectorAll(`.app[data-open="${k}"]`).forEach(a=>badge('#'+(a.closest('#dock')?'dock':'grid')+` [data-open="${k}"]`,n)));badge('#grid [data-open="fitness"]',4);
 document.querySelectorAll('.app.hot').forEach((a,i)=>a.style.setProperty('--d',(i*.55)+'s'));
 $('#accept').innerHTML=$('#decline').innerHTML=$('#hang').querySelector('i').innerHTML=`<svg viewBox="12 10 36 36" width="34" height="34">${HANDSET}</svg>`;
-$('#payLink').href=PAY;
+/* which post brought this visit: same key and rules as src/lib/campaign.ts */
+const CAMP=(()=>{const K='rs-campaign',ok=/^[a-z0-9][a-z0-9_-]{0,39}$/i;
+  const pick=q=>{const f=new URLSearchParams(q),o=new URLSearchParams();['utm_source','utm_medium','utm_campaign','utm_content'].forEach(k=>{const v=f.get(k);if(v&&ok.test(v))o.set(k,v)});return o.toString()};
+  let c=pick(location.search);try{if(c)sessionStorage.setItem(K,c);else c=pick(sessionStorage.getItem(K)||'')}catch(e){}return c})();
+$('#payLink').href=PAY+(CAMP?'?'+CAMP:'');
 $('#hero').style.backgroundImage=`url(${A('/assets/design/facade-800.webp')})`;
 $('#call').style.backgroundImage=`url(${A('/assets/design/t-rig-480.webp')})`;
 
@@ -717,12 +728,17 @@ function clock(){const d=new Date();const t=d.toLocaleTimeString('en-GB',{hour:'
   const s=document.getElementById('secHand');s&&s.setAttribute('transform',`rotate(${d.getSeconds()*6} 30 30)`)}
 clock();setInterval(clock,1000);
 function left(){let s=Math.max(0,Math.floor((END-Date.now())/1000));return{s0:s,d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60}}
+const isOver=()=>Date.now()>=END;
+const nWord=(n,one,two,few,many)=>n===1?one:n===2?two:ar(n)+' '+(n<=10?few:many);
+/* never "0 days": the last day counts in hours, the last hour in minutes */
+const leftWords=()=>{const t=left();return t.d?nWord(t.d,'يوم واحد','يومين','أيام','يومًا'):t.h?nWord(t.h,'ساعة','ساعتين','ساعات','ساعة'):nWord(Math.max(1,t.m),'دقيقة','دقيقتين','دقائق','دقيقة')};
 const prev={};
 function renderCd(el){const t=left();el.innerHTML=[['d','يوم'],['h','ساعة'],['m','دقيقة'],['s','ثانية']].map(([k,l])=>{const v=ar(String(t[k]).padStart(2,'0'));const ch=prev[k]!==undefined&&prev[k]!==v;return `<div><b class="${ch?'tick':''}">${v}</b><span>${l}</span></div>`}).join('');['d','h','m','s'].forEach(k=>prev[k]=ar(String(t[k]).padStart(2,'0')))}
-function tick(){const t=left();renderCd($('#finCd'));$('#wDays').textContent=ar(t.d)+' يوم';
-  $('#tmr').textContent=`${String(t.h).padStart(2,'0')}:${String(t.m).padStart(2,'0')}:${String(t.s).padStart(2,'0')}`;$('#tmrD').innerHTML='<svg class="sf" width="16" height="16"><use href="#s-bell"/></svg>+'+t.d+' يوم · ٢٣ ديسمبر';
+function tick(){if(isOver()){document.documentElement.classList.add('over');clearInterval(tickId);return}
+  const t=left();renderCd($('#finCd'));$('#wDays').textContent=leftWords();
+  $('#tmr').textContent=`${String(t.h).padStart(2,'0')}:${String(t.m).padStart(2,'0')}:${String(t.s).padStart(2,'0')}`;$('#tmrD').innerHTML='<svg class="sf" width="16" height="16"><use href="#s-bell"/></svg>'+(t.d?'+'+t.d+' يوم · ':'اليوم · ')+'٢٣ ديسمبر';
   $('#ringArc').setAttribute('stroke-dashoffset',String(295.3*(1-t.s0/(30*86400))))}
-tick();setInterval(tick,1000);
+let tickId=setInterval(tick,1000);tick();
 
 /* ---------- toast / banner ---------- */
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2300)}
@@ -731,7 +747,7 @@ const notif=(k,title,txt,tm='الآن',face)=>`<div class="notif">${face?`<span 
 function banner(html,onTap){const b=$('#banner');b.innerHTML=html;b.onclick=()=>{b.classList.remove('show');onTap&&onTap()};b.classList.add('show');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('show'),5500)}
 
 /* ---------- journey (Fitness rings) ---------- */
-const RINGS=[['coach','المدرب','اتصل على نواف واسمع رسالته','#fa114f','phone'],['base','الأساس','افتح محادثة الكاليسثنكس','#a6ff00','messages'],['people','المجتمع','اسمع تجارب أعضائنا في واتساب','#00f0ff','whatsapp'],['offer','العرض','افتح التقويم أو الساعة','#ff9f0a','calendar']];
+const RINGS=[['coach','المدرب','اتصل على نواف واسمع رسالته','#fa114f','phone'],['base','الأساس','افتح محادثة الكاليسثنكس','#a6ff00','messages'],['people','المجتمع','اسمع تجارب أعضائنا في واتساب','#00f0ff','whatsapp'],['offer',isOver()?'الاشتراك':'العرض','افتح التقويم أو الساعة','#ff9f0a','calendar']];
 const done=new Set();
 function drawRings(){
   $('#rings').innerHTML=RINGS.map(([k,,,c],i)=>{const r=44-i*10.5,L=2*Math.PI*r;return `<circle cx="50" cy="50" r="${r}" stroke="${c}" stroke-opacity=".22" stroke-width="8.5"/><circle cx="50" cy="50" r="${r}" stroke="${c}" stroke-width="8.5" stroke-dasharray="${L}" stroke-dashoffset="${done.has(k)?0:L*.97}" transform="rotate(-90 50 50)"/>`}).join('');
@@ -740,10 +756,10 @@ function drawRings(){
 }
 drawRings();
 function mark(k){if(done.has(k))return;done.add(k);drawRings();const r=RINGS.find(x=>x[0]===k);toast(`✓ أكملت حلقة ${r[1]} · ${ar(done.size)} من ٤`);
-  if(done.size===4)setTimeout(()=>!stack.includes('safari')&&banner(notif('safari','ريشيب','أكملت الحلقات الأربع 🔥 عرضك جاهز — اضغط هنا'),()=>{goHome();open('safari')}),1500)}
+  if(done.size===4)setTimeout(()=>!stack.includes('safari')&&banner(notif('safari','ريشيب','أكملت الحلقات الأربع 🔥 '+(isOver()?'اختر باقتك من هنا':'عرضك جاهز — اضغط هنا')),()=>{goHome();open('safari')}),1500)}
 
 /* ---------- lock ---------- */
-const lockN=[['phone','نواف الصقر','مكالمة فائتة (٢)','قبل ٣ د','ن'],['messages','الكاليسثنكس','جاهز لأول عقلة؟ 💪','قبل ١ د',A('/assets/design/t-rig-480.webp')],['calendar','التقويم','عرض شركاء النجاح · ينتهي ٢٣ ديسمبر','الآن']];
+const lockN=[['phone','نواف الصقر','مكالمة فائتة (٢)','قبل ٣ د','ن'],['messages','الكاليسثنكس','جاهز لأول عقلة؟ 💪','قبل ١ د',A('/assets/design/t-rig-480.webp')],['calendar','التقويم',isOver()?'الاشتراك مفتوح · الباقات والأسعار بانتظارك':'عرض شركاء النجاح · ينتهي ٢٣ ديسمبر','الآن']];
 (async()=>{await sleep(800);for(const n of lockN){$('#notifs').insertAdjacentHTML('beforeend',notif(...n));await sleep(1500)}})();
 let unlocked=false,AC=null;
 function unlock(){if(unlocked)return;unlocked=true;$('#lock').classList.add('gone');setStatus();
@@ -962,7 +978,7 @@ document.addEventListener('click',e=>{const n=e.target.closest('[data-note]');if
   $('#week').innerHTML=Array.from({length:7},(_,i)=>{const x=new Date(start);x.setDate(start.getDate()+i);const t=x.toDateString()===d.toDateString();return `<div class="${t?'t':''}">${x.toLocaleDateString(LOC,{weekday:'narrow'})}<b>${ar(x.getDate())}</b></div>`}).join('');
   const h=d.getHours();const rows=[];for(let i=Math.max(7,h-1);i<=Math.max(7,h-1)+8;i++){
     let ev='';if(i===Math.max(7,h-1)+1)ev='<div class="cev g"><b>مكالمة فائتة: نواف الصقر</b>المدرب الرئيسي</div>';
-    if(i===Math.max(7,h-1)+3)ev='<div class="cev"><b>عرض شركاء النجاح 🔥</b>للمشتركين الجدد · ينتهي الأربعاء ٢٣ ديسمبر ١١:٥٩ م</div>';
+    if(i===Math.max(7,h-1)+3)ev=isOver()?'<div class="cev"><b>الاشتراك مفتوح</b>الباقات والأسعار من متجر ريشيب الرسمي</div>':'<div class="cev"><b>عرض شركاء النجاح 🔥</b>للمشتركين الجدد · ينتهي الأربعاء ٢٣ ديسمبر ١١:٥٩ م</div>';
     if(i===Math.max(7,h-1)+5)ev='<div class="cev" style="opacity:.8"><b>زيارتك الأولى</b>نتعرّف على مستواك ونسجّل نقطة بدايتك</div>';
     rows.push(`<div style="text-align:center">${ar(((i+11)%12)+1)} ${i<12?'ص':'م'}</div><div>${ev}</div>`)}
   $('#day').innerHTML=`<div class="dayline">${rows.join('')}</div><div style="padding:16px"><button class="cta" style="width:100%" data-open="safari">احجز مكانك</button></div>`})();
@@ -984,7 +1000,7 @@ const NUDGES=[
  ()=>!done.has('people')&&[notif('whatsapp','ماجد جابر','🎤 رسالة صوتية','الآن',A('/assets/media/story-majed.webp')),()=>{open('whatsapp');openWA('majed')}],
  ()=>!done.has('base')&&[notif('messages','الكاليسثنكس','لسّا ما رديت علي 👀','الآن',IMG('t-rig')),()=>{open('messages');openChat('cal')}],
  ()=>!done.has('people')&&[notif('photos','الصور','ذكريات جديدة: يوم البطولة في ريشيب 🎬'),()=>open('photos')],
- ()=>[notif('safari','عرض شركاء النجاح',`ينتهي بعد ${ar(left().d)} يوم — للمشتركين الجدد`),()=>open('safari')],
+ ()=>[isOver()?notif('safari','ريشيب','الاشتراك مفتوح — شاهد الباقات والأسعار'):notif('safari','عرض شركاء النجاح',`ينتهي بعد ${leftWords()} — للمشتركين الجدد`),()=>open('safari')],
  ()=>BADGES.notes&&[notif('notes','الملاحظات','Re.Build · Re.Create · Reshape your lifestyle'),()=>open('notes')],
 ];let ni=0;
 setInterval(()=>{if(!unlocked||stack.length||$('#banner').classList.contains('show')||Date.now()-lastAct<14000)return;

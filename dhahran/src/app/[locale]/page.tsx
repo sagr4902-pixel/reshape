@@ -8,6 +8,7 @@ import { env } from '@/lib/env';
 import { designImage, offer, offerState, programById } from '@/content';
 import { coaches, media, stories } from '@/content/club';
 import { FacadeHero } from '@/features/home/FacadeHero';
+import { OfferSwitch } from '@/features/offer/Countdown';
 import { OfferBar } from '@/features/offer/OfferBar';
 import { OfferSection, Teaser } from '@/features/home/StorySections';
 import { GalleryReel } from '@/features/gallery/GalleryReel';
@@ -17,6 +18,9 @@ type Props = { params: Promise<{ locale: Locale }> };
 
 // Prerendered per locale. Environment flags are read at build time (see docs/deployment.md).
 export const dynamic = 'error';
+
+// Re-checked hourly, so the page moves on by itself when the offer ends.
+export const revalidate = 3600;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
@@ -62,12 +66,28 @@ export default async function HomePage({ params }: Props) {
   const q = (txt: string) => (locale === 'ar' ? `«${txt}»` : `“${txt}”`);
   const arrow = <span className="arrow" aria-hidden="true">→</span>;
   const steps = SCENES.map((id) => ({ id, label: id === 's-start' ? h('hero.facadeLabel') : s(`${id === 'offer' ? 'offer' : id.slice(2)}.label`) }));
+  const heroOffer = (
+    <a href="#offer" className="btn btn-primary" data-testid="hero-offer">
+      {h('hero.ctaOffer')}
+    </a>
+  );
+  const heroPlans = (
+    <Link href="/memberships" className="btn btn-primary" data-testid="hero-memberships">
+      {h('offer.openCta')}
+    </Link>
+  );
   const groups = ['championships', 'sessions', 'community', 'kids', 'interviews'].filter((g) => media.some((m) => m.group === g));
 
   return (
     <>
-      {(state.kind === 'announced' || state.kind === 'live') && (
-        <OfferBar endsAt={state.endsAt} title={offer.title[locale]} cta={state.kind === 'live' ? h('offer.cta') : h('offer.ctaInterest')} dayLabel={h('offer.days')} />
+      {(state.kind === 'announced' || state.kind === 'live' || state.kind === 'ended') && (
+        <OfferBar
+          endsAt={state.endsAt}
+          title={offer.title[locale]}
+          cta={state.kind === 'announced' ? h('offer.ctaInterest') : h('offer.cta')}
+          dayLabel={h('offer.days')}
+          after={{ title: h('offer.openTitle'), cta: h('offer.openCta'), href: `/${locale}/memberships` }}
+        />
       )}
       <StoryRail steps={steps} label={s('nav.label')} of={s('nav.of')} />
 
@@ -82,11 +102,17 @@ export default async function HomePage({ params }: Props) {
           <div className="bar mt-5 w-[min(100%,300px)] text-paper" aria-hidden="true" />
           <p className="lead max-w-xl">{s('hero.sub')}</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href="#s-origin" className="btn btn-primary" data-testid="hero-story">
+            {state.kind === 'live' || state.kind === 'announced' ? (
+              <OfferSwitch endsAt={state.endsAt} ended={heroPlans}>
+                {heroOffer}
+              </OfferSwitch>
+            ) : state.kind === 'ended' ? (
+              heroPlans
+            ) : (
+              heroOffer
+            )}
+            <a href="#s-origin" className="btn btn-line" data-testid="hero-story">
               {s('hero.start')} <span aria-hidden="true">↓</span>
-            </a>
-            <a href="#offer" className="btn btn-line" data-testid="hero-offer">
-              {s('hero.offer')}
             </a>
             <a href="/phone.html" className="btn btn-line" data-testid="hero-phone">
               {s('hero.phone')} <span aria-hidden="true">📱</span>

@@ -30,7 +30,7 @@ export function FacadeHero({
     <section className="facade on-dark" aria-label={facadeLabel}>
       <div className="facade-view" dir="ltr">
         <div className="facade-plate">
-          <DesignPicture image={img} alt={alt} sizes="(min-width: 1100px) 100vw, (min-width: 640px) 134vw, 105vw" priority className="facade-img" />
+          <DesignPicture image={img} alt={alt} sizes="(min-width: 1100px) 100vw, (min-width: 640px) 134vw, 85vw" priority className="facade-img" />
           <div className="facade-scrim" aria-hidden="true" />
         </div>
         <div className="facade-fade" aria-hidden="true" />

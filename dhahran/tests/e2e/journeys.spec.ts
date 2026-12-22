@@ -158,6 +158,47 @@ for (const l of LOCALES) {
       }).toBe(true);
     });
 
+    test('F3 — once the offer is over, nothing counts down and every way in leads to the memberships', async ({ page }) => {
+      await page.clock.setFixedTime(new Date('2026-12-24T10:00:00+03:00'));
+      await page.goto(`/${l}`);
+      await expect(page.getByTestId('hero-memberships')).toHaveAttribute('href', `/${l}/memberships`);
+      await expect(page.getByTestId('hero-offer')).toHaveCount(0);
+      const offer = page.locator('#offer');
+      await expect(offer.getByTestId('offer-ended')).toBeVisible();
+      await expect(offer.getByTestId('offer-countdown')).toHaveCount(0);
+      await expect(offer.getByTestId('offer-cta-store')).toHaveCount(0);
+      await expect(offer.getByTestId('offer-memberships')).toHaveAttribute('href', `/${l}/memberships`);
+      await page.evaluate(() => window.scrollTo(0, 900));
+      const bar = page.getByTestId('offer-bar');
+      await expect(bar).toHaveAttribute('data-show', 'true');
+      await expect(bar.locator('.offer-bar-time')).toHaveCount(0);
+      await expect(bar.locator('a')).toHaveAttribute('href', `/${l}/memberships`);
+    });
+
+    test('F4 — a post’s code follows the visit to the store and into the WhatsApp message, and nowhere else', async ({ page }) => {
+      await page.goto(`/${l}?utm_source=instagram&utm_medium=social&utm_campaign=founders&utm_content=reel-1&utm_term=x&name=Sara`);
+      const wa = page.getByTestId('wa-fab');
+      await expect(wa).toHaveAttribute('href', /%23reel-1$/);
+      const store = page.locator('a[href^="https://reshape-sa.com/"]').first();
+      await expect(store).toHaveAttribute('href', /\?utm_source=instagram&utm_medium=social&utm_campaign=founders&utm_content=reel-1$/);
+      // another page in the same visit
+      await page.goto(`/${l}/memberships`);
+      const buy = page.getByTestId('membership-gym-12m').locator('a');
+      await expect(buy).toHaveAttribute('href', /one-year-gym\/p1018656171\?utm_source=instagram.*utm_content=reel-1$/);
+      await expect(page.locator('a[href*="instagram.com"]').first()).not.toHaveAttribute('href', /utm_/);
+    });
+
+    test('F5 — memberships: the longer the package, the lower its monthly cost, with a member’s own words beside it', async ({ page }) => {
+      await page.goto(`/${l}/memberships`);
+      const month = async (id: string) => Number((await page.getByTestId(`membership-${id}`).getByTestId('membership-per-month').innerText()).replace(/[^0-9]/g, ''));
+      expect([await month('gym-3m'), await month('gym-6m'), await month('gym-12m')]).toEqual([900, 827, 737]);
+      // no monthly figure where a longer package saves nothing
+      await expect(page.getByTestId('membership-kids-1m').getByTestId('membership-per-month')).toHaveCount(0);
+      await expect(page.getByTestId('membership-kids-3m').getByTestId('membership-per-month')).toHaveCount(0);
+      expect(await month('kids-12m')).toBe(575);
+      await expect(page.getByTestId('plan-quote')).toHaveCount(2);
+    });
+
     test('H — the club clips: easy to find, filter by group, and play full screen with sound', async ({ page }) => {
       await page.goto(`/${l}#s-people`);
       const cards = page.getByTestId('reel-card');

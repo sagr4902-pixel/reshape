@@ -29,15 +29,23 @@ export interface PublicMembership {
   title: string;
   group: 'adult' | 'kids' | 'extra';
   programIds: string[];
+  /** Length in months, when the package has one. */
+  months?: number;
   action: MembershipAction;
 }
 export function publicMemberships(locale: Locale, now = new Date()): PublicMembership[] {
   return memberships
     .filter((m: Membership) => m.branchScope === 'dhahran' || m.branchScope === 'all-confirmed')
-    .map((m) => ({ id: m.id, title: m.title[locale], group: m.group ?? 'adult', programIds: m.programIds, action: resolveMembershipAction(m, { now }) }));
+    .map((m) => ({ id: m.id, title: m.title[locale], group: m.group ?? 'adult', programIds: m.programIds, ...(m.duration?.unit === 'month' ? { months: m.duration.value } : {}), action: resolveMembershipAction(m, { now }) }));
 }
 export function membershipsForProgram(programId: string, locale: Locale): PublicMembership[] {
   return publicMemberships(locale).filter((m) => m.programIds.includes(programId));
+}
+
+/** What a package costs per month, rounded up to a whole riyal so it is never understated. */
+export function perMonthMinor(m: PublicMembership): number | null {
+  if (m.action.kind !== 'purchase' || m.action.price.kind !== 'exact' || !m.months) return null;
+  return Math.ceil(m.action.price.amountMinor / 100 / m.months) * 100;
 }
 
 /** Build a registration href carrying only allow-listed, non-personal context IDs. */

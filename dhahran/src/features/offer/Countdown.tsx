@@ -31,12 +31,11 @@ const two = (n: number) => String(n).padStart(2, '0');
 
 /**
  * Countdown to the end of the offer. Each number drops in when it changes.
- * When time runs out the call to action is replaced by the "ended" message —
- * an expired offer is never sold.
+ * Gone when time runs out: OfferSwitch then shows what comes after the offer.
  */
-export function Countdown({ endsAt, labels, children, ended }: { endsAt: string; labels: CountdownLabels; children: ReactNode; ended: ReactNode }) {
+export function Countdown({ endsAt, labels, children }: { endsAt: string; labels: CountdownLabels; children: ReactNode }) {
   const left = useTimeLeft(endsAt);
-  if (left === 0) return <div data-testid="offer-ended">{ended}</div>;
+  if (left === 0) return null;
   const t = splitTime(left ?? 0);
   const parts: [number, string, string][] = [
     [t.d, labels.days, 'd'],
@@ -66,4 +65,12 @@ export function Countdown({ endsAt, labels, children, ended }: { endsAt: string;
       <div className="mt-8">{children}</div>
     </>
   );
+}
+
+/**
+ * Shows `children` while the offer runs and `ended` once it is over, by the
+ * visitor's clock: the page is prerendered and may be older than the deadline.
+ */
+export function OfferSwitch({ endsAt, children, ended }: { endsAt: string; children: ReactNode; ended: ReactNode }) {
+  return <>{useTimeLeft(endsAt) === 0 ? ended : children}</>;
 }

@@ -45,6 +45,8 @@ export type OfferState =
   | { kind: 'live'; endsAt: string; priceSar: number | null; originalPriceSar: number | null; payUrl: string }
   | { kind: 'announced'; endsAt: string }
   | { kind: 'sample'; endsAt: string }
+  /** Time ran out: the site points to the regular memberships and promises nothing else. */
+  | { kind: 'ended'; endsAt: string }
   | { kind: 'none' };
 
 /** Single decision point for what the offer section may show. */
@@ -53,6 +55,7 @@ export function offerState(o: Offer, appEnv: string, now = new Date()): OfferSta
   if (o.status === 'live' && o.endsAt && o.payUrl && Date.parse(o.endsAt) > now.getTime())
     return { kind: 'live', endsAt: o.endsAt, priceSar: o.priceSar, originalPriceSar: o.originalPriceSar, payUrl: o.payUrl };
   if (o.status === 'announced' && o.endsAt && Date.parse(o.endsAt) > now.getTime()) return { kind: 'announced', endsAt: o.endsAt };
+  if (o.status !== 'draft' && o.endsAt && Date.parse(o.endsAt) <= now.getTime()) return { kind: 'ended', endsAt: o.endsAt };
   // Previews show the layout with a sample countdown so the owner can judge it; production shows nothing unreal.
   if (o.status === 'draft' && appEnv !== 'production') return { kind: 'sample', endsAt: new Date(now.getTime() + 10 * 86_400_000).toISOString() };
   return { kind: 'none' };

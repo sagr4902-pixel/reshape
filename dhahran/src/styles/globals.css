@@ -353,6 +353,21 @@
   .facade-copy { padding: 1.4rem clamp(1.1rem, 4vw, 2.5rem) 2.5rem; }
   .facade-copy .t-hero { font-size: clamp(2.7rem, 1.6rem + 6vw, 5.2rem); }
   .facade-copy .lead { margin-top: 1.6rem; }
+  /* Phones: a shorter view of the same facade, so the first button is on the first screen.
+     Never under 67vw, where the plate would stop covering the width. */
+  @media (max-width: 639px) {
+    .facade-view { aspect-ratio: auto; height: clamp(67vw, 40svh, 100vw); }
+    .facade-copy { padding-top: 1rem; }
+    .facade-copy .t-hero { margin-top: 0.5rem; }
+    .facade-copy .bar { margin-top: 0.9rem; }
+    .facade-copy .lead { margin-top: 1.5rem; font-size: 1.05rem; line-height: 1.65; text-wrap: pretty; }
+    .facade-copy .lead + div { margin-top: 1rem; gap: 0.6rem; }
+  }
+  /* Small phones: name and stage stay on one line. */
+  @media (max-width: 389px) {
+    .facade-copy .eyebrow { font-size: 0.84rem; column-gap: 0.5rem; }
+    .facade-copy .tag { font-size: 0.72rem; padding-inline: 0.55rem; }
+  }
   @media (min-width: 640px) {
     .facade-view { aspect-ratio: 4 / 3; --fx: 0.56; }
     .facade-hot { display: grid; }
@@ -755,9 +770,23 @@
     background: #25d366; color: #fff; box-shadow: 0 8px 24px rgb(0 0 0 / 0.28);
     transition: bottom 0.35s cubic-bezier(0.2, 0.9, 0.2, 1), transform 0.2s;
   }
+  @media (max-width: 639px) { .wa-fab { width: 50px; height: 50px; } }
   .wa-fab:hover { transform: scale(1.06); }
   .wa-fab:focus-visible { outline: 3px solid var(--color-paper); outline-offset: 3px; }
   body:has(.offer-bar[data-show='true']) .wa-fab { bottom: calc(84px + env(safe-area-inset-bottom)); }
+  /* WhatsApp request: choices as chips, then the message as it will be sent */
+  .pick { position: relative; display: inline-flex; cursor: pointer; }
+  .pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .pick span { display: inline-flex; align-items: center; min-height: 44px; padding: 0.35rem 1rem; border: 1.5px solid #948a80; border-radius: 999px; background: #fff; font-weight: 600; transition: background 0.15s, color 0.15s, border-color 0.15s; }
+  .pick:hover span { border-color: var(--color-ink); }
+  .pick input:checked + span { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+  .pick input:focus-visible + span { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+  .wa-bubble { margin-top: 0.75rem; max-width: 34rem; padding: 0.9rem 1.1rem; border-radius: 14px; border-start-start-radius: 4px; background: #dcf8c6; color: #111b21; white-space: pre-line; }
+  .plan-quote { display: flex; align-items: center; gap: 1rem; margin: 2rem 0 0; max-width: 44rem; }
+  .plan-quote img { flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; }
+  .plan-quote blockquote { margin: 0; font-size: 1.12rem; font-weight: 600; line-height: 1.6; }
+  .plan-quote figcaption { margin-top: 0.2rem; font-size: 0.95rem; }
+  .plan-quote a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
   .offer-bar-text { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.7rem; margin: 0; min-width: 0; font-weight: 600; }
   .offer-bar-time { font-family: var(--font-latin); font-size: 1.2rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--color-accent); }
   .offer-bar-time small { font-family: var(--font-sans, inherit); font-size: 0.75em; margin-inline: 0.1em 0.2em; }
@@ -805,8 +834,9 @@
     .teaser::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(100deg, transparent 40%, rgb(255 255 255 / 0.14) 50%, transparent 60%); animation: sheen 7s ease-in-out infinite; }
 
     /* Calls to action */
-    .btn-primary { position: relative; overflow: hidden; }
-    .btn-primary::after { content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; width: 35%; pointer-events: none; background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.35), transparent); animation: sheen 4.5s ease-in-out infinite; }
+    /* The shine passes behind the words, never over them. */
+    .btn-primary { position: relative; isolation: isolate; overflow: hidden; }
+    .btn-primary::after { content: ''; position: absolute; z-index: -1; inset-block: 0; inset-inline-start: 0; width: 35%; pointer-events: none; background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.35), transparent); animation: sheen 4.5s ease-in-out infinite; }
     .btn { transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease; }
     .btn:hover { transform: translateY(-2px); }
     .btn:active { transform: translateY(0) scale(0.98); }

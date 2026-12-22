@@ -8,11 +8,13 @@ import {
   offerState,
   programById,
   registerHref,
+  site,
 } from "@/content";
 import { Rail } from "@/components/ui/Rail";
 import { DesignPicture } from "@/components/ui/DesignPicture";
 import { ExternalLink } from "@/components/ui/ExternalLink";
-import { Countdown } from "@/features/offer/Countdown";
+import { Countdown, OfferSwitch } from "@/features/offer/Countdown";
+import { whatsappHref } from "@/features/leads/whatsapp-message";
 
 /**
  * The story sections of the site, shared by the home page and the chapter
@@ -312,6 +314,36 @@ export async function FacilitiesSection({ locale, no }: P) {
 
 export async function OfferSection({ locale, no }: P) {
   const { t, c, state, arrow, tick, price } = await ctx(locale);
+  const contact = await getTranslations({ locale, namespace: "contact" });
+  // After the deadline the way to subscribe stays open; no new offer is implied.
+  const ended = (
+    <div data-testid="offer-ended">
+      <Rail no={no} label={t("offer.openRail")} />
+      <div className="mt-8 max-w-2xl">
+        <h2 id="offer-h" className="t-1">
+          {t("offer.openTitle")}
+        </h2>
+        <p className="lead mt-4">{t("offer.ended")}</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link
+            href="/memberships"
+            className="btn btn-primary"
+            data-testid="offer-memberships"
+          >
+            {t("offer.openCta")} {arrow}
+          </Link>
+          <ExternalLink
+            href={whatsappHref(site.channels.whatsapp.url, contact("fabMsg"))}
+            event="contact_click"
+            location="home-offer"
+            className="btn btn-line"
+          >
+            {contact("fab")}
+          </ExternalLink>
+        </div>
+      </div>
+    </div>
+  );
   return (
     <>
       <div className="chevron-band chevron-run" aria-hidden="true" />
@@ -322,131 +354,127 @@ export async function OfferSection({ locale, no }: P) {
         data-offer={state.kind}
       >
         <div className="wrap">
-          <Rail no={no} label={t("offer.rail")} />
           {state.kind === "none" ? (
-            <div className="mt-8 max-w-2xl">
-              <h2 id="offer-h" className="t-1">
-                {t("offer.soonTitle")}
-              </h2>
-              <p className="lead mt-4">{t("offer.soonBody")}</p>
-              <Link
-                href={registerHref({ src: "home" })}
-                className="btn btn-primary mt-8"
-              >
-                {c("registerInterest")}
-              </Link>
-            </div>
-          ) : (
-            <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-start">
-              <div className="lg:col-span-6">
+            <>
+              <Rail no={no} label={t("offer.rail")} />
+              <div className="mt-8 max-w-2xl">
                 <h2 id="offer-h" className="t-1">
-                  {offer.title[locale]}
+                  {t("offer.soonTitle")}
                 </h2>
-                <p className="lead mt-4">{offer.summary[locale]}</p>
-                <ul className="mt-6">
-                  {offer.includes[locale].map((x) => (
-                    <li
-                      key={x}
-                      className="flex gap-3 border-t border-line-dark py-3 font-semibold"
-                    >
-                      {tick}
-                      {x}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="offer-card lg:col-span-6">
-                {state.kind === "sample" && (
-                  <p className="offer-draft" data-testid="offer-draft">
-                    {t("offer.draftNote")}
-                  </p>
-                )}
-                {(state.kind === "sample" ||
-                  (state.kind === "live" && state.priceSar !== null)) && (
-                  <p className="offer-price">
-                    <span className="sr-only">{t("offer.priceLabel")}: </span>
-                    <span className="offer-amount ltr">
-                      {state.kind === "live" && state.priceSar !== null
-                        ? price(state.priceSar)
-                        : "—"}
-                    </span>
-                    <span className="offer-currency">
-                      {t("offer.currency")}
-                    </span>
-                    {state.kind === "live" && state.originalPriceSar && (
-                      <span className="offer-was">
-                        {t("offer.wasLabel")}{" "}
-                        <s className="ltr">{price(state.originalPriceSar)}</s>
-                      </span>
-                    )}
-                  </p>
-                )}
-                <Countdown
-                  endsAt={state.endsAt}
-                  labels={{
-                    title: t("offer.endsIn"),
-                    days: t("offer.days"),
-                    hours: t("offer.hours"),
-                    minutes: t("offer.minutes"),
-                    seconds: t("offer.seconds"),
-                  }}
-                  ended={
-                    <>
-                      <p className="lead">{t("offer.ended")}</p>
-                      <Link
-                        href={registerHref({ src: "home" })}
-                        className="btn btn-primary mt-6"
-                      >
-                        {c("registerInterest")}
-                      </Link>
-                    </>
-                  }
+                <p className="lead mt-4">{t("offer.soonBody")}</p>
+                <Link
+                  href={registerHref({ src: "home" })}
+                  className="btn btn-primary mt-8"
                 >
-                  {state.kind === "live" ? (
-                    <>
-                      <ExternalLink
-                        href={state.payUrl}
-                        event="membership_outbound_click"
-                        location="home-offer"
+                  {c("registerInterest")}
+                </Link>
+              </div>
+            </>
+          ) : state.kind === "ended" ? (
+            ended
+          ) : (
+            <OfferSwitch endsAt={state.endsAt} ended={ended}>
+              <Rail no={no} label={t("offer.rail")} />
+              <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-start">
+                <div className="lg:col-span-6">
+                  <h2 id="offer-h" className="t-1">
+                    {offer.title[locale]}
+                  </h2>
+                  <p className="lead mt-4">{offer.summary[locale]}</p>
+                  <ul className="mt-6">
+                    {offer.includes[locale].map((x) => (
+                      <li
+                        key={x}
+                        className="flex gap-3 border-t border-line-dark py-3 font-semibold"
+                      >
+                        {tick}
+                        {x}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="offer-card lg:col-span-6">
+                  {state.kind === "sample" && (
+                    <p className="offer-draft" data-testid="offer-draft">
+                      {t("offer.draftNote")}
+                    </p>
+                  )}
+                  {(state.kind === "sample" ||
+                    (state.kind === "live" && state.priceSar !== null)) && (
+                    <p className="offer-price">
+                      <span className="sr-only">{t("offer.priceLabel")}: </span>
+                      <span className="offer-amount ltr">
+                        {state.kind === "live" && state.priceSar !== null
+                          ? price(state.priceSar)
+                          : "—"}
+                      </span>
+                      <span className="offer-currency">
+                        {t("offer.currency")}
+                      </span>
+                      {state.kind === "live" && state.originalPriceSar && (
+                        <span className="offer-was">
+                          {t("offer.wasLabel")}{" "}
+                          <s className="ltr">{price(state.originalPriceSar)}</s>
+                        </span>
+                      )}
+                    </p>
+                  )}
+                  <Countdown
+                    endsAt={state.endsAt}
+                    labels={{
+                      title: t("offer.endsIn"),
+                      days: t("offer.days"),
+                      hours: t("offer.hours"),
+                      minutes: t("offer.minutes"),
+                      seconds: t("offer.seconds"),
+                    }}
+                  >
+                    {state.kind === "live" ? (
+                      <>
+                        <ExternalLink
+                          href={state.payUrl}
+                          event="membership_outbound_click"
+                          location="home-offer"
+                          className="btn btn-primary w-full justify-center text-[1.1rem]"
+                          testId="offer-cta-store"
+                        >
+                          {t("offer.cta")} {arrow}
+                        </ExternalLink>
+                        <p className="mt-3 text-[0.9rem] text-[#b9b2ab]">
+                          {state.priceSar === null
+                            ? t("offer.choosePackage")
+                            : t("offer.storeNote")}
+                        </p>
+                      </>
+                    ) : state.kind === "announced" ? (
+                      <>
+                        <Link
+                          href={registerHref({
+                            intent: "membership-consultation",
+                            src: "home",
+                          })}
+                          className="btn btn-primary w-full justify-center text-[1.1rem]"
+                          data-testid="offer-cta-interest"
+                        >
+                          {t("offer.ctaInterest")} {arrow}
+                        </Link>
+                        <p className="mt-3 text-[0.9rem] text-[#b9b2ab]">
+                          {t("offer.pendingNote")}
+                        </p>
+                      </>
+                    ) : (
+                      <span
                         className="btn btn-primary w-full justify-center text-[1.1rem]"
-                        testId="offer-cta-store"
+                        aria-disabled="true"
+                        data-testid="offer-cta-sample"
                       >
                         {t("offer.cta")} {arrow}
-                      </ExternalLink>
-                      <p className="mt-3 text-[0.9rem] text-[#b9b2ab]">
-                        {state.priceSar === null
-                          ? t("offer.choosePackage")
-                          : t("offer.storeNote")}
-                      </p>
-                    </>
-                  ) : state.kind === "announced" ? (
-                    <>
-                      <Link
-                        href={registerHref({
-                          intent: "membership-consultation",
-                          src: "home",
-                        })}
-                        className="btn btn-primary w-full justify-center text-[1.1rem]"
-                        data-testid="offer-cta-interest"
-                      >
-                        {t("offer.ctaInterest")} {arrow}
-                      </Link>
-                      <p className="mt-3 text-[0.9rem] text-[#b9b2ab]">
-                        {t("offer.pendingNote")}
-                      </p>
-                    </>
-                  ) : (
-                    <span
-                      className="btn btn-primary w-full justify-center text-[1.1rem]"
-                      aria-disabled="true"
-                      data-testid="offer-cta-sample"
-                    >
-                      {t("offer.cta")} {arrow}
-                    </span>
-                  )}
-                </Countdown>
+                      </span>
+                    )}
+                  </Countdown>
+                </div>
               </div>
-            </div>
+            </OfferSwitch>
           )}
         </div>
       </section>

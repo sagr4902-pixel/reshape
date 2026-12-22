@@ -3,9 +3,13 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/seo';
-import { programById, publicMemberships, registerHref, site } from '@/content';
+import { perMonthMinor, programById, publicMemberships, registerHref, site } from '@/content';
+import { stories } from '@/content/club';
 import { MembershipCta } from '@/features/memberships/MembershipCta';
 import { ExternalLink } from '@/components/ui/ExternalLink';
+
+/** Whose words stand beside which prices. */
+const QUOTES = { adult: 'majed', kids: 'confidence', extra: null } as const;
 
 type Props = { params: Promise<{ locale: Locale }> };
 
@@ -41,6 +45,10 @@ export default async function MembershipsPage({ params }: Props) {
       {(['adult', 'kids', 'extra'] as const).map((g, gi) => {
         const items = plans.filter((m) => m.group === g);
         if (items.length === 0) return null;
+        // A per-month figure helps compare lengths; skipped where a longer package saves nothing.
+        const base = perMonthMinor(items[0]);
+        const saves = (m: (typeof items)[number]) => (m.months ?? 0) > 1 && (m === items[0] || (perMonthMinor(m) ?? Infinity) < (base ?? 0));
+        const quote = stories.find((x) => x.id === QUOTES[g]);
         const progs = items[0].programIds.map((id) => programById(id)!).filter(Boolean);
         return (
           <section key={g} className={`sec ${gi % 2 ? 'border-y border-line bg-sand/50' : ''}`} aria-labelledby={`plans-${g}`}>
@@ -62,10 +70,23 @@ export default async function MembershipsPage({ params }: Props) {
               <ul className={`mt-8 grid gap-5 sm:grid-cols-2 ${items.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
                 {items.map((m) => (
                   <li key={m.id} className="flex flex-col rounded-lg border border-line bg-panel p-6 hover:border-ink">
-                    <MembershipCta membership={m} locale={locale} source="memberships" />
+                    <MembershipCta membership={m} locale={locale} source="memberships" showPerMonth={saves(m)} />
                   </li>
                 ))}
               </ul>
+              {quote && (
+                <figure className="plan-quote" data-testid="plan-quote">
+                  <img src={quote.photo} alt="" width={64} height={64} loading="lazy" decoding="async" />
+                  <div>
+                    <blockquote>{locale === 'ar' ? `«${quote.quote.ar}»` : `“${quote.quote.en}”`}</blockquote>
+                    <figcaption>
+                      {quote.name[locale]}
+                      {quote.result && <span className="mute"> · {quote.result[locale]}</span>}{' '}
+                      <Link href="/community#stories">{t('quotes.more')}</Link>
+                    </figcaption>
+                  </div>
+                </figure>
+              )}
             </div>
           </section>
         );

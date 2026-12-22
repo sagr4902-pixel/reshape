@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
-import { registerHref, type PublicMembership } from '@/content';
+import { perMonthMinor, registerHref, type PublicMembership } from '@/content';
 import { formatPrice } from '@/lib/catalog/resolve';
 import { ExternalLink } from '@/components/ui/ExternalLink';
 
@@ -15,12 +15,15 @@ export async function MembershipCta({
   programId,
   source,
   compact = false,
+  showPerMonth = false,
 }: {
   membership: PublicMembership;
   locale: Locale;
   programId?: string;
   source: string;
   compact?: boolean;
+  /** Adds what the package comes to per month under the price. */
+  showPerMonth?: boolean;
 }) {
   const t = await getTranslations({ locale, namespace: 'memberships' });
   const a = membership.action;
@@ -33,6 +36,8 @@ export async function MembershipCta({
   } else if (a.kind === 'purchase') price = t('price.seeStore');
   else if (a.kind === 'unavailable') price = t('action.unavailable');
   else price = t('price.pending');
+
+  const perMonth = showPerMonth ? perMonthMinor(membership) : null;
 
   return (
     <div data-testid={`membership-${membership.id}`} data-action={a.kind}>
@@ -55,6 +60,11 @@ export async function MembershipCta({
               <s className="ltr">{was}</s>
             </>
           )}
+        </p>
+      )}
+      {perMonth !== null && (
+        <p className="mt-2 font-semibold text-accent-ink" data-testid="membership-per-month">
+          {t('price.perMonth', { price: formatPrice(perMonth, locale) })}
         </p>
       )}
       {!compact &&

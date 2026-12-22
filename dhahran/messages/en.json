@@ -133,7 +133,7 @@
       "seconds": "seconds",
       "cta": "Subscribe now",
       "storeNote": "Payment is completed on the official RESHAPE store.",
-      "ended": "This offer has ended. Register your interest and we will tell you about the next one.",
+      "ended": "The Success Partners offer has ended, and memberships are still available on the official RESHAPE store. See the packages and prices, or ask us on WhatsApp and we will help you choose.",
       "draftNote": "Preview sample only — the offer name, price, end date and payment link are added before launch.",
       "priceLabel": "Price",
       "wasLabel": "instead of",
@@ -143,7 +143,10 @@
       "teaserNote": "Glimpses from the club's designs — details may change before opening.",
       "ctaInterest": "Reserve your place in the offer",
       "pendingNote": "The offer price and the subscription link will be added here soon. Register now and we will contact you first.",
-      "choosePackage": "Choose your package on the official RESHAPE store and complete payment there. Opens in a new tab."
+      "choosePackage": "Choose your package on the official RESHAPE store and complete payment there. Opens in a new tab.",
+      "openTitle": "Memberships are open",
+      "openCta": "Memberships and prices",
+      "openRail": "Memberships"
     },
     "identity": {
       "rail": "Our identity",
@@ -452,7 +455,8 @@
       "seeStore": "See the current price in the official store",
       "taxIncluded": "VAT included",
       "taxExcluded": "VAT not included",
-      "was": "instead of"
+      "was": "instead of",
+      "perMonth": "Works out at {price} a month"
     },
     "action": {
       "purchase": "Continue to RESHAPE store",
@@ -476,7 +480,10 @@
         "body": "Services that complement your membership."
       }
     },
-    "helpCta": "Help me choose"
+    "helpCta": "Help me choose",
+    "quotes": {
+      "more": "Watch the interviews"
+    }
   },
   "register": {
     "metaTitle": "Register interest",
@@ -544,13 +551,16 @@
       "again": "Send another request",
       "explore": "Browse programs"
     },
-    "unavailable": {
-      "title": "Registration is currently unavailable",
-      "body": "We are not accepting requests through this form right now, and we will not show a success message for a request that was not saved. You can reach RESHAPE through its official channels.",
-      "previewNote": "Developer note: registration is disabled because storage or privacy configuration is incomplete."
-    },
     "noscript": "This form needs JavaScript. You can also reach RESHAPE on WhatsApp.",
-    "draftNotice": "Preview build: the privacy notice is still a draft."
+    "draftNotice": "Preview build: the privacy notice is still a draft.",
+    "wa": {
+      "metaDescription": "Pick what interests you at RESHAPE Dhahran and send your request on WhatsApp with a ready-written message.",
+      "intro": "Pick what interests you, we write the message, and you send it on WhatsApp. This is a question, not a booking or a paid membership.",
+      "greeting": "Hello, I would like to know more about RESHAPE Dhahran.",
+      "previewTitle": "Your message is ready",
+      "send": "Send it on WhatsApp",
+      "note": "The message goes to the official RESHAPE WhatsApp, {phone}. The site does not store your choices."
+    }
   },
   "contact": {
     "metaTitle": "Contact",
@@ -613,7 +623,7 @@
     "s7pending": "The contact for privacy requests will be published here before launch. Until then, RESHAPE’s official WhatsApp can be used.",
     "s8": {
       "t": "Cookies and analytics",
-      "p": "The site currently uses no analytics or advertising trackers and no non-essential cookies. Your “Simple view” preference for the tour is stored in your browser only."
+      "p": "The site currently uses no analytics or advertising trackers and no non-essential cookies. If you open the site from one of our posts or ads, the post’s code stays in your browser until you close the page, and is added to the store link or WhatsApp message you choose to open, so we know which post was useful. The code describes the post only, never you."
     },
     "s9": {
       "t": "The official store",

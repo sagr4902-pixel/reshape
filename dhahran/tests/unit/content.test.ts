@@ -53,13 +53,13 @@ describe('content integrity', () => {
     expect(offer.status === 'live' || offer.payUrl === null).toBe(true); // a payment link only with a live offer
     const announced = { ...offer, status: 'announced' as const, endsAt: '2030-01-01T00:00:00+03:00' };
     expect(offerState(announced, 'production', new Date('2029-12-01T00:00:00Z')).kind).toBe('announced');
-    expect(offerState(announced, 'production', new Date('2030-01-02T00:00:00Z')).kind).toBe('none'); // ended
+    expect(offerState(announced, 'production', new Date('2030-01-02T00:00:00Z')).kind).toBe('ended');
     const draft = { ...offer, status: 'draft' as const };
     expect(offerState(draft, 'preview').kind).toBe('sample');
     expect(offerState(draft, 'production').kind).toBe('none');
     const live = { ...offer, status: 'live' as const, priceSar: 999, endsAt: '2030-01-01T00:00:00+03:00', payUrl: 'https://reshape-sa.com/x/p1' };
     expect(offerState(live, 'production', new Date('2029-12-31T00:00:00Z')).kind).toBe('live');
-    expect(offerState(live, 'production', new Date('2030-01-02T00:00:00Z')).kind).toBe('none'); // expired
+    expect(offerState(live, 'production', new Date('2030-01-02T00:00:00Z')).kind).toBe('ended'); // never sold after its date
     expect(offerState({ ...live, payUrl: null }, 'production', new Date('2029-01-01T00:00:00Z')).kind).toBe('none');
   });
 

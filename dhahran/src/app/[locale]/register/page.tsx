@@ -7,6 +7,7 @@ import { programById, programIds, programs, site, zoneIds } from '@/content';
 import { INTENTS, SOURCES, type Intent } from '@/lib/catalog/types';
 import { HELP_ME_CHOOSE } from '@/features/leads/constants';
 import { LeadForm, type LeadFormLabels } from '@/features/leads/LeadForm';
+import { WhatsAppRequest } from '@/features/leads/WhatsAppRequest';
 import { ExternalLink } from '@/components/ui/ExternalLink';
 
 type SP = Record<string, string | string[] | undefined>;
@@ -17,8 +18,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'register' });
   const m = await getTranslations({ locale, namespace: 'meta' });
   // Context query strings never create new indexable documents.
-  return pageMetadata({ locale, path: '/register', title: t('metaTitle'), description: t('metaDescription'), siteName: m('siteName'), noindex: true });
+  return pageMetadata({ locale, path: '/register', title: t('metaTitle'), description: env().leadsEnabled ? t('metaDescription') : t('wa.metaDescription'), siteName: m('siteName'), noindex: true });
 }
+
+/** Most useful first: people who open this page mostly want prices and the opening. */
+const WHATSAPP_INTENTS = ['membership-consultation', 'program-inquiry', 'trial-request', 'preopening-updates'] as const satisfies readonly Intent[];
 
 const one = (v: string | string[] | undefined) => (typeof v === 'string' ? v : undefined);
 
@@ -95,7 +99,7 @@ export default async function RegisterPage({ params, searchParams }: Props) {
         <div className="lg:col-span-5">
           <h1 className="t-1">{t('title')}</h1>
           <div className="bar mt-6 w-[min(100%,300px)]" aria-hidden="true" />
-          <p className="lead mt-9">{t('intro')}</p>
+          <p className="lead mt-9">{e.leadsEnabled ? t('intro') : t('wa.intro')}</p>
           {program && (
             <p className="mt-6 rounded-lg bg-sand/70 p-4" data-testid="register-context">
               <span className="font-semibold">{t('contextProgram', { program: program.title[locale] })}</span>
@@ -125,13 +129,24 @@ export default async function RegisterPage({ params, searchParams }: Props) {
               </noscript>
             </div>
           ) : (
-            // Honest unavailable state: no form, no fake success.
-            <div className="rounded-lg border-2 border-ink bg-panel p-6 sm:p-8" data-testid="lead-unavailable">
-              <h2 className="t-3">{t('unavailable.title')}</h2>
-              <p className="mt-3">{t('unavailable.body')}</p>
-              <div className="mt-6">{whatsapp}</div>
-              {e.appEnv !== 'production' && <p className="mute mt-6 text-[0.85rem]">{t('unavailable.previewNote')}</p>}
-            </div>
+            // Requests cannot be stored: the visitor sends theirs on WhatsApp instead. No form, no fake success.
+            <WhatsAppRequest
+              labels={{
+                program: t('program.label'),
+                programHelp: t('program.help'),
+                intent: t('intent.label'),
+                intents: labels.intents,
+                trialNote: t('trialNote'),
+                greeting: t('wa.greeting'),
+                previewTitle: t('wa.previewTitle'),
+                send: t('wa.send'),
+                note: t('wa.note', { phone: site.channels.whatsapp.e164 }),
+              }}
+              programs={programs.map((p) => ({ id: p.id, title: p.shortTitle[locale] }))}
+              intents={WHATSAPP_INTENTS}
+              initial={{ programId, intent: (WHATSAPP_INTENTS as readonly string[]).includes(intent) ? intent : WHATSAPP_INTENTS[0] }}
+              url={site.channels.whatsapp.url}
+            />
           )}
         </div>
       </div>

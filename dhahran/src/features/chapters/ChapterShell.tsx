@@ -25,8 +25,15 @@ export async function ChapterShell({ locale, id, sections, children }: { locale:
 
   return (
     <>
-      {(state.kind === 'announced' || state.kind === 'live') && (
-        <OfferBar endsAt={state.endsAt} title={offer.title[locale]} cta={state.kind === 'live' ? h('offer.cta') : h('offer.ctaInterest')} dayLabel={h('offer.days')} href={`/${locale}#offer`} />
+      {(state.kind === 'announced' || state.kind === 'live' || state.kind === 'ended') && (
+        <OfferBar
+          endsAt={state.endsAt}
+          title={offer.title[locale]}
+          cta={state.kind === 'announced' ? h('offer.ctaInterest') : h('offer.cta')}
+          dayLabel={h('offer.days')}
+          href={`/${locale}#offer`}
+          after={{ title: h('offer.openTitle'), cta: h('offer.openCta'), href: `/${locale}/memberships` }}
+        />
       )}
 
       <section className="chapter-hero on-dark" aria-labelledby="chapter-h" data-chapter={id}>

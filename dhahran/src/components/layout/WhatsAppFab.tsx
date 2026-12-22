@@ -1,12 +1,13 @@
 import { getTranslations } from 'next-intl/server';
 import { site } from '@/content/site';
 import { ExternalLink } from '@/components/ui/ExternalLink';
+import { whatsappHref } from '@/features/leads/whatsapp-message';
 import type { Locale } from '@/i18n/routing';
 
 /** Always-visible WhatsApp shortcut with a ready-written first message. */
 export async function WhatsAppFab({ locale }: { locale: Locale }) {
   const c = await getTranslations({ locale, namespace: 'contact' });
-  const href = `${site.channels.whatsapp.url}?text=${encodeURIComponent(c('fabMsg'))}`;
+  const href = whatsappHref(site.channels.whatsapp.url, c('fabMsg'));
   return (
     <ExternalLink href={href} event="contact_click" location="fab" className="wa-fab" testId="wa-fab">
       <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">

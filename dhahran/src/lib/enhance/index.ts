@@ -1,0 +1,136 @@
+import { track, type EventName } from '@/lib/analytics';
+import { currentCampaign, withCampaign } from '@/lib/campaign';
+import { clips } from './clips';
+import { hold } from './hold';
+
+/**
+ * Everything on the page that moves or reacts, attached to server-rendered
+ * markup by data attributes. Nothing here is needed to read, navigate or buy:
+ * without scripts the page is complete and still. Returns a function that
+ * removes the listeners, so it can run again after each navigation.
+ */
+type Off = () => void;
+const $$ = <T extends HTMLElement>(q: string, root: ParentNode = document) => Array.from(root.querySelectorAll<T>(q));
+
+export const calm = () => {
+  const c = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches || !!c?.saveData;
+};
+
+/** Words stretch and things are hung as they come into view. */
+function reveal(): Off {
+  const root = document.documentElement;
+  const items = $$('[data-in]');
+  if (calm() || !('IntersectionObserver' in window)) {
+    items.forEach((el) => el.classList.add('in'));
+    return () => {};
+  }
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))), { rootMargin: '0px 0px -14% 0px' });
+  root.classList.add('motion');
+  items.forEach((el) => io.observe(el));
+  return () => io.disconnect();
+}
+
+/** The home page is one set of eight; each part counts a repetition. */
+function reps(): Off {
+  const parts = $$('[data-rep]');
+  const sets = $$('[data-ticks]').map((t) => {
+    t.hidden = !parts.length;
+    return $$('i', t);
+  });
+  if (!parts.length) return () => {};
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    const line = window.innerHeight * 0.55;
+    const n = parts.filter((p) => p.getBoundingClientRect().top < line).length;
+    sets.forEach((marks) => marks.forEach((m, i) => m.toggleAttribute('data-on', i < n)));
+  };
+  const on = () => (raf ||= requestAnimationFrame(update));
+  update();
+  addEventListener('scroll', on, { passive: true });
+  addEventListener('resize', on);
+  return () => {
+    removeEventListener('scroll', on);
+    removeEventListener('resize', on);
+    cancelAnimationFrame(raf);
+  };
+}
+
+function header(): Off {
+  const h = document.querySelector<HTMLElement>('[data-hdr]');
+  if (!h) return () => {};
+  const on = () => h.toggleAttribute('data-solid', scrollY > 90);
+  on();
+  addEventListener('scroll', on, { passive: true });
+  return () => removeEventListener('scroll', on);
+}
+
+/** Time left, by the visitor's clock: pages are prerendered and may be older than the deadline. */
+function clocks(): Off {
+  const els = $$('[data-clock]');
+  const root = document.documentElement;
+  const two = (n: number) => String(n).padStart(2, '0');
+  const draw = () => {
+    let live = false;
+    for (const el of els) {
+      const ms = Date.parse(el.dataset.clock!) - Date.now();
+      if (ms <= 0) continue;
+      live = true;
+      const s = Math.floor(ms / 1000);
+      const [d, h, m, ss] = [Math.floor(s / 86400), Math.floor((s % 86400) / 3600), Math.floor((s % 3600) / 60), s % 60];
+      if (el.dataset.form === 'line') el.textContent = `${d ? `${d}:` : ''}${two(h)}:${two(m)}:${two(ss)}`;
+      else
+        $$('[data-u]', el).forEach((u) => {
+          const v = two({ d, h, m, s: ss }[u.dataset.u as 'd']);
+          if (u.textContent !== v) u.textContent = v;
+        });
+      el.dataset.ready = 'true';
+    }
+    if (els.length) root.dataset.offer = live ? 'live' : 'ended';
+    return live;
+  };
+  if (!draw()) return () => {};
+  const id = setInterval(() => draw() || clearInterval(id), 1000);
+  return () => clearInterval(id);
+}
+
+/** Labels of the post that brought the visit join the store and WhatsApp links. */
+function outbound(): Off {
+  const c = currentCampaign();
+  $$<HTMLAnchorElement>('a[data-out]').forEach((a) => (a.href = withCampaign(a.dataset.out!, c)));
+  const on = (e: MouseEvent) => {
+    const a = (e.target as Element | null)?.closest<HTMLElement>('[data-event]');
+    if (a) track(a.dataset.event as EventName, { ctaLocation: a.dataset.loc, programId: a.dataset.program });
+  };
+  document.addEventListener('click', on);
+  return () => document.removeEventListener('click', on);
+}
+
+function menu(): Off {
+  const m = document.querySelector<HTMLDetailsElement>('[data-menu]');
+  if (!m) return () => {};
+  m.open = false;
+  const lock = () => (document.body.style.overflow = m.open ? 'hidden' : '');
+  const key = (e: KeyboardEvent) => {
+    if (e.key !== 'Escape' || !m.open) return;
+    m.open = false;
+    m.querySelector('summary')?.focus();
+  };
+  const click = (e: Event) => (e.target as Element).closest('a') && (m.open = false);
+  m.addEventListener('toggle', lock);
+  m.addEventListener('click', click);
+  document.addEventListener('keydown', key);
+  return () => {
+    m.open = false;
+    document.body.style.overflow = '';
+    m.removeEventListener('toggle', lock);
+    m.removeEventListener('click', click);
+    document.removeEventListener('keydown', key);
+  };
+}
+
+export function enhance(): Off {
+  const offs = [reveal(), reps(), header(), clocks(), outbound(), menu(), clips(), hold()];
+  return () => offs.forEach((off) => off());
+}

@@ -7,7 +7,7 @@
   "nav": {
     "skip": "Skip to content",
     "home": "Home",
-    "programs": "Programs",
+    "programs": "Training",
     "kids": "Kids",
     "memberships": "Memberships",
     "contact": "Contact",
@@ -20,7 +20,21 @@
     "about": "About",
     "training": "Training",
     "community": "Community",
-    "club": "The club"
+    "club": "The club",
+    "soon": "Soon in Dhahran",
+    "join": "Join now",
+    "help": "Help me choose",
+    "football": "Football performance",
+    "privacy": "Privacy notice",
+    "phone": "The RESHAPE phone",
+    "sheet": {
+      "home": "Home",
+      "programs": "Training",
+      "kids": "Kids",
+      "community": "Community",
+      "about": "About",
+      "memberships": "Memberships"
+    }
   },
   "common": {
     "conceptNote": "Concept visualization — details may change before opening.",
@@ -887,6 +901,157 @@
       "training": "Training",
       "community": "Community",
       "club": "The club"
+    }
+  },
+  "r": {
+    "offer": {
+      "left": "Ends in",
+      "title": "The Success Partners offer",
+      "cta": "Join before it ends",
+      "d": "days",
+      "h": "hours",
+      "m": "min",
+      "s": "sec"
+    },
+    "hero": {
+      "sub": "Calisthenics, HYROX and CrossFit in Dhahran, with a champion coach and a plan of your own.",
+      "visit": "Book your first visit"
+    },
+    "goals": {
+      "sub": "Pick your goal and we’ll show you where to start.",
+      "more": "See the program",
+      "items": {
+        "pullup": {
+          "t": "A first pull-up",
+          "s": "Calisthenics",
+          "d": "Start with hanging and body control, and build up until your chin clears the bar. No experience needed."
+        },
+        "engine": {
+          "t": "A bigger engine",
+          "s": "HYROX",
+          "d": "Running with sled, carry and push stations, at an intensity that grows with your level."
+        },
+        "strength": {
+          "t": "Strong and fit",
+          "s": "CrossFit",
+          "d": "Lifting, jumping and carrying in short, focused group sessions. Technique first, then intensity."
+        },
+        "compete": {
+          "t": "To compete",
+          "s": "Competitive preparation",
+          "d": "Focused preparation for athletes getting ready to compete, with a coach who has won in all four calisthenics disciplines."
+        },
+        "pitch": {
+          "t": "Stronger on the pitch",
+          "s": "Football performance",
+          "d": "Strength, speed, change of direction and match endurance, in training that complements your team’s."
+        },
+        "child": {
+          "t": "My child",
+          "s": "Kids programs",
+          "d": "Movement, balance and confidence in separate children’s groups. A parent or guardian registers."
+        }
+      }
+    },
+    "hang": {
+      "sub": "Everyone starts the same way: hang, take control, then pull yourself up.",
+      "game": "How long can you hang with them?",
+      "hint": "The clip runs only while you hold.",
+      "hold": "Press and hang on",
+      "go": "Don’t let go",
+      "again": "Try again",
+      "done": "You hung on for {s} seconds.",
+      "l0": "Your grip will learn. Try again.",
+      "l10": "A good start.",
+      "l30": "That’s a strong grip.",
+      "l60": "A full minute! You belong on the real bar.",
+      "share": "Challenge a friend",
+      "shareText": "I hung on the RESHAPE bar for {s} seconds. How long can you last?",
+      "clip": "Children hanging from the bar in the dead-hang challenge",
+      "after": "And after the hang?",
+      "quote": "Someone here remembers the rep you missed last week."
+    },
+    "coach": {
+      "role": "Head coach",
+      "full": "Read the coach’s full message",
+      "items": {
+        "gulf": {
+          "n": "2021",
+          "l": "Gulf calisthenics champion"
+        },
+        "talent": {
+          "n": "1 / 11,000",
+          "l": "Best talent in Saudi Arabia, 2019"
+        },
+        "years": {
+          "n": "6+",
+          "l": "years competing in championships"
+        },
+        "four": {
+          "n": "4 / 4",
+          "l": "First place in all four calisthenics disciplines in one year"
+        }
+      }
+    },
+    "people": {
+      "sub": "Their words, in their own voices. Tap any picture to hear it in full.",
+      "clips": "From classes and championships",
+      "all": "Meet the whole community",
+      "play": "Play"
+    },
+    "kids": {
+      "sub": "Separate groups for children, with short stations that suit their age. At the end of each term we show you a skill your child has mastered, and what comes next.",
+      "from": "From {price} a month with the one-year package",
+      "cta": "Kids programs",
+      "watch": "Watch a kids class"
+    },
+    "plans": {
+      "sub": "One membership opens every group class: calisthenics, HYROX and CrossFit. The longer you stay, the less each month costs.",
+      "subKids": "Coach-led kids programs. A parent or guardian registers.",
+      "adult": "Adults",
+      "kids": "Kids",
+      "m1": "1 month",
+      "m3": "3 months",
+      "m6": "6 months",
+      "m12": "1 year",
+      "n1": "1",
+      "n3": "3",
+      "n6": "6",
+      "n12": "12",
+      "unit1": "month",
+      "unit": "months",
+      "unit12": "months",
+      "perMonth": "{price} a month",
+      "best": "Lowest monthly price",
+      "buy": "Join",
+      "store": "You pay in the official RESHAPE store, which opens in a new tab.",
+      "unsure": "Not sure which one?",
+      "ask": "Ask us on WhatsApp",
+      "all": "All packages and extras"
+    },
+    "final": {
+      "sign": "The club’s front in Dhahran",
+      "faq": "Before you join",
+      "done": "That’s your first set done.",
+      "ours": "is with us.",
+      "items": {
+        "where": {
+          "q": "Where is the club and when does it open?",
+          "a": "The club is in Dhahran and has not opened yet. The address and opening date will be announced. Message us on WhatsApp to hear the latest."
+        },
+        "level": {
+          "q": "I can’t do a single pull-up. Is this for me?",
+          "a": "Yes. The foundations pathway is designed for people starting from zero: hanging, push-ups, squats and core stability."
+        },
+        "include": {
+          "q": "What does the adult membership include?",
+          "a": "The club’s group classes: calisthenics, HYROX and CrossFit."
+        },
+        "pay": {
+          "q": "How do I pay?",
+          "a": "Choose a package here and complete the payment in the official RESHAPE store."
+        }
+      }
     }
   }
 }

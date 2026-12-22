@@ -39,7 +39,7 @@ export default async function MembershipsPage({ params }: Props) {
         tone="chalk"
         kind="over"
         fill={50}
-        cap="min(15rem, 27svh)"
+        cap="min(15rem, 25svh)"
         className="head-load"
         art={
           <span className="art art-on drop">

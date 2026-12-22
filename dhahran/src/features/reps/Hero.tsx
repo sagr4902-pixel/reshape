@@ -19,7 +19,7 @@ export async function Hero({ locale }: { locale: Locale }) {
           <span className="puff" style={{ left: '22%' }} />
           <span className="puff" style={{ left: '78%' }} />
           <span className="hang">
-            <img src="/assets/site/hang-flat.svg" alt="" width={730} height={1875} className="hang-sh" />
+            <img src="/assets/site/hang-flat.svg" alt="" width={730} height={1875} fetchPriority="high" className="hang-sh" />
             <img src="/assets/site/hang.svg" alt="" width={730} height={1875} fetchPriority="high" />
           </span>
         </Lockup>

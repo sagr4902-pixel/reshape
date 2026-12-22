@@ -422,6 +422,7 @@
   /* cards on a line, for things that have no fixed order */
   .tags { display: grid; grid-auto-flow: column; grid-auto-columns: min(66vw, 268px); justify-content: start; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--g); margin-inline: calc(var(--g) * -1); padding: 36px var(--g) 6px; scrollbar-width: none; background: linear-gradient(var(--color-ink) 0 0) 0 0 / 100% 9px no-repeat; }
   .tags::-webkit-scrollbar { display: none; }
+  .h2 + .tags { margin-top: clamp(1.4rem, 2.6vw, 2.4rem); }
   .tags li { position: relative; padding: 1rem 1.05rem 1.15rem; background: var(--card, #fff); color: var(--color-ink); border-top: 11px solid var(--color-accent); scroll-snap-align: start; transform-origin: 50% -30px; }
   .tags li::before { content: ''; position: absolute; top: -42px; left: calc(50% - 4px); width: 8px; height: 34px; background: var(--color-ink); }
   .tags .d { font-size: 1.45rem; line-height: 1.32; }
@@ -477,7 +478,7 @@
     .hung-stop { top: 33px; inset-inline-start: 9px; }
   }
   /* about */
-  .letter { white-space: pre-line; font-size: clamp(1.08rem, 1rem + 0.4vw, 1.3rem); line-height: 1.9; text-wrap: pretty; }
+  .letter { max-width: 58rem; margin-top: clamp(1.6rem, 3.2vw, 3rem); white-space: pre-line; font-size: clamp(1.08rem, 1rem + 0.4vw, 1.3rem); line-height: 1.9; text-wrap: pretty; }
   .origin { max-width: 62rem; font-size: clamp(1.6rem, 1.15rem + 2.3vw, 3.4rem); line-height: 1.42; }
   .res { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.1rem; margin-top: 1rem; }
   .res li { display: grid; align-content: start; padding: 0.55rem 0 1.2rem; border-top: 4px solid currentColor; }
@@ -514,7 +515,7 @@
   /* prices, wide screens: the plates hang from the title’s own stroke. The four numbers are where
      that stroke starts, ends and how far it sits above the line’s foot, in the title’s size. */
   @media (min-width: 1000px) {
-    .head-load { --fig: 204px; --air: 0px; --wem: 2.62; --a: 1.673; --b: 0.904; --foot: 0.3575; --fs: min(50 * (min(100vw, var(--max)) - 2 * var(--g)) / 100 / var(--wem), 15rem, 27svh); }
+    .head-load { --fig: 188px; --air: 0px; --wem: 2.62; --a: 1.673; --b: 0.904; --foot: 0.3575; --fs: min(50 * (min(100vw, var(--max)) - 2 * var(--g)) / 100 / var(--wem), 15rem, 25svh); }
     :lang(en) .head-load { --wem: 2.35; --a: 0.975; --b: 1.256; --foot: 0.2575; }
     .load-plans { display: grid; grid-template-columns: calc(var(--a) * var(--fs)) minmax(0, 1fr) calc(var(--b) * var(--fs)); grid-template-rows: auto auto auto 1fr; align-items: start; margin-top: calc(var(--foot) * var(--fs) * -1); }
     .load-plans :is(.plans, .plan-set) { display: contents; }
@@ -524,12 +525,14 @@
     .load-plans .plan-note { margin-top: 1.1rem; padding-inline-end: 1.4rem; }
     .load-plans .plan-foot { margin-top: 0.6rem; padding-inline-end: 1.4rem; }
     .load-plans .plates { grid-area: 1 / 2 / span 4; margin: 0; border: 0; }
-    .load-plans .plan, .load-plans .plan:first-child { grid-template-rows: 14.9rem auto auto; padding-inline: 0.4rem; }
+    .load-plans .plan, .load-plans .plan:first-child { grid-template-rows: 13.4rem 1fr auto; padding-inline: 0.4rem; }
     .load-plans .plan[data-months='1'] { --p: 88px; }
     .load-plans .plan[data-months='3'] { --p: 108px; }
     .load-plans .plan[data-months='6'] { --p: 138px; }
     .load-plans .plan[data-months='12'] { --p: 172px; }
     .load-plans .plan-p .num { font-size: 1.85rem; }
+    .load-plans .plate { margin-top: 2.6rem; }
+    .load-plans .plate::before { height: calc(2.6rem + 8px); bottom: calc(100% - 8px); }
     .load-plans .plan-go { min-width: 9.4rem; }
   }
   /* contact, register, privacy, not found */
@@ -600,7 +603,7 @@
   .hang-grid { display: grid; gap: 2.8rem; }
   .game { background: var(--color-ink); color: var(--color-paper); --soft: var(--color-mute-dark); --hot: var(--color-accent); }
   .game-view { position: relative; overflow: clip; aspect-ratio: 8 / 7; container-type: inline-size; }
-  .game-view video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; }
+  .game-view :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; }
   .game-clock { position: absolute; inset-inline: 0; bottom: 0; padding: 0 1.1rem; font-size: 18.5cqi; line-height: 1.15; color: var(--color-paper); background: linear-gradient(transparent, rgb(18 17 16 / 0.9) 78%); }
   .game[data-state='on'] .game-clock { color: var(--color-accent); }
   .game-txt { padding: 1.1rem 1.1rem 1.4rem; }
@@ -610,6 +613,11 @@
   .steps { margin-top: 0.8rem; border-top: 4px solid currentColor; }
   .steps li { display: grid; gap: 0.1rem; padding-block: 0.8rem 1rem; border-bottom: 2px solid var(--rule); }
   .steps-t { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.3rem); }
+  @media (max-width: 999px) {
+    .after .steps { grid-template-columns: 1fr 1fr; display: grid; gap: 0 1.1rem; }
+    .after .steps-t { font-size: 1.45rem; }
+    .after .steps .soft { font-size: 0.98rem; line-height: 1.6; }
+  }
   .after-q { margin-top: 1.6rem; color: var(--hot); font-size: clamp(1.35rem, 1.2rem + 0.8vw, 1.9rem); line-height: 1.4; }
   @media (min-width: 1000px) {
     .hang-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 4.5rem; align-items: start; }
@@ -725,8 +733,8 @@
   .plan[data-months='12'] { --p: 104px; }
   .plan[data-months='12'] .plate { background: var(--color-accent); color: var(--color-ink); box-shadow: inset 0 0 0 5px var(--color-accent), inset 0 0 0 7px rgb(18 17 16 / 0.55); }
   .plan[data-months='12'] .plate .num { font-size: 2.6rem; }
-  .plan-t { font-weight: 600; line-height: 1.4; }
-  .plan-best { display: inline-block; margin-inline-start: 0.5rem; padding: 0.05rem 0.5rem; background: var(--color-accent); color: var(--color-ink); font-size: 0.86rem; }
+  .plan-t { display: flex; flex-wrap: wrap; align-items: center; gap: 0.1rem 0.5rem; font-weight: 600; line-height: 1.4; }
+  .plan-best { padding: 0.05rem 0.5rem; background: var(--color-accent); color: var(--color-ink); font-size: 0.82rem; white-space: nowrap; }
   .plan-p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.7rem; }
   .plan-p .num { font-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.5rem); line-height: 1.35; }
   .plan-p s { color: var(--soft); }
@@ -746,7 +754,7 @@
     .plan[data-months='12'] { --p: 262px; }
     .plate .num { font-size: 3.4rem; }
     .plan[data-months='12'] .plate .num { font-size: 5.6rem; }
-    .plan-t { font-size: 1.2rem; }
+    .plan-t { justify-content: center; font-size: 1.2rem; }
     .plan-p { justify-content: center; }
     .plan-go { min-width: 11rem; margin-top: 0.6rem; }
   }
@@ -813,5 +821,12 @@
   .ftr li a:hover { color: var(--color-accent); }
   .ftr-end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2rem; margin-top: 1.6rem; color: var(--color-mute-dark); font-size: 0.92rem; }
   .ftr-end a { display: inline-flex; align-items: center; min-height: 44px; }
+  @media (max-width: 999px) {
+    .ftr { padding-top: 1.8rem; }
+    .ftr-grid { gap: 1rem; }
+    .ftr-ch bdi { display: none; }
+    .ftr-ch { border-block: 2px solid var(--color-line-dark); }
+    .ftr-end { margin-top: 0.5rem; }
+  }
   @media (min-width: 1000px) { .ftr-grid { grid-template-columns: 4fr 5fr 4fr; } }
 }

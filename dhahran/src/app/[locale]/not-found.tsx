@@ -13,22 +13,25 @@ export default async function NotFound() {
   const n = await getTranslations('nav');
   const r = await getTranslations('r');
   return (
-    <PageHead word={WORDS.lost[locale]} tone="ink" className="head-lost" sub={t('notFoundBody')} art={<Snapped />}>
-      <Link href="/" className="btn btn-fire">
-        {t('home')}
-      </Link>
-      <nav className="lost-nav" aria-label={r('lost')}>
-        <p className="soft">{r('lost')}</p>
-        <ul>
-          {NAV.map(([href, key]) => (
-            <li key={href}>
-              <Link href={href} className="go">
-                {n(key)}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </PageHead>
+    <>
+      <title>{`${WORDS.lost[locale].text} | RESHAPE`}</title>
+      <PageHead word={WORDS.lost[locale]} tone="ink" className="head-lost" sub={t('notFoundBody')} art={<Snapped />}>
+        <Link href="/" className="btn btn-fire">
+          {t('home')}
+        </Link>
+        <nav className="lost-nav" aria-label={r('lost')}>
+          <p className="soft">{r('lost')}</p>
+          <ul>
+            {NAV.map(([href, key]) => (
+              <li key={href}>
+                <Link href={href} className="go">
+                  {n(key)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </PageHead>
+    </>
   );
 }

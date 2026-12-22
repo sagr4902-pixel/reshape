@@ -29,7 +29,7 @@ export async function Footer({ locale }: { locale: Locale }) {
               </li>
             </ul>
           </nav>
-          <ul aria-label={t('channels')}>
+          <ul className="ftr-ch" aria-label={t('channels')}>
             <li>
               <Out href={site.channels.whatsapp.url} event="contact_click" location="footer">
                 {c('whatsapp')} <bdi className="ltr soft">{site.channels.whatsapp.e164}</bdi>

@@ -63,7 +63,7 @@ test.describe('site quality', () => {
       test.setTimeout(120_000);
       // Measure settled colours, not mid-fade frames.
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      for (const route of ['', '/programs', '/programs/calisthenics', '/kids', '/football-performance', '/memberships', '/register', '/contact', '/privacy']) {
+      for (const route of ['', '/programs', '/programs/calisthenics', '/programs/functional-training', '/kids', '/football-performance', '/community', '/about', '/memberships', '/register', '/contact', '/privacy', '/no-such-page']) {
         await page.goto(`/${l}${route}`);
         const results = await new AxeBuilder({ page: page as never }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
         const bad = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(' | ')}`);
@@ -72,9 +72,9 @@ test.describe('site quality', () => {
     });
   }
 
-  test('renders are drawn from a file dense enough for their size (no upscaled, blurry pictures)', async ({ page }) => {
+  test('pictures are drawn from a file dense enough for their size (no upscaled, blurry pictures)', async ({ page }) => {
     test.setTimeout(120_000);
-    for (const route of ['', '/programs', '/programs/calisthenics', '/kids', '/football-performance']) {
+    for (const route of ['', '/programs', '/programs/calisthenics', '/kids', '/community', '/about']) {
       await page.goto(`/ar${route}`, { waitUntil: 'load' });
       // bring lazy pictures in, slowly enough for the browser to start them
       await page.evaluate(async () => {
@@ -83,29 +83,57 @@ test.describe('site quality', () => {
           await new Promise((r) => setTimeout(r, 120));
         }
       });
-      await expect
-        .poll(() => page.evaluate(() => Array.from(document.querySelectorAll<HTMLImageElement>('picture img')).filter((i) => i.currentSrc && !i.complete).length), { timeout: 15_000 })
-        .toBe(0);
+      // pictures further along a sideways strip are not due yet
+      const pending = () =>
+        Array.from(document.querySelectorAll<HTMLImageElement>('main img')).filter((i) => {
+          const r = i.getBoundingClientRect();
+          return i.currentSrc && !i.complete && r.width && r.right > 0 && r.left < innerWidth;
+        }).length;
+      await expect.poll(() => page.evaluate(pending), { timeout: 15_000 }).toBe(0);
       const soft = await page.evaluate(() => {
-        const dpr = window.devicePixelRatio;
-        const floor = Math.min(dpr, 1.5) * 0.9; // 1.5 file pixels per CSS pixel is treated as sharp on high-density screens
+        const floor = Math.min(window.devicePixelRatio, 1.5) * 0.9; // 1.5 file pixels per CSS pixel is treated as sharp on high-density screens
         const out: string[] = [];
         let checked = 0;
-        for (const img of Array.from(document.querySelectorAll<HTMLImageElement>('picture img'))) {
-          const box = img.getBoundingClientRect();
-          const file = Number(/-(\d+)\.(?:avif|webp)$/.exec(img.currentSrc)?.[1]);
-          if (!file || !img.complete || !box.width || !box.height) continue;
+        for (const img of Array.from(document.querySelectorAll<HTMLImageElement>('main img'))) {
+          const [w, h] = [img.clientWidth, img.clientHeight];
+          if (!img.complete || !img.naturalWidth || !w || !h || img.currentSrc.endsWith('.svg')) continue;
           checked++;
+          const drawn = getComputedStyle(img).objectFit === 'cover' ? Math.max(w, (h * img.naturalWidth) / img.naturalHeight) : w;
+          // responsive pictures report their size already divided by the density they were picked for
+          const file = Number(/-(\d+)\.(?:avif|webp)$/.exec(img.currentSrc)?.[1] ?? img.naturalWidth);
           const widths = Array.from((img.parentElement!.querySelector('source')?.srcset ?? '').matchAll(/ (\d+)w/g), (m) => Number(m[1]));
-          // object-fit: cover — a box taller than 16:9 draws the picture wider than the box
-          const drawn = getComputedStyle(img).objectFit === 'cover' ? Math.max(box.width, (box.height * img.naturalWidth) / img.naturalHeight) : box.width;
-          if (file / drawn < floor && file < Math.max(...widths)) out.push(`${img.currentSrc.split('/').pop()} is drawn ${Math.round(drawn)} CSS px wide at ${dpr}x`);
+          if (file / drawn < floor && !(widths.length && file >= Math.max(...widths))) out.push(`${img.currentSrc.split('/').pop()} (${file}px) is drawn ${Math.round(drawn)} CSS px wide at ${window.devicePixelRatio}x`);
         }
         return { out, checked };
       });
       expect(soft.checked, `${route}: pictures checked`).toBeGreaterThan(0);
       expect(soft.out, route || '/').toEqual([]);
     }
+  });
+
+  test('with less motion asked for, everything is shown at once and nothing keeps moving', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const route of ['', '/memberships', '/community']) {
+      await page.goto(`/ar${route}`, { waitUntil: 'load' });
+      await expect(page.locator('html')).not.toHaveClass(/motion/);
+      const state = await page.evaluate(() => ({
+        hidden: Array.from(document.querySelectorAll<HTMLElement>('main [data-in], main [data-in] > li, main .hung')).filter((e) => e.getClientRects().length && getComputedStyle(e).opacity !== '1').length,
+        moving: document.getAnimations().filter((a) => a.playState === 'running' && (a.effect?.getComputedTiming().duration ?? 0) !== 0 && Number(a.effect?.getComputedTiming().duration) > 20).length,
+      }));
+      expect(state, route || '/').toEqual({ hidden: 0, moving: 0 });
+    }
+  });
+
+  test('without scripts the page is complete: prices, links and pictures are all there', async ({ browser }) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false, baseURL: 'http://localhost:3100' });
+    const page = await ctx.newPage();
+    await page.goto('/ar');
+    await expect(page.locator('h1')).toBeVisible();
+    await expect(page.getByTestId('membership-gym-12m')).toBeVisible();
+    await expect(page.getByTestId('membership-gym-12m').getByRole('link')).toHaveAttribute('href', /reshape-sa\.com/);
+    await page.getByTestId('plans-kids').check({ force: true });
+    await expect(page.getByTestId('membership-kids-12m')).toBeVisible();
+    await ctx.close();
   });
 
   test('language switch keeps the equivalent route and drops personal parameters', async ({ page }) => {
@@ -124,6 +152,10 @@ test.describe('site quality', () => {
       ['/en/programs/football-performance', '/en/football-performance'],
       ['/en/programs/crossfit', '/en/programs/functional-training'],
       ['/ar/programs/hyrox', '/ar/programs/hybrid-endurance'],
+      // pages folded into others in the new site
+      ['/ar/training', '/ar/programs'],
+      ['/en/club', '/en/about#club'],
+      ['/en/pricing', '/en/memberships'],
     ]) {
       const res = await request.get(from, { maxRedirects: 0 });
       expect([307, 308]).toContain(res.status());

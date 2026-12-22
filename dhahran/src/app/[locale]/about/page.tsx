@@ -186,7 +186,7 @@ export default async function AboutPage({ params }: Props) {
           <h2 id="four-h" className="h2">
             {s('four.kicker')}
           </h2>
-          <ul className="tags tags-4" data-in="">
+          <ul className="tags tags-4" data-in="" tabIndex={0} aria-labelledby="four-h">
             {FOUR.map((k) => (
               <li key={k}>
                 <p className="d">{s(`four.items.${k}.t`)}</p>

@@ -22,7 +22,9 @@ export async function HangGame({ locale }: { locale: Locale }) {
   return (
     <div className="game" id="hang" data-hold="" data-words={JSON.stringify(words)} data-testid="hang-game">
       <div className="game-view">
-        <video src="/assets/media/kids-dead-hang.mp4" poster="/assets/media/kids-dead-hang.webp" width={540} height={960} preload="none" muted playsInline loop aria-label={t('clip')} />
+        {/* the still is a lazy picture under the clip: a poster would load with the first screen */}
+        <img src="/assets/media/kids-dead-hang.webp" alt="" width={540} height={960} loading="lazy" />
+        <video src="/assets/media/kids-dead-hang.mp4" width={540} height={960} preload="none" muted playsInline loop aria-label={t('clip')} />
         <p className="game-clock num" data-hold-clock="" data-testid="hang-clock">
           00:00.0
         </p>

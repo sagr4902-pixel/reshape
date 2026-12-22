@@ -1,19 +1,26 @@
 import { expect, test } from '@playwright/test';
 import { LOCALES, closeDb, fillAndSubmit, leadByPhone, testPhone } from './util';
 
+const STORE = 'https://reshape-sa.com/';
+const OFFER_ENDS = Date.parse('2026-12-23T23:59:59+03:00');
+
 test.afterAll(closeDb);
 
 const SUCCESS = { ar: 'تم استلام اهتمامك بنجاح.', en: 'Your interest has been received.' };
 
 for (const l of LOCALES) {
   test.describe(`customer journeys [${l}]`, () => {
-    test('A — adult athlete: home → training → calisthenics → memberships → a priced Dhahran package on the official store', async ({ page }) => {
+    test('A — adult athlete: a goal on the home page → its sport → a priced Dhahran package on the official store', async ({ page }) => {
       await page.goto(`/${l}`);
       await expect(page.locator('h1')).toBeVisible();
-      await page.goto(`/${l}/training`);
-      await page.locator(`a[href="/${l}/programs/calisthenics"]`).first().click();
+      const goal = page.getByTestId('goal-pullup');
+      await goal.locator('summary').click();
+      await goal.getByRole('link').click();
       await expect(page).toHaveURL(new RegExp(`/${l}/programs/calisthenics$`));
       await expect(page.getByTestId('membership-gym-3m')).toHaveAttribute('data-action', 'purchase');
+      // the same sport is one tap away from the list of sports
+      await page.goto(`/${l}/programs`);
+      await expect(page.locator(`main a[href="/${l}/programs/calisthenics"]`).first()).toBeVisible();
 
       await page.goto(`/${l}/memberships`);
       for (const id of ['gym-3m', 'gym-6m', 'gym-12m', 'kids-1m', 'kids-3m', 'kids-6m', 'kids-12m', 'pause-1w', 'travel-extra', 'pt-test'])
@@ -76,108 +83,93 @@ for (const l of LOCALES) {
       expect((await leadByPhone(phone))[0]).toMatchObject({ program_id: 'football-performance', intent: 'membership-consultation' });
     });
 
-    test('E — the home page tells one story, screen by screen, in order, and ends at the offer', async ({ page }) => {
+    test('E — the home page is one set of eight: strength, goal, start, coach, people, child, price, next set', async ({ page }) => {
       await page.goto(`/${l}`);
-      await expect(page.locator('.facade').locator('img').first()).toHaveAttribute('src', /\/assets\/design\/facade-/);
       await expect(page.locator('h1')).toHaveText(l === 'ar' ? 'هنا تبدأ قوّتك' : 'Your strength starts here');
+      const parts = await page.locator('main [data-rep]').evaluateAll((ps) => ps.map((p) => p.getAttribute('aria-labelledby')));
+      expect(parts).toEqual(['hero-h', 'goals-h', 'hang-h', 'coach-h', 'people-h', 'kids-h', 'plans-h', 'final-h']);
+      await expect(page.getByTestId('coach')).toContainText(l === 'ar' ? 'نواف' : 'Nawaf');
+      // the only picture of the building is the designed front, and it says so
+      await expect(page.locator('.facade img')).toHaveAttribute('src', /\/assets\/design\/facade-/);
       await expect(page.locator('.facade-note')).toContainText(l === 'ar' ? 'تصوّر مبدئي للنادي' : 'Concept visualization');
-      const ids = await page.locator('main h2').evaluateAll((hs) => hs.map((h) => h.id));
-      expect(ids).toEqual(['s-origin-h', 's-soul-h', 's-base-h', 's-four-h', 's-method-h', 's-coach-h', 's-people-h', 's-kids-h', 's-why-h', 'offer-h']);
-      // the coach is named and the story says who we are before any price
-      await expect(page.locator('#s-coach')).toContainText(l === 'ar' ? 'نواف الصقر' : 'Nawaf Al-Saqr');
-      await expect(page.locator('#s-origin')).toContainText(l === 'ar' ? 'شركة سعودية للرياضة والحركة' : 'A Saudi sports and movement company');
-      // the rail lists every scene
-      await expect(page.getByTestId('story-rail').locator('li')).toHaveCount(11);
-      await page.getByTestId('hero-story').click();
-      await expect(page).toHaveURL(/#s-origin$/);
-      await expect(page.locator('#s-origin-h')).toBeInViewport();
-      await expect(page.getByTestId('hero-offer')).toHaveAttribute('href', '#offer');
-      // the story is one page: the offer comes after the last scene
-      expect(await page.evaluate(() => document.getElementById('offer')!.offsetTop > document.getElementById('s-why')!.offsetTop)).toBe(true);
+      // one main button: from the opening it leads to the prices further down the same page
+      const join = (await page.getByTestId('hero-join').isVisible()) ? page.getByTestId('hero-join') : page.getByTestId('dock-join');
+      await join.click();
+      await expect(page).toHaveURL(/#plans$/);
+      await expect(page.locator('#plans')).toBeInViewport();
     });
 
-    test('E2 — the four chapters: each opens on its own page, lists its sections, and leads to the next, ending at the offer', async ({ page }) => {
-      const chapters: [string, string[]][] = [
-        ['about', ['about-h', 'identity-h', 'coaches-h']],
-        ['training', ['sports-h', 'method-h', 'hybrid-h', 'zone-h']],
-        ['community', ['gallery-h', 'outcomes-h', 'team-h']],
-        ['club', ['juice-h', 'fac-h', 'beyond-h', 'schedule-h']],
-      ];
+    test('E2 — every inner page has one next step, and unknown facts are marked, not invented', async ({ page }) => {
       let awaiting = 0;
-      await page.goto(`/${l}/about`);
-      for (const [i, [id, sections]] of chapters.entries()) {
-        await expect(page).toHaveURL(new RegExp(`/${l}/${id}$`));
-        await expect(page.locator('h1')).toBeVisible();
-        expect(await page.locator('main h2').evaluateAll((hs) => hs.map((h) => h.id).filter(Boolean))).toEqual(sections);
-        // the jump links in the opening point at this page's sections
-        expect(await page.locator('.chapter-jump').evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(sections.map((x) => `#${x}`));
+      for (const route of ['/programs', '/programs/calisthenics', '/kids', '/football-performance', '/community', '/about', '/memberships']) {
+        await page.goto(`/${l}${route}`);
+        const next = page.getByTestId('next-join');
+        await expect(next, route).toHaveCount(1);
+        // football is arranged with the club, and the prices page helps with choosing; every other page leads to the prices
+        const ask = route === '/memberships' || route === '/football-performance';
+        await expect(next, route).toHaveAttribute('href', ask ? new RegExp(`^/${l}/register\\?`) : new RegExp(`^(/${l}/memberships|#plans)$`));
+        if (!ask) await expect(page.getByTestId('next-visit'), route).toHaveAttribute('href', /intent=trial-request/);
         awaiting += await page.getByTestId('awaiting').count();
-        const next = page.getByTestId('chapter-next');
-        await expect(next).toHaveAttribute('href', i < chapters.length - 1 ? `/${l}/${chapters[i + 1][0]}` : `/${l}#offer`);
-        await next.click();
       }
-      await expect(page).toHaveURL(new RegExp(`/${l}#offer$`));
-      // real material (titles, partners, timetable) is not invented: previews mark what is still awaited
+      // titles, partners and the timetable are not known yet: previews mark what is awaited
       expect(awaiting).toBe(3);
       await page.goto(`/${l}/about`);
-      await expect(page.getByTestId('coach-nawaf-alsaqr')).toContainText(l === 'ar' ? 'نواف الصقر' : 'Nawaf Al-Saqr');
+      await expect(page.getByTestId('coach-nawaf-alsaqr')).toContainText(l === 'ar' ? 'نواف' : 'Nawaf');
       await page.goto(`/${l}/community`);
-      await expect(page.locator('#stories .story')).toHaveCount(6);
+      await expect(page.locator('#stories > li')).toHaveCount(6);
     });
 
-    test('F — the offer: real name, running countdown, and the subscribe button goes to the official store', async ({ page }) => {
+    test('F — the offer: real name, running countdown, and its button goes to the official store', async ({ page }) => {
+      test.skip(Date.now() > OFFER_ENDS, 'the offer is over: the server no longer sends it');
       await page.goto(`/${l}#offer`);
-      const offer = page.locator('#offer');
-      await expect(offer).toHaveAttribute('data-offer', 'live');
-      await expect(offer.locator('h2')).toHaveText(l === 'ar' ? 'عرض شركاء النجاح' : 'The Success Partners offer');
-      await expect(page.getByTestId('offer-draft')).toHaveCount(0);
+      const offer = page.getByTestId('offer');
+      await expect(offer).toBeVisible();
+      await expect(offer.locator('h3')).toHaveText(l === 'ar' ? 'عرض شركاء النجاح' : 'The Success Partners offer');
       const timer = page.getByTestId('offer-countdown');
       await expect(timer).toHaveAttribute('data-ready', 'true');
       const first = await timer.innerText();
       await expect.poll(() => timer.innerText()).not.toBe(first);
-      // the link lists several packages, so no single (invented) price is shown
-      await expect(offer.locator('.offer-price')).toHaveCount(0);
-      const cta = page.getByTestId('offer-cta-store');
+      const cta = page.getByTestId('offer-cta');
       await expect(cta).toHaveAttribute('href', /^https:\/\/reshape-sa\.com\/.+\/c571221986$/);
       await expect(cta).toHaveAttribute('target', '_blank');
       await expect(cta).toHaveAttribute('rel', /noopener/);
+      // the same time runs on every page, and leads back to the offer
+      await page.goto(`/${l}/kids`);
+      await expect(page.getByTestId('offer-strip')).toBeVisible();
+      await expect(page.getByTestId('offer-strip')).toHaveAttribute('href', new RegExp(`^/${l}/?#offer$`));
     });
 
-    test('F2 — always within reach: the offer bar sticks to the bottom of the screen, WhatsApp and the phone tour are one tap away', async ({ page }) => {
-      await page.goto(`/${l}`);
-      await expect(page.getByTestId('hero-phone')).toHaveAttribute('href', '/phone.html');
-      await expect(page.getByTestId('wa-fab')).toHaveAttribute('href', /^https:\/\/wa\.me\/966575954545\?text=/);
-      await page.evaluate(() => window.scrollTo({ top: 700, behavior: 'instant' }));
-      const bar = page.getByTestId('offer-bar');
-      await expect(bar).toHaveAttribute('data-show', 'true');
-      await expect.poll(() => bar.evaluate((b) => Math.round(window.innerHeight - b.getBoundingClientRect().bottom))).toBe(0);
-      // the button never sits on top of the bar
-      await expect.poll(async () => {
-        const [f, b] = [await page.getByTestId('wa-fab').boundingBox(), await bar.boundingBox()];
-        return f!.y + f!.height <= b!.y + 1;
-      }).toBe(true);
+    test('F2 — the way in never leaves the screen: join and WhatsApp stay in reach while scrolling', async ({ page }) => {
+      await page.goto(`/${l}/kids`);
+      const phone = await page.getByTestId('dock').isVisible();
+      const join = page.getByTestId(phone ? 'dock-join' : 'header-join');
+      const wa = phone ? page.getByTestId('dock-whatsapp') : page.locator('.hdr-wa');
+      for (const y of [0, 900, 2400]) {
+        await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), y);
+        await expect(join, `join at ${y}`).toBeInViewport({ ratio: 1 });
+        await expect(wa, `WhatsApp at ${y}`).toBeInViewport({ ratio: 1 });
+      }
+      await expect(join).toHaveAttribute('href', `/${l}/memberships`);
+      await expect(wa).toHaveAttribute('href', /^https:\/\/wa\.me\/966575954545\?text=/);
+      // on the prices page the same button offers help choosing
+      await page.goto(`/${l}/memberships`);
+      await expect(join).toHaveAttribute('href', new RegExp(`^/${l}/register\\?intent=membership-consultation`));
     });
 
-    test('F3 — once the offer is over, nothing counts down and every way in leads to the memberships', async ({ page }) => {
+    test('F3 — once the offer is over, nothing counts down and the way in is still there', async ({ page }) => {
       await page.clock.setFixedTime(new Date('2026-12-24T10:00:00+03:00'));
       await page.goto(`/${l}`);
-      await expect(page.getByTestId('hero-memberships')).toHaveAttribute('href', `/${l}/memberships`);
-      await expect(page.getByTestId('hero-offer')).toHaveCount(0);
-      const offer = page.locator('#offer');
-      await expect(offer.getByTestId('offer-ended')).toBeVisible();
-      await expect(offer.getByTestId('offer-countdown')).toHaveCount(0);
-      await expect(offer.getByTestId('offer-cta-store')).toHaveCount(0);
-      await expect(offer.getByTestId('offer-memberships')).toHaveAttribute('href', `/${l}/memberships`);
-      await page.evaluate(() => window.scrollTo(0, 900));
-      const bar = page.getByTestId('offer-bar');
-      await expect(bar).toHaveAttribute('data-show', 'true');
-      await expect(bar.locator('.offer-bar-time')).toHaveCount(0);
-      await expect(bar.locator('a')).toHaveAttribute('href', `/${l}/memberships`);
+      await expect(page.getByTestId('offer-strip')).toBeHidden();
+      await expect(page.getByTestId('offer')).toBeHidden();
+      await expect(page.getByTestId('membership-gym-3m')).toBeVisible();
+      await expect(page.getByTestId('membership-gym-3m').getByRole('link')).toHaveAttribute('href', new RegExp(`^${STORE}`));
+      const dead = await page.locator('a[href*="#offer"]').evaluateAll((as) => as.filter((a) => (a as HTMLElement).getClientRects().length).length);
+      expect(dead, 'visible links to an offer that is gone').toBe(0);
     });
 
     test('F4 — a post’s code follows the visit to the store and into the WhatsApp message, and nowhere else', async ({ page }) => {
       await page.goto(`/${l}?utm_source=instagram&utm_medium=social&utm_campaign=founders&utm_content=reel-1&utm_term=x&name=Sara`);
-      const wa = page.getByTestId('wa-fab');
+      const wa = page.getByTestId('dock-whatsapp');
       await expect(wa).toHaveAttribute('href', /%23reel-1$/);
       const store = page.locator('a[href^="https://reshape-sa.com/"]').first();
       await expect(store).toHaveAttribute('href', /\?utm_source=instagram&utm_medium=social&utm_campaign=founders&utm_content=reel-1$/);
@@ -200,8 +192,8 @@ for (const l of LOCALES) {
     });
 
     test('H — the club clips: easy to find, filter by group, and play full screen with sound', async ({ page }) => {
-      await page.goto(`/${l}#s-people`);
-      const cards = page.getByTestId('reel-card');
+      await page.goto(`/${l}/community`);
+      const cards = page.getByTestId('reel-card').filter({ visible: true });
       await expect(cards).toHaveCount(20);
       // posters are real images, not empty frames
       await cards.first().scrollIntoViewIfNeeded();
@@ -215,12 +207,81 @@ for (const l of LOCALES) {
       await expect(player).toBeVisible();
       const video = player.locator('video');
       await expect(video).toHaveAttribute('src', /\/assets\/media\/.+\.mp4$/);
-      await expect.poll(() => video.evaluate((v) => (v as HTMLVideoElement).readyState)).toBeGreaterThan(0);
       expect(await video.evaluate((v) => (v as HTMLVideoElement).muted)).toBe(false);
-      await expect(page.getByTestId('reel-close')).toBeFocused();
+      await expect(player.locator('[data-player-count]')).toHaveText('3 / 20');
+      await player.locator('[data-player-step="1"]').click();
+      await expect(player.locator('[data-player-count]')).toHaveText('4 / 20');
       await page.keyboard.press('Escape');
-      await expect(player).toHaveCount(0);
-      await expect(cards.nth(2)).toBeFocused();
+      await expect(player).toBeHidden();
+      await expect(cards.nth(3)).toBeFocused();
+      // the closing button is large and works too
+      await cards.nth(3).click();
+      await page.getByTestId('reel-close').click();
+      await expect(player).toBeHidden();
+    });
+
+    test('H2 — clips hanging from a title: silent, stoppable, and still for people who prefer less motion', async ({ page, browser }) => {
+      await page.goto(`/${l}/community`);
+      const loops = page.locator('video[data-live]');
+      expect(await loops.evaluateAll((vs) => vs.every((v) => (v as HTMLVideoElement).muted))).toBe(true);
+      const stop = page.locator('[data-live-toggle]');
+      await expect(stop).toBeVisible();
+      const before = await stop.innerText();
+      await stop.click();
+      await expect(stop).not.toHaveText(before);
+      await page.locator('.hung').first().click();
+      await expect(page.getByTestId('reel-player')).toBeVisible();
+      const still = await browser.newContext({ reducedMotion: 'reduce', baseURL: 'http://localhost:3100' });
+      const p2 = await still.newPage();
+      await p2.goto(`/${l}/community`);
+      await expect(p2.locator('[data-live-toggle]')).toBeHidden();
+      await expect(p2.locator('.hung').first()).toBeVisible();
+      expect(await p2.locator('video[data-live]').evaluateAll((vs) => vs.every((v) => (v as HTMLVideoElement).paused))).toBe(true);
+      await still.close();
+    });
+
+    test('I — the hang game counts only while the button is held; with a keyboard one press starts and one stops', async ({ page }) => {
+      await page.goto(`/${l}`);
+      const btn = page.getByTestId('hang-btn');
+      const clock = page.getByTestId('hang-clock');
+      const stopped = async () => {
+        const at = await clock.innerText();
+        await page.waitForTimeout(350);
+        expect(await clock.innerText()).toBe(at);
+        return at;
+      };
+      await btn.scrollIntoViewIfNeeded();
+      await expect(clock).toHaveText('00:00.0');
+      const box = (await btn.boundingBox())!;
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await page.mouse.down();
+      await expect(clock).toHaveText(/^00:01/);
+      await page.mouse.up();
+      expect(await stopped()).toMatch(/^00:0[1-3]/);
+      await expect(page.getByTestId('hang-say')).not.toBeEmpty();
+      await btn.focus();
+      await page.keyboard.press('Enter');
+      await expect(btn).toHaveAttribute('aria-pressed', 'true');
+      await page.keyboard.press('Enter');
+      await expect(btn).toHaveAttribute('aria-pressed', 'false');
+      await stopped();
+    });
+
+    test('J — phones: the menu opens over the page, closes with Escape, and reaches every main page', async ({ page }) => {
+      await page.goto(`/${l}`);
+      test.skip(!(await page.getByTestId('dock').isVisible()), 'wide screens show the links in the header');
+      const menu = page.getByTestId('menu');
+      await menu.click();
+      const sheet = page.getByTestId('dock').locator('nav');
+      await expect(sheet).toBeVisible();
+      for (const href of ['/programs', '/kids', '/community', '/about', '/memberships', '/contact']) await expect(sheet.locator(`a[href="/${l}${href}"]`)).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(sheet).toBeHidden();
+      await expect(menu).toBeFocused();
+      await menu.click();
+      await sheet.locator(`a[href="/${l}/kids"]`).click();
+      await expect(page).toHaveURL(new RegExp(`/${l}/kids$`));
+      await expect(sheet).toBeHidden();
     });
 
     test('G — the club is not shown from inside: no tour, map or full renders', async ({ page, request }) => {
@@ -229,7 +290,7 @@ for (const l of LOCALES) {
       expect(res.headers().location).toMatch(new RegExp(`/${l}(\\?|$)`));
       expect((await request.get('/assets/scenes/level-ground-dark.svg')).status()).toBe(404);
       expect((await request.get('/assets/design/d25-1200.avif')).status()).toBe(404);
-      for (const route of ['', '/programs', '/programs/calisthenics', '/kids']) {
+      for (const route of ['', '/programs', '/programs/calisthenics', '/kids', '/about', '/memberships']) {
         await page.goto(`/${l}${route}`);
         expect(await page.locator('a[href*="/explore"]').count(), route).toBe(0);
         const srcs = await page.locator('img').evaluateAll((is) => is.map((i) => (i as HTMLImageElement).getAttribute('src') ?? ''));

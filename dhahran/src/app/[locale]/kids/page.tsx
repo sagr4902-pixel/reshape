@@ -4,14 +4,17 @@ import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/seo';
 import { programById, registerHref } from '@/content';
+import { media } from '@/content/club';
+import { still } from '@/lib/still';
 import { FaqList } from '@/components/ui/Faq';
+import { PlayIcon } from '@/components/ui/icons';
 import { WORDS } from '@/features/reps/words';
 import { PageHead } from '@/features/reps/PageHead';
 import { HungClips } from '@/features/reps/Hung';
 import { NextStep } from '@/features/reps/NextStep';
 import { PlanSet } from '@/features/reps/Plans';
 import { HeadActs } from '@/features/reps/JoinButton';
-import { ClipStrip, Player } from '@/features/reps/People';
+import { Player } from '@/features/reps/People';
 import { Say } from '@/features/reps/Say';
 
 type Props = { params: Promise<{ locale: Locale }> };
@@ -26,6 +29,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const m = await getTranslations({ locale, namespace: 'meta' });
   return pageMetadata({ locale, path: '/kids', title: t('metaTitle'), description: t('metaDescription'), siteName: m('siteName') });
 }
+
+const MOMENTS = [
+  { k: 'one', clip: 'kids-splits-with-coach' },
+  { k: 'two', clip: 'kids-first-skills' },
+  { k: 'three', clip: 'kids-dead-hang' },
+] as const;
 
 /** Written for the parent: what the child does, what they will be shown, what it costs. */
 export default async function KidsPage({ params }: Props) {
@@ -54,21 +63,33 @@ export default async function KidsPage({ params }: Props) {
       </PageHead>
 
       <section className="sec on-fire" aria-labelledby="how-h">
-        <div className="wrap two">
-          <div>
-            <h2 id="how-h" className="h2">
-              {t('howTitle')}
-            </h2>
-            <ol className="steps">
-              {(['one', 'two', 'three'] as const).map((k) => (
-                <li key={k}>
-                  <span className="d steps-t">{t(`how.${k}.t`)}</span>
-                  <span className="soft">{t(`how.${k}.d`)}</span>
-                </li>
-              ))}
-            </ol>
-            <p className="note mt-3">{t('howNote')}</p>
-          </div>
+        <div className="wrap split-head">
+          <h2 id="how-h" className="h2">
+            {t('howTitle')}
+          </h2>
+          <p className="soft">{r('kidsPage.watch')}</p>
+        </div>
+        {/* the three moments of a class, each shown by a clip from the club's own kids program */}
+        <ol className="wire moments" data-clips="" data-in="">
+          {MOMENTS.map(({ k, clip }) => {
+            const m = media.find((x) => x.id === clip)!;
+            return (
+              <li key={k} className="story">
+                <button type="button" className="story-pic" data-clip={m.src} data-poster={m.poster} data-caption={m.caption[locale]} aria-label={`${r('people.play')}: ${m.caption[locale]}`}>
+                  <span className="pic">
+                    <img {...still(m.poster!, '(min-width: 1000px) 30vw, 244px')} alt="" width={540} height={960} loading="lazy" />
+                    <span className="play">
+                      <PlayIcon />
+                    </span>
+                  </span>
+                </button>
+                <p className="d moment-t">{t(`how.${k}.t`)}</p>
+                <p className="moment-d">{t(`how.${k}.d`)}</p>
+              </li>
+            );
+          })}
+        </ol>
+        <div className="wrap two two-even mt-10">
           <div>
             <h2 className="h3">{r('kidsPage.learn')}</h2>
             <ul className="plain-list mt-3">
@@ -76,22 +97,23 @@ export default async function KidsPage({ params }: Props) {
                 <li key={x}>{x}</li>
               ))}
             </ul>
+          </div>
+          <div>
             <p className="d after-q">{r('kidsPage.promise')}</p>
+            <p className="note mt-5">{t('howNote')}</p>
           </div>
         </div>
       </section>
 
-      <section className="sec on-ink" aria-labelledby="watch-h">
-        <div className="wrap split-head">
-          <h2 id="watch-h" className="h2">
-            {r('kids.watch')}
+      <section className="sec on-ink" aria-labelledby="say-h">
+        <div className="wrap">
+          <h2 id="say-h" className="h3">
+            {r('kidsPage.voices')}
           </h2>
-          <p className="soft">{r('people.where')}</p>
-        </div>
-        <ClipStrip locale={locale} only="kids" />
-        <div className="wrap two two-even mt-10" data-clips="">
-          <Say id="energy" locale={locale} />
-          <Say id="young-fearless" locale={locale} />
+          <div className="two two-even mt-6" data-clips="">
+            <Say id="energy" locale={locale} />
+            <Say id="young-fearless" locale={locale} />
+          </div>
         </div>
       </section>
 

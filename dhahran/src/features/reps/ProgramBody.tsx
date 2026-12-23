@@ -10,10 +10,10 @@ import { PlanSet } from './Plans';
 import { ClipStrip, Player } from './People';
 
 /** What is trained, for whom, and in the club's own words. */
-export async function Themes({ program, locale, tone = 'ink', children }: { program: Program; locale: Locale; tone?: 'ink' | 'chalk' | 'fire'; children?: ReactNode }) {
+export async function Themes({ program, locale, tone = 'ink', pic, children }: { program: Program; locale: Locale; tone?: 'ink' | 'chalk' | 'fire'; pic?: { src: string; w: number; h: number }; children?: ReactNode }) {
   const t = await getTranslations({ locale, namespace: 'r.program' });
   return (
-    <section className={`sec on-${tone}`} aria-labelledby="train-h">
+    <section className={`sec on-${tone} ${pic ? 'with-pic' : ''}`} aria-labelledby="train-h">
       <div className="wrap two">
         <div>
           <h2 id="train-h" className="h3">
@@ -31,6 +31,11 @@ export async function Themes({ program, locale, tone = 'ink', children }: { prog
           {children}
         </div>
       </div>
+      {pic && (
+        <div className="side-pic">
+          <img src={pic.src} alt="" width={pic.w} height={pic.h} loading="lazy" decoding="async" />
+        </div>
+      )}
     </section>
   );
 }

@@ -40,7 +40,7 @@ const Picture = ({ src, w, h, pos }: { src: string; w: number; h: number; pos?: 
 );
 
 /** How each sport opens: what stands on, hangs from or runs along its stretched letter. */
-const LOOK: Record<string, { word: keyof typeof WORDS; end: keyof typeof WORDS } & Pick<ComponentProps<typeof PageHead>, 'tone' | 'kind' | 'fill' | 'className' | 'art' | 'extra'>> = {
+const LOOK: Record<string, { word: keyof typeof WORDS; end: keyof typeof WORDS; pic?: ComponentProps<typeof Themes>['pic'] } & Pick<ComponentProps<typeof PageHead>, 'tone' | 'kind' | 'fill' | 'className' | 'art' | 'extra'>> = {
   calisthenics: {
     word: 'calisthenics',
     end: 'bar',
@@ -55,8 +55,8 @@ const LOOK: Record<string, { word: keyof typeof WORDS; end: keyof typeof WORDS }
       </span>
     ),
   },
-  'hybrid-endurance': { word: 'hyrox', end: 'race', tone: 'ink', kind: 'photo', fill: 66, className: 'head-run', art: <Lanes />, extra: <Picture src="/assets/phone/hy-sled.webp" w={640} h={960} /> },
-  'functional-training': { word: 'crossfit', end: 'ceiling', tone: 'fire', kind: 'photo', fill: 70, className: 'head-lift', art: <Barbell />, extra: <Picture src="/assets/site/crossfit.webp" w={640} h={959} pos="50% 26%" /> },
+  'hybrid-endurance': { word: 'hyrox', end: 'race', tone: 'ink', kind: 'photo', fill: 66, className: 'head-run', art: <Lanes />, extra: <Picture src="/assets/phone/hy-sled.webp" w={640} h={960} />, pic: { src: '/assets/site/ropes.webp', w: 640, h: 807 } },
+  'functional-training': { word: 'crossfit', end: 'ceiling', tone: 'fire', kind: 'photo', fill: 70, className: 'head-lift', art: <Barbell />, extra: <Picture src="/assets/site/crossfit.webp" w={640} h={959} pos="50% 26%" />, pic: { src: '/assets/site/ropes-print.webp', w: 760, h: 940 } },
   'kids-martial-arts': { word: 'martial', end: 'childTurn', tone: 'sand', kind: 'plain', fill: 60, className: 'head-belt', art: <Belt /> },
 };
 
@@ -70,7 +70,7 @@ export default async function ProgramPage({ params }: Props) {
   const t = await getTranslations({ locale, namespace: 'programs' });
   const r = await getTranslations({ locale, namespace: 'r.program' });
   const k = await getTranslations({ locale, namespace: 'r' });
-  const { word, end, ...head } = look;
+  const { word, end, pic, ...head } = look;
   const core = program.id === 'calisthenics';
   const child = program.audiences.includes('guardian');
   const interest = registerHref({ program: program.id, intent: program.ctaIntent, src: 'program' });
@@ -86,7 +86,7 @@ export default async function ProgramPage({ params }: Props) {
           <HeadActs locale={locale} to="#plans" price="gym" quiet={{ program: program.id, src: 'program', testId: 'program-cta' }} />
         )}
       </PageHead>
-      <Themes program={program} locale={locale} tone={head.tone === 'ink' ? 'fire' : 'ink'} />
+      <Themes program={program} locale={locale} tone={head.tone === 'ink' ? 'fire' : 'ink'} pic={pic} />
       {core && <Directions program={program} locale={locale} />}
       {core && <Watch locale={locale} group="sessions" />}
       <ProgramPlans program={program} locale={locale} source="program" group={child ? 'kids' : 'adult'} />

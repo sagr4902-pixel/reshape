@@ -476,6 +476,18 @@
     .ladder li > :not(i) { padding-inline: 0.8rem 1.2rem; }
   }
   /* themes in large type */
+  /* a picture that fills one side of the section, edge to edge */
+  .with-pic { position: relative; padding-bottom: 0; }
+  .side-pic { margin-top: 2.2rem; }
+  .side-pic img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 0; }
+  .on-fire .side-pic img { filter: grayscale(1) contrast(1.25) brightness(1.25); mix-blend-mode: multiply; }
+  @media (min-width: 1000px) {
+    .with-pic { padding-bottom: clamp(3.6rem, 7vw, 6.4rem); }
+    .with-pic .two { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    .with-pic .two > * { width: 50%; padding-inline-end: 1rem; }
+    .side-pic { position: absolute; inset-block: 0; inset-inline-end: 0; width: 43%; margin: 0; }
+    .side-pic img { height: 100%; aspect-ratio: auto; object-position: 50% 12%; }
+  }
   .big { border-top: 4px solid currentColor; }
   .big li { padding-block: 0.6rem 0.75rem; border-bottom: 2px solid var(--rule); font: 800 clamp(1.5rem, 1.1rem + 2vw, 2.9rem) / 1.36 var(--font-display); text-wrap: balance; }
   :lang(en) .big li { line-height: 1.12; }
@@ -787,6 +799,14 @@
   .tab { flex: none; min-height: 46px; padding: 0.3rem 1rem; font-weight: 600; cursor: pointer; border-bottom: 5px solid transparent; }
   .tab[aria-pressed='true'] { border-color: currentColor; }
   .tab:hover { background: rgb(18 17 16 / 0.1); }
+  .moment-t { padding: 0.6rem 0.75rem 0; background: var(--color-panel); color: var(--color-ink); font-size: 1.5rem; line-height: 1.35; }
+  .moment-d { padding: 0.1rem 0.75rem 0.9rem; background: var(--color-panel); color: var(--color-mute); line-height: 1.6; }
+  @media (min-width: 1000px) {
+    .moments { grid-auto-columns: minmax(0, 1fr); gap: 28px; }
+    .moments .story-pic img { aspect-ratio: 1; object-position: 50% 40%; }
+    .moment-t { padding-inline: 1.2rem; font-size: 2rem; }
+    .moment-d { padding-inline: 1.2rem; padding-bottom: 1.2rem; font-size: 1.1rem; }
+  }
   .strip-row { grid-auto-columns: min(37vw, 186px); gap: 10px; margin-top: 0.8rem; }
   .strip-row li { scroll-snap-align: start; }
   @media (min-width: 1000px) { .strip-few { grid-auto-columns: minmax(0, 1fr); gap: 16px; } .strip-few .clip img { aspect-ratio: 4 / 5; } }

@@ -35,7 +35,7 @@ export async function Goals({ locale }: { locale: Locale }) {
                 </span>
                 <span className="goal-s">{t(`items.${g.k}.s`)}</span>
                 <span className="goal-pic" aria-hidden="true">
-                  <img src={`/assets/site/aim-${g.k}.${g.k === 'pitch' ? 'svg' : 'webp'}`} alt="" width={336} height={252} loading="lazy" decoding="async" />
+                  <img src={`/assets/site/aim-${g.k}.${g.k === 'pitch' ? 'svg' : 'webp'}`} alt="" width={272} height={204} loading="lazy" decoding="async" />
                   <span className="goal-x" />
                 </span>
               </summary>

@@ -19,7 +19,7 @@ export async function Header({ locale }: { locale: Locale }) {
       <header className="hdr">
         <div className="wrap hdr-in">
           <Link href="/" className="hdr-home" aria-label={t('logoAlt')}>
-            <img src="/assets/brand/reshape-word.png" alt="" width={270} height={57} className="logo" />
+            <img src="/assets/brand/reshape-word.webp" alt="" width={270} height={57} className="logo" />
           </Link>
           <span className="hdr-tag">{t('soon')}</span>
           <nav aria-label={t('main')} className="hdr-nav">

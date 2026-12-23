@@ -3,7 +3,7 @@ import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { site } from '@/content/site';
 import { Out } from '@/components/ui/Out';
-import { WhatsAppIcon } from '@/components/ui/icons';
+import { Mark, WhatsAppIcon } from '@/components/ui/icons';
 import { Stretch } from '@/components/type/Lockup';
 import { whatsappHref } from '@/features/leads/whatsapp-message';
 import { LocaleSwitch } from './LocaleSwitch';
@@ -19,6 +19,7 @@ export async function Header({ locale }: { locale: Locale }) {
       <header className="hdr">
         <div className="wrap hdr-in">
           <Link href="/" className="hdr-home" aria-label={t('logoAlt')}>
+            <Mark />
             <img src="/assets/brand/reshape-word.webp" alt="" width={270} height={57} className="logo" />
           </Link>
           <span className="hdr-tag">{t('soon')}</span>

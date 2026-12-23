@@ -17,7 +17,7 @@ const worthSaying = (now: number, before?: number) => !!before && (before - now)
  * One package. Whether it can be bought, and whether its price may be shown, was
  * decided by resolveMembershipAction(); this only draws the answer.
  */
-async function Plan({ m, locale, source, programId, best, single }: { m: PublicMembership; locale: Locale; source: string; programId?: string; best: boolean; /** What one month alone costs, where it is sold. */ single: number | null }) {
+async function Plan({ m, locale, source, programId, best, single, short }: { m: PublicMembership; locale: Locale; source: string; programId?: string; best: boolean; /** What one month alone costs, where it is sold. */ single: number | null; /** The shortest package beside it, to say what the longest one saves. */ short?: PublicMembership }) {
   const t = await getTranslations({ locale, namespace: 'memberships' });
   const r = await getTranslations({ locale, namespace: 'r.plans' });
   const c = await getTranslations({ locale, namespace: 'common' });
@@ -27,6 +27,8 @@ async function Plan({ m, locale, source, programId, best, single }: { m: PublicM
   const per = month !== null && (single === null || month < single) ? month : null;
   const was = exact && worthSaying(exact.amountMinor, exact.previousAmountMinor) ? formatPrice(exact.previousAmountMinor!, locale) : null;
   const months = m.months as 1 | 3 | 6 | 12 | undefined;
+  const least = best && short ? perMonthMinor(short) : null;
+  const saves = least !== null && month !== null && worthSaying(month, least) ? least - month : null;
   return (
     <li className="plan" data-testid={`membership-${m.id}`} data-action={a.kind} data-months={months}>
       {months && (
@@ -58,9 +60,14 @@ async function Plan({ m, locale, source, programId, best, single }: { m: PublicM
             {r('perMonth', { price: formatPrice(per, locale) })}
           </p>
         )}
+        {saves !== null && (
+          <p className="plan-save" data-testid="membership-saves">
+            {r('saves', { price: formatPrice(saves, locale), plan: r(`than${short!.months as 1 | 3}`) })}
+          </p>
+        )}
       </div>
       {a.kind === 'purchase' ? (
-        <Out href={a.url} event="membership_outbound_click" location={source} programId={programId} className="btn btn-fire plan-go">
+        <Out href={a.url} event="membership_outbound_click" location={source} programId={programId} className={`btn ${best ? 'btn-fire' : 'btn-line'} plan-go`}>
           <Stretch>{r('buy')}</Stretch>
           <span className="sr-only">
             : {m.title} ({c('opensNewTab')})
@@ -99,12 +106,9 @@ export async function PlanSet({ locale, source, groups = ['adult', 'kids'], prog
           ))}
         </fieldset>
       )}
-      {/* the one thing to know before paying, above the first price */}
-      <p className="plan-ask">
-        {r('start')}{' '}
-        <Out href={whatsappHref(site.channels.whatsapp.url, r('startMsg'))} event="contact_click" location={source} className="go" testId="plan-start">
-          {r('ask')}
-        </Out>
+      {/* the one thing to know before paying stands above the first price; the question it raises is answered under the last */}
+      <p className="plan-ask" data-testid="plan-status">
+        {r('start')}
       </p>
       {sets.map(({ g, list, low, single }) => (
         <div key={g} className="plan-set" data-set={g}>
@@ -125,12 +129,18 @@ export async function PlanSet({ locale, source, groups = ['adult', 'kids'], prog
           )}
           <ul className="plates" data-in="">
             {list.map((m) => (
-              <Plan key={m.id} m={m} locale={locale} source={source} programId={programId} best={low !== null && perMonthMinor(m) === low} single={single} />
+              <Plan key={m.id} m={m} locale={locale} source={source} programId={programId} best={low !== null && perMonthMinor(m) === low} single={single} short={list.find((x) => x.months && x.months <= 3)} />
             ))}
           </ul>
         </div>
       ))}
-      <p className="plan-foot soft">{r('store')}</p>
+      <p className="plan-foot">
+        {r('startQ')}{' '}
+        <Out href={whatsappHref(site.channels.whatsapp.url, r('startMsg'))} event="contact_click" location={source} className="go" testId="plan-start">
+          {r('ask')}
+        </Out>
+        <span className="soft">{r('store')}</span>
+      </p>
     </div>
   );
 }

@@ -13,7 +13,7 @@ export async function Say({ id, locale }: { id: string; locale: Locale }) {
   return (
     <figure className="say" data-testid="plan-quote">
       <button type="button" className="pic" data-clip={s.video} data-start={s.start} data-poster={s.photo} data-caption={`${words} ${s.name[locale]}`} aria-label={`${t('play')}: ${s.name[locale]}`}>
-        <img {...still(s.photo!, '(min-width: 640px) 178px, 105px')} alt="" width={720} height={1280} loading="lazy" decoding="async" />
+        <img {...still(s.face ?? s.photo!, '(min-width: 640px) 178px, 105px')} alt="" width={540} height={675} loading="lazy" decoding="async" />
         <span className="play">
           <PlayIcon />
         </span>

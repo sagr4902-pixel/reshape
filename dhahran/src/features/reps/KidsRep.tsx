@@ -8,7 +8,7 @@ import { PlayIcon } from '@/components/ui/icons';
 import { still } from '@/lib/still';
 import { WORDS } from './words';
 
-const PICS = ['kids-first-skills', 'kids-splits-with-coach', 'kids-one-two-three'];
+const PICS = ['kids-first-skills', 'kids-splits-with-coach', 'championships-kids-final'];
 
 /** Rep 7. For parents: what the child does, and what they will be shown. */
 export async function KidsRep({ locale }: { locale: Locale }) {

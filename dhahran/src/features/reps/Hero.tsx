@@ -27,7 +27,7 @@ export async function Hero({ locale }: { locale: Locale }) {
         <div className="hero-txt on-ink">
           <p className="sub">{t('sub')}</p>
           <div className="acts">
-            <HeadActs locale={locale} to="#plans" price="gym" testId="hero-join" quiet={{ src: 'home', testId: 'hero-visit' }} />
+            <HeadActs locale={locale} to="#plans" price="gym" testId="hero-join" note={t('visitNote')} quiet={{ src: 'home', testId: 'hero-visit' }} />
           </div>
         </div>
       </div>

@@ -99,7 +99,7 @@ export default async function CommunityPage({ params }: Props) {
           </h2>
           {[CHANGES.slice(0, 3), CHANGES.slice(3)].map((list, i) => {
             const items = (
-              <ul className="nine">
+              <ul className={i === 0 ? 'nine nine-top' : 'nine'}>
                 {list.map((k) => (
                   <li key={k}>
                     <span className="d">{h(`outcomes.items.${k}.t`)}</span>

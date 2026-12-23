@@ -916,9 +916,10 @@
       "item": "{plan} for {price} instead of {was}"
     },
     "hero": {
-      "sub": "Calisthenics, HYROX and CrossFit in Dhahran, with a champion coach and a plan of your own.",
+      "sub": "Opening soon in Dhahran: calisthenics, HYROX and CrossFit, with a champion coach and a plan of your own.",
       "visit": "Request your first visit",
-      "from": "From {price} a month, paid yearly"
+      "from": "From {price} a month, paid yearly",
+      "visitNote": "We find your starting point, and contact you when times are available."
     },
     "goals": {
       "sub": "Pick your goal and we’ll show you where to start.",
@@ -1029,15 +1030,19 @@
       "best": "Lowest monthly price",
       "buy": "Join now",
       "store": "You pay in the official RESHAPE store, which opens in a new tab.",
-      "ask": "ask us on WhatsApp when your membership starts",
+      "ask": "Ask us on WhatsApp before you pay",
       "all": "All packages and extras",
       "incl": "One membership opens every class:",
       "incl1": "Calisthenics",
       "incl2": "HYROX",
       "incl3": "CrossFit",
-      "start": "The opening date is not announced yet. Before you pay,",
+      "start": "The club is not open yet. The opening date will be announced.",
       "startMsg": "Hello, if I join RESHAPE Dhahran now, when does my membership start?",
-      "get": "Get it"
+      "get": "Get it",
+      "startQ": "When does your membership start?",
+      "saves": "{price} less each month than {plan}",
+      "than1": "a single month",
+      "than3": "3 months"
     },
     "final": {
       "sign": "The club’s front in Dhahran",
@@ -1140,8 +1145,8 @@
       "sub": "A Saudi sports and movement company. The Champions Chamber in Dhahran is its first club.",
       "coach": "Who leads you",
       "club": "The whole club",
-      "film1": "Championship day",
-      "film2": "Watch the clip",
+      "film1": "A championship athlete",
+      "film2": "Watch the film",
       "film3": "Faces of the day"
     },
     "members": {

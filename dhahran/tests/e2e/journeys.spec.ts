@@ -95,6 +95,10 @@ for (const l of LOCALES) {
       const parts = await page.locator('main [data-rep]').evaluateAll((ps) => ps.map((p) => p.getAttribute('aria-labelledby')));
       expect(parts).toEqual(['hero-h', 'people-h', 'goals-h', 'plans-h', 'coach-h', 'hang-h', 'kids-h', 'final-h']);
       await expect(page.getByTestId('coach')).toContainText(l === 'ar' ? 'نواف' : 'Nawaf');
+      // it says at once that the club opens soon and what a first visit is, and the first voice is a named adult member
+      await expect(page.locator('.hero-txt')).toContainText(l === 'ar' ? 'قريبًا في الظهران' : 'Opening soon in Dhahran');
+      await expect(page.locator('.act-note')).toBeVisible();
+      await expect(page.locator('#stories > li').first()).toContainText(l === 'ar' ? 'ماجد جابر' : 'Majed Jaber');
       // the only picture of the building is the designed front, and it says so
       await expect(page.locator('.facade img')).toHaveAttribute('src', /\/assets\/design\/facade-/);
       await expect(page.locator('.facade-note')).toContainText(l === 'ar' ? 'تصوّر مبدئي للنادي' : 'Concept visualization');
@@ -204,9 +208,19 @@ for (const l of LOCALES) {
       await page.getByTestId('plans-kids').check({ force: true });
       for (const id of ['kids-1m', 'kids-3m']) await expect(page.getByTestId(`membership-${id}`).getByTestId('membership-per-month'), id).toHaveCount(0);
       expect([await month('kids-6m'), await month('kids-12m')]).toEqual([637, 575]);
-      // the opening date is not known, so the page says it and offers to answer before anyone pays
+      // what the year saves against the shortest package is worked out from the same prices: 900 - 736.67
+      await page.getByTestId('plans-adult').check({ force: true });
+      await expect(page.getByTestId('membership-saves').filter({ visible: true })).toHaveCount(1);
+      await expect(page.getByTestId('membership-gym-12m').getByTestId('membership-saves')).toContainText('163');
+      // one filled button in the list: the package with the lowest monthly price
+      await expect(page.locator('[data-set="adult"] .plan-go.btn-fire')).toHaveCount(1);
+      await expect(page.getByTestId('membership-gym-12m').locator('.plan-go')).toHaveClass(/btn-fire/);
+      // the club is not open yet: said above the first price, and the question it raises is answered before anyone pays
+      const status = page.getByTestId('plan-status');
+      await expect(status).toContainText(l === 'ar' ? 'النادي قبل الافتتاح' : 'The club is not open yet');
+      expect(await status.evaluate((e) => !!(e.compareDocumentPosition(document.querySelector('[data-testid="membership-price"]')!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
       const start = page.getByTestId('plan-start');
-      await expect(start.locator('..')).toContainText(l === 'ar' ? 'الافتتاح لم يُعلن بعد' : 'The opening date is not announced yet');
+      await expect(start.locator('..')).toContainText(l === 'ar' ? 'متى يبدأ اشتراكك' : 'When does your membership start');
       await expect(start).toHaveAttribute('href', /^https:\/\/wa\.me\/966575954545\?text=/);
       await expect(page.getByTestId('plan-quote')).toHaveCount(2);
     });

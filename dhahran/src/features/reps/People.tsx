@@ -19,7 +19,7 @@ export async function StoryRow({ locale }: { locale: Locale }) {
           <li key={s.id} className="story">
             <button type="button" className="story-pic" data-clip={s.video} data-start={s.start} data-poster={s.photo} data-caption={`${q(s.quote[locale], locale)} ${s.name[locale]}`} aria-label={`${t('play')}: ${s.name[locale]}`}>
               <span className="pic">
-                <img {...still(s.photo!, '244px')} alt="" width={720} height={1280} loading="lazy" />
+                <img {...still(s.face ?? s.photo!, '244px')} alt="" width={540} height={675} loading="lazy" />
                 <span className="play">
                   <PlayIcon />
                 </span>

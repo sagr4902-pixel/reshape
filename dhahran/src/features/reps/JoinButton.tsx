@@ -23,7 +23,7 @@ export async function JoinButton({ locale, to = '/memberships', head, testId }: 
  * (while it is known), the main button, and the way in that costs nothing: a first
  * visit, or something closer to the page's reader.
  */
-export async function HeadActs({ locale, to = '/memberships', price, quiet, testId }: { locale: Locale; to?: string; price?: 'gym' | 'kids'; quiet: { href?: string; label?: string; src?: string; program?: string; testId?: string }; testId?: string }) {
+export async function HeadActs({ locale, to = '/memberships', price, note, quiet, testId }: { locale: Locale; to?: string; price?: 'gym' | 'kids'; /** One line beside the quiet way in: what happens after it. */ note?: string; quiet: { href?: string; label?: string; src?: string; program?: string; testId?: string }; testId?: string }) {
   const h = await getTranslations({ locale, namespace: 'r.hero' });
   const year = price && publicMemberships(locale).find((m) => m.id === `${price}-12m`);
   const per = year ? perMonthMinor(year) : null;
@@ -34,6 +34,7 @@ export async function HeadActs({ locale, to = '/memberships', price, quiet, test
       <Link href={quiet.href ?? registerHref({ program: quiet.program, intent: 'trial-request', src: quiet.src })} className="btn btn-line" data-testid={quiet.testId}>
         {quiet.label ?? h('visit')}
       </Link>
+      {note && <p className="act-note">{note}</p>}
     </>
   );
 }

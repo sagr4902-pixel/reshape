@@ -3,6 +3,7 @@ import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { site } from '@/content/site';
 import { Out } from '@/components/ui/Out';
+import { Mark } from '@/components/ui/icons';
 import { MORE, NAV } from './nav';
 
 export async function Footer({ locale }: { locale: Locale }) {
@@ -14,7 +15,10 @@ export async function Footer({ locale }: { locale: Locale }) {
       <div className="wrap">
         <div className="ftr-grid">
           <div>
-            <img src="/assets/brand/reshape-word.webp" alt="RESHAPE" width={136} height={29} loading="lazy" />
+            <span className="ftr-logo">
+              <Mark />
+              <img src="/assets/brand/reshape-word.webp" alt="RESHAPE" width={136} height={29} loading="lazy" />
+            </span>
             <p className="soft mt-3 max-w-sm">{t('stage')}</p>
           </div>
           <nav aria-label={t('explore')}>

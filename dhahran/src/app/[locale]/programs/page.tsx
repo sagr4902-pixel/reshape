@@ -33,9 +33,9 @@ const POSTER = '(min-width: 1000px) 24vw, 44vw';
  */
 const POSTERS = [
   { id: 'calisthenics', pic: still('/assets/site/poster-pull.webp', POSTER), pos: '50% 20%', lum: 1.2, core: true },
-  { id: 'hybrid-endurance', pic: { src: '/assets/site/goal-sled.webp' }, pos: '54% 50%', lum: 1.8 },
-  { id: 'functional-training', pic: { src: '/assets/site/goal-tire.webp' }, pos: '7% 0%', lum: 1.65 },
-  { id: 'kids', pic: still('/assets/stills/kids-one-two-three.webp', POSTER), pos: '50% 30%' },
+  { id: 'hybrid-endurance', pic: still('/assets/site/poster-sled.webp', POSTER), pos: '50% 50%', lum: 1.8 },
+  { id: 'functional-training', pic: still('/assets/site/poster-tire.webp', POSTER), pos: '16% 0%', lum: 1.65 },
+  { id: 'kids', pic: still('/assets/stills/championships-kids-final.webp', POSTER), pos: '50% 26%' },
 ] as const;
 
 /** The choice comes first: the four posters hang in the opening itself, and each one is the way to its page. */

@@ -40,6 +40,8 @@ export interface Story {
   /** A measured, true fact, e.g. "18 kg in 7 months" or "foundation class → Gulf level in two years". */
   result?: L;
   photo?: string;
+  /** A closer crop of the same frame, 4:5, where the person shares it with someone else. */
+  face?: string;
   /** Path under /public to an MP4, with `photo` as its poster. */
   video?: string;
   /** Second at which this person starts speaking in `video`. */
@@ -120,13 +122,27 @@ const v = (file: string) => `/assets/media/${file}.mp4`;
 const poster = (id: string) => `/assets/media/story-${id}.webp`;
 export const stories: Story[] = tieContent([
   {
-    id: 'young-fearless',
-    kind: 'mindset',
-    name: { ar: 'من أبطالنا الصغار — يوم البطولة', en: 'One of our young athletes — championship day' },
-    quote: { ar: 'عمري خمس سنوات، وما كنت خايف، بالعكس، كان عندي شغف إني أتمرّن.', en: 'I was about five, and I wasn’t scared — the opposite, I was eager to train.' },
-    video: v('interviews-young-athletes'),
-    start: 9,
-    photo: poster('young-fearless'),
+    id: 'majed',
+    kind: 'joy',
+    name: { ar: 'ماجد جابر', en: 'Majed Jaber' },
+    quote: { ar: 'أجواء النادي؟ أسطورية صراحة، أسطورية.', en: 'The club’s atmosphere? Honestly, legendary. Legendary.' },
+    result: { ar: 'يتمرّن منذ قرابة ثلاث سنوات', en: 'Training for about three years' },
+    video: v('interviews-members'),
+    start: 3,
+    photo: poster('majed'),
+    face: '/assets/site/say-majed.webp',
+    consent: true,
+  },
+  {
+    id: 'mohammed',
+    kind: 'competition',
+    name: { ar: 'محمد عطيش', en: 'Mohammed Atish' },
+    quote: { ar: 'المنافسة صعبة، لكن إن شاء الله نقول: النادي الأفضل.', en: 'The competition is tough — but God willing, we’ll say it: the best club.' },
+    result: { ar: 'يتمرّن منذ قرابة سنتين', en: 'Training for about two years' },
+    video: v('interviews-members'),
+    start: 21,
+    photo: poster('mohammed'),
+    face: '/assets/site/say-mohammed.webp',
     consent: true,
   },
   {
@@ -167,25 +183,13 @@ export const stories: Story[] = tieContent([
     consent: true,
   },
   {
-    id: 'majed',
-    kind: 'joy',
-    name: { ar: 'ماجد جابر', en: 'Majed Jaber' },
-    quote: { ar: 'أجواء النادي؟ أسطورية صراحة، أسطورية.', en: 'The club’s atmosphere? Honestly, legendary. Legendary.' },
-    result: { ar: 'يتمرّن منذ قرابة ثلاث سنوات', en: 'Training for about three years' },
-    video: v('interviews-members'),
-    start: 3,
-    photo: poster('majed'),
-    consent: true,
-  },
-  {
-    id: 'mohammed',
-    kind: 'competition',
-    name: { ar: 'محمد عطيش', en: 'Mohammed Atish' },
-    quote: { ar: 'المنافسة صعبة، لكن إن شاء الله نقول: النادي الأفضل.', en: 'The competition is tough — but God willing, we’ll say it: the best club.' },
-    result: { ar: 'يتمرّن منذ قرابة سنتين', en: 'Training for about two years' },
-    video: v('interviews-members'),
-    start: 21,
-    photo: poster('mohammed'),
+    id: 'young-fearless',
+    kind: 'mindset',
+    name: { ar: 'من أبطالنا الصغار — يوم البطولة', en: 'One of our young athletes — championship day' },
+    quote: { ar: 'عمري خمس سنوات، وما كنت خايف، بالعكس، كان عندي شغف إني أتمرّن.', en: 'I was about five, and I wasn’t scared — the opposite, I was eager to train.' },
+    video: v('interviews-young-athletes'),
+    start: 9,
+    photo: poster('young-fearless'),
     consent: true,
   },
 ]);

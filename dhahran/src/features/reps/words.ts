@@ -14,7 +14,7 @@ export const WORDS = {
   hang: w({ text: 'ابدأ بالتعلّق', lead: 'ابدأ', a: 'بالتعلّ', b: 'ق', em: 3.41 }, { text: 'Start with hang time', lead: 'Start with', a: 'Hang time', em: 4.86 }),
   people: w({ text: 'لا تصدّقنا. شاهدهم.', lead: 'لا تصدّقنا.', a: 'شاهده', b: 'م', em: 4.16, lift: 0.12 }, { text: 'Don’t take our word for it. Meet the people.', lead: 'Don’t take our word. Meet the', a: 'People', em: 3.33 }),
   kids: w({ text: 'نُريك ما تعلّمه طفلك', lead: 'نُريك ما تعلّمه', a: 'طفل', b: 'ك', em: 2.81 }, { text: 'We show you every new skill', lead: 'We show you every new', a: 'Skill', em: 2.38 }),
-  final: w({ text: 'أكملت مجموعتك الأولى. وعندنا الثانية', lead: 'أكملت مجموعتك الأولى. وعندنا', a: 'الثاني', b: 'ة', em: 2.69, aw: 2.04, lift: 0.05 }, { text: 'First set done. Do the next one here', lead: 'First set done. Do the next one', a: 'Here', em: 2.31, aw: 2.28 }),
+  final: w({ text: 'أكملت مجموعتك الأولى. وعندنا الثانية', lead: 'أكملت مجموعتك الأولى. وعندنا', a: 'الثاني', b: 'ة', em: 2.69, aw: 2.04, lift: -0.22 }, { text: 'First set done. Do the next one here', lead: 'First set done. Do the next one', a: 'Here', em: 2.31, aw: 2.28 }),
   // Inner pages. What the stroke turns into on each is drawn in components/type/strokes.tsx.
   calisthenics: w({ text: 'الكاليسثنكس', a: 'الكاليسثنك', b: 'س', em: 6.31 }, { text: 'Calisthenics', a: 'Cal', b: 'isthenics', em: 6.2 }),
   hyrox: w({ text: 'هايروكس', a: 'هايروك', b: 'س', em: 4.52 }, { text: 'HYROX', a: 'HYROX', em: 3.15 }),

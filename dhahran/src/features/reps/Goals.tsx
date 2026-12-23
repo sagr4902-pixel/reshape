@@ -4,14 +4,14 @@ import type { Locale } from '@/i18n/routing';
 import { Stretch } from '@/components/type/Lockup';
 import { WORDS } from './words';
 
-/** What the visitor wants, in their own words, and where it leads. Pictures of HYROX and CrossFit are owner-supplied stock, never captioned as the club; the ball is a drawing, as there is no picture of the football program yet. */
+/** What the visitor wants, in their own words, and where it leads. Pictures of HYROX and CrossFit are owner-supplied stock, never captioned as the club; the goal is a drawing, as there is no picture of the football program yet. */
 const GOALS = [
   { k: 'pullup', href: '/programs/calisthenics', img: '/assets/stills/sessions-bar-flow.webp', w: 540, h: 960, pos: '50% 42%' },
   { k: 'engine', href: '/programs/hybrid-endurance', img: '/assets/site/goal-sled.webp', w: 1000, h: 800, pos: '50% 50%' },
   { k: 'strength', href: '/programs/functional-training', img: '/assets/site/goal-tire.webp', w: 880, h: 704, pos: '50% 50%' },
   { k: 'compete', href: '/programs/calisthenics#pathways', img: '/assets/stills/championships-highlights.webp', w: 540, h: 960, pos: '50% 38%' },
   { k: 'pitch', href: '/football-performance', img: '/assets/site/aim-pitch.svg', w: 336, h: 252, pos: '50% 50%' },
-  { k: 'child', href: '/kids', img: '/assets/stills/kids-one-two-three.webp', w: 540, h: 960, pos: '50% 28%' },
+  { k: 'child', href: '/kids', img: '/assets/stills/kids-dead-hang.webp', w: 540, h: 960, pos: '50% 46%' },
 ] as const;
 
 /** Rep 3. Native disclosure rows: only one stays open, and they work without scripts. */

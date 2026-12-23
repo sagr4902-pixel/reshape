@@ -237,7 +237,7 @@
   /* the words stand on a block of ink that cuts the legs and runs on into the next section */
   .hero-txt { position: relative; z-index: 1; margin: auto -10px 0; padding: 1rem var(--g) 0.9rem; }
   .hero-txt .sub { font-weight: 600; }
-  .hero-txt .acts { gap: 0 1rem; margin-top: 0.4rem; }
+  .hero-txt .acts { gap: 0.3rem 1rem; margin-top: 0.3rem; }
   .act-note { flex: 1 1 8.5rem; max-width: 19rem; color: var(--soft); font-size: 0.93rem; line-height: 1.5; text-wrap: pretty; }
   @media (max-width: 999px) { :lang(en) .hero .hang { left: calc(50% - 6vw); } }
   .motion .hero .hang { animation: grab 1.15s 0.32s cubic-bezier(0.3, 1.2, 0.4, 1) backwards, sway 9s 1.5s ease-in-out 5; }

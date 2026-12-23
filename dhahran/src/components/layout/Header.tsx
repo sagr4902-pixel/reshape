@@ -10,16 +10,16 @@ import { LocaleSwitch } from './LocaleSwitch';
 import { JoinLink, NavLink } from './NavLink';
 import { MORE, NAV } from './nav';
 
-/** Top of every page. On phones it scrolls away and the dock takes over; on wide screens it stays. */
+/** Top of every page, always the same bar of ink. On phones it scrolls away and the dock takes over; on wide screens it stays. */
 export async function Header({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: 'nav' });
   const c = await getTranslations({ locale, namespace: 'contact' });
   return (
     <div className="hdr-wrap">
-      <header className="hdr" data-hdr="">
+      <header className="hdr">
         <div className="wrap hdr-in">
           <Link href="/" className="hdr-home" aria-label={t('logoAlt')}>
-            <img src="/assets/brand/reshape-wordmark-light.png" alt="" width={98} height={29} className="logo" />
+            <img src="/assets/brand/reshape-word.png" alt="" width={270} height={57} className="logo" />
           </Link>
           <span className="hdr-tag">{t('soon')}</span>
           <nav aria-label={t('main')} className="hdr-nav">
@@ -30,16 +30,13 @@ export async function Header({ locale }: { locale: Locale }) {
             ))}
           </nav>
           <div className="hdr-end">
-            <span className="ticks" data-ticks="" aria-hidden="true" hidden>
-              {Array.from({ length: 8 }, (_, i) => (
-                <i key={i} />
-              ))}
-            </span>
             <LocaleSwitch locale={locale} label={t('switchLabel')} aria={t('switchAria')} />
             <Out href={whatsappHref(site.channels.whatsapp.url, c('fabMsg'))} event="contact_click" location="header" className="hdr-wa" label={c('fab')}>
               <WhatsAppIcon />
             </Out>
-            <JoinLink className="btn btn-ink hdr-cta" join={<Stretch>{t('join')}</Stretch>} help={t('help')} testId="header-join" />
+            <JoinLink className="btn btn-fire hdr-cta" testId="header-join">
+              <Stretch>{t('join')}</Stretch>
+            </JoinLink>
           </div>
         </div>
       </header>
@@ -94,7 +91,9 @@ export async function Dock({ locale }: { locale: Locale }) {
           </ul>
         </nav>
       </details>
-      <JoinLink className="btn btn-fire" join={<Stretch>{t('join')}</Stretch>} help={t('help')} testId="dock-join" />
+      <JoinLink className="btn btn-fire" testId="dock-join">
+        <Stretch>{t('join')}</Stretch>
+      </JoinLink>
       <Out href={whatsappHref(site.channels.whatsapp.url, c('fabMsg'))} event="contact_click" location="dock" className="dock-btn" testId="dock-whatsapp" label={c('fab')}>
         <WhatsAppIcon size={26} />
         <span aria-hidden="true">{c('whatsapp')}</span>

@@ -3,14 +3,14 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/seo';
-import { perMonthMinor, programById, publicMemberships, registerHref } from '@/content';
-import { formatPrice } from '@/lib/catalog/resolve';
+import { programById, registerHref } from '@/content';
 import { FaqList } from '@/components/ui/Faq';
 import { WORDS } from '@/features/reps/words';
 import { PageHead } from '@/features/reps/PageHead';
 import { HungClips } from '@/features/reps/Hung';
 import { NextStep } from '@/features/reps/NextStep';
-import { AskLine, PlanSet } from '@/features/reps/Plans';
+import { PlanSet } from '@/features/reps/Plans';
+import { HeadActs } from '@/features/reps/JoinButton';
 import { ClipStrip, Player } from '@/features/reps/People';
 import { Say } from '@/features/reps/Say';
 
@@ -37,8 +37,6 @@ export default async function KidsPage({ params }: Props) {
   const kids = programById('kids')!;
   const martial = programById('kids-martial-arts')!;
   const cta = registerHref({ program: 'kids', intent: 'program-inquiry', src: 'kids' });
-  const year = publicMemberships(locale).find((m) => m.id === 'kids-12m');
-  const per = year ? perMonthMinor(year) : null;
 
   return (
     <>
@@ -50,15 +48,12 @@ export default async function KidsPage({ params }: Props) {
         className="head-kid"
         eyebrow={r('kidsPage.eyebrow')}
         sub={kids.summary[locale]}
-        art={<HungClips locale={locale} ids={['kids-dead-hang', 'kids-first-skills', 'kids-splits-with-coach']} />}
+        art={<HungClips locale={locale} ids={['championships-kids-final', 'community-kids-event', 'community-tug-of-war']} />}
       >
-        <Link href={cta} className="btn btn-ink" data-testid="kids-cta">
-          {t('cta')}
-        </Link>
-        {per !== null && <span className="font-semibold">{r('kids.from', { price: formatPrice(per, locale) })}</span>}
+        <HeadActs locale={locale} to="#plans" price="kids" quiet={{ href: cta, label: t('cta'), testId: 'kids-cta' }} />
       </PageHead>
 
-      <section className="sec on-ink" aria-labelledby="how-h">
+      <section className="sec on-fire" aria-labelledby="how-h">
         <div className="wrap two">
           <div>
             <h2 id="how-h" className="h2">
@@ -86,14 +81,15 @@ export default async function KidsPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="sec on-fire" aria-labelledby="watch-h">
-        <div className="wrap">
+      <section className="sec on-ink" aria-labelledby="watch-h">
+        <div className="wrap split-head">
           <h2 id="watch-h" className="h2">
             {r('kids.watch')}
           </h2>
+          <p className="soft">{r('people.where')}</p>
         </div>
         <ClipStrip locale={locale} only="kids" />
-        <div className="wrap two two-even mt-10">
+        <div className="wrap two two-even mt-10" data-clips="">
           <Say id="energy" locale={locale} />
           <Say id="young-fearless" locale={locale} />
         </div>
@@ -105,9 +101,6 @@ export default async function KidsPage({ params }: Props) {
             {r('program.plans')}
           </h2>
           <PlanSet locale={locale} source="kids" groups={['kids']} programId="kids" />
-          <div className="plans-end">
-            <AskLine locale={locale} location="kids" />
-          </div>
         </div>
       </section>
 
@@ -133,7 +126,7 @@ export default async function KidsPage({ params }: Props) {
         </div>
       </section>
 
-      <NextStep locale={locale} source="kids" program="kids" join="#plans" sub={r('next.subKids')} />
+      <NextStep locale={locale} source="kids" word="childTurn" join="#plans" sub={r('next.subKids')} second={{ href: cta, label: t('cta') }} />
       <Player locale={locale} />
     </>
   );

@@ -1,19 +1,17 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/seo';
-import { env } from '@/lib/env';
-import { programById, registerHref } from '@/content';
+import { programById } from '@/content';
 import { coaches, partners, schedule } from '@/content/club';
 import { designImage } from '@/content/design';
-import { Awaiting } from '@/components/ui/Awaiting';
 import { DesignPicture } from '@/components/ui/DesignPicture';
 import { Lockup } from '@/components/type/Lockup';
 import { ReBoard } from '@/components/type/strokes';
 import { WORDS } from '@/features/reps/words';
 import { PageHead } from '@/features/reps/PageHead';
 import { Bibs } from '@/features/reps/CoachRep';
+import { HeadActs } from '@/features/reps/JoinButton';
 import { NextStep } from '@/features/reps/NextStep';
 
 type Props = { params: Promise<{ locale: Locale }> };
@@ -37,14 +35,11 @@ export default async function AboutPage({ params }: Props) {
   const h = await getTranslations({ locale, namespace: 'home' });
   const s = await getTranslations({ locale, namespace: 'story' });
   const r = await getTranslations({ locale, namespace: 'r' });
-  const preview = env().appEnv !== 'production';
   const coach = coaches.find((c) => c.lead)!;
   return (
     <>
       <PageHead word={WORDS.about[locale]} tone="chalk" kind="under" fill={locale === 'ar' ? 52 : 34} className="head-board" eyebrow={r('about.eyebrow')} sub={r('about.sub')} art={<ReBoard words={['Build', 'Create', 'Think', 'Start', 'Connect', 'Shape']} />}>
-        <Link href={registerHref({ intent: 'trial-request' })} className="btn btn-ink">
-          {r('hero.visit')}
-        </Link>
+        <HeadActs locale={locale} quiet={{ src: 'home' }} />
       </PageHead>
 
       <section className="sec on-fire coach" id="coach" aria-labelledby="coach-h" data-testid={`coach-${coach.id}`}>
@@ -52,7 +47,7 @@ export default async function AboutPage({ params }: Props) {
           <p className="coach-role">{r('coach.role')}</p>
           <Lockup word={WORDS.coach[locale]} id="coach-h" fill={62} />
           <Bibs locale={locale} />
-          <blockquote className="letter">{coach.message?.[locale]}</blockquote>
+          <blockquote className="letter">{/* the medals already hang above as figures */ coach.message?.[locale].replace(/\s*\p{Extended_Pictographic}+/gu, '')}</blockquote>
         </div>
       </section>
 
@@ -145,7 +140,7 @@ export default async function AboutPage({ params }: Props) {
               </li>
             ))}
           </ul>
-          {partners.length > 0 ? (
+          {partners.length > 0 && (
             <>
               <h3 className="h3 mt-10">{h('beyond.partnersTitle')}</h3>
               <ul className="partners">
@@ -154,10 +149,8 @@ export default async function AboutPage({ params }: Props) {
                 ))}
               </ul>
             </>
-          ) : (
-            preview && <Awaiting label={h('awaiting.label')} needs={h('awaiting.partners')} />
           )}
-          {schedule.length > 0 ? (
+          {schedule.length > 0 && (
             <>
               <h3 className="h3 mt-10">{h('schedule.rail')}</h3>
               <ul className="extras" id="schedule">
@@ -175,8 +168,6 @@ export default async function AboutPage({ params }: Props) {
                 ))}
               </ul>
             </>
-          ) : (
-            preview && <Awaiting label={h('awaiting.label')} needs={h('awaiting.schedule')} />
           )}
         </div>
       </section>
@@ -198,7 +189,7 @@ export default async function AboutPage({ params }: Props) {
         </div>
       </section>
 
-      <NextStep locale={locale} source="home" />
+      <NextStep locale={locale} source="home" word="dayOne" />
     </>
   );
 }

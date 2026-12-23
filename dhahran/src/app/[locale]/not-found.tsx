@@ -16,7 +16,7 @@ export default async function NotFound() {
     <>
       <title>{`${WORDS.lost[locale].text} | RESHAPE`}</title>
       <PageHead word={WORDS.lost[locale]} tone="ink" className="head-lost" sub={t('notFoundBody')} art={<Snapped />}>
-        <Link href="/" className="btn btn-fire">
+        <Link href="/" className="btn btn-line">
           {t('home')}
         </Link>
         <nav className="lost-nav" aria-label={r('lost')}>

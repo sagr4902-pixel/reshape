@@ -8,6 +8,11 @@ export const PlayIcon = ({ size = 22 }: { size?: number }) => (
     <path d="M7 4.5v15l13-7.5z" fill="currentColor" />
   </svg>
 );
+export const CheckIcon = () => (
+  <svg viewBox="0 0 20 20" width={20} height={20} aria-hidden="true">
+    <path d="M2.5 10.5 8 16 17.5 4.5" fill="none" stroke="currentColor" strokeWidth="4" />
+  </svg>
+);
 /** Tally strokes, the way a set is counted on the wall. */
 export const Tally = ({ n }: { n: number }) => (
   <svg viewBox="0 0 44 40" width={44} height={40} aria-hidden="true" className="tally">

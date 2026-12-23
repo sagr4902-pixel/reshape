@@ -3,7 +3,8 @@ import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { designImage, registerHref } from '@/content';
 import { DesignPicture } from '@/components/ui/DesignPicture';
-import { Lockup, Stretch } from '@/components/type/Lockup';
+import { Lockup } from '@/components/type/Lockup';
+import { JoinButton } from './JoinButton';
 import { WORDS } from './words';
 
 /** The club's front, as designed: hung like a shop sign, always with the note that it is a design. */
@@ -49,9 +50,7 @@ export async function Final({ locale }: { locale: Locale }) {
         </div>
         <Lockup word={WORDS.final[locale]} id="final-h" fill={56} className="final-lock" />
         <div className="acts">
-          <a href="#plans" className="btn btn-fire" data-testid="final-join">
-            <Stretch>{n('join')}</Stretch>
-          </a>
+          <JoinButton locale={locale} to="#plans" testId="final-join" />
           <Link href={registerHref({ intent: 'trial-request', src: 'home' })} className="go">
             {h('visit')}
           </Link>

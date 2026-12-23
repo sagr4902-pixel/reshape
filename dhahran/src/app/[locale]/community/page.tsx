@@ -1,15 +1,12 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/seo';
-import { env } from '@/lib/env';
-import { registerHref } from '@/content';
 import { achievements } from '@/content/club';
-import { Awaiting } from '@/components/ui/Awaiting';
 import { WORDS } from '@/features/reps/words';
 import { PageHead } from '@/features/reps/PageHead';
 import { HungClips } from '@/features/reps/Hung';
+import { HeadActs } from '@/features/reps/JoinButton';
 import { NextStep } from '@/features/reps/NextStep';
 import { ClipStrip, Player, StoryRow } from '@/features/reps/People';
 
@@ -31,13 +28,10 @@ export default async function CommunityPage({ params }: Props) {
   const h = await getTranslations({ locale, namespace: 'home' });
   const c = await getTranslations({ locale, namespace: 'chapters' });
   const r = await getTranslations({ locale, namespace: 'r' });
-  const preview = env().appEnv !== 'production';
   return (
     <>
       <PageHead word={WORDS.community[locale]} tone="ink" kind="under" fill={44} className="head-live" eyebrow={r('community.eyebrow')} sub={c('community.sub')} art={<HungClips locale={locale} loop ids={['championships-athletes-day', 'community-tug-of-war', 'sessions-bar-flow']} />}>
-        <Link href={registerHref({ intent: 'trial-request' })} className="btn btn-fire">
-          {r('hero.visit')}
-        </Link>
+        <HeadActs locale={locale} quiet={{ src: 'home' }} />
       </PageHead>
 
       <section className="sec on-fire" aria-labelledby="stories-h">
@@ -51,10 +45,11 @@ export default async function CommunityPage({ params }: Props) {
       </section>
 
       <section className="sec on-sand" aria-labelledby="clips-h">
-        <div className="wrap">
+        <div className="wrap split-head">
           <h2 id="clips-h" className="h2">
             {r('community.clips')}
           </h2>
+          <p className="soft">{r('people.where')}</p>
         </div>
         <ClipStrip locale={locale} />
       </section>
@@ -76,8 +71,8 @@ export default async function CommunityPage({ params }: Props) {
             ))}
           </ol>
         </div>
-        <div className="wrap">
-          {achievements.length > 0 ? (
+        {achievements.length > 0 && (
+          <div className="wrap">
             <ul className="extras">
               {[...achievements]
                 .sort((a, b) => b.year - a.year)
@@ -91,10 +86,8 @@ export default async function CommunityPage({ params }: Props) {
                   </li>
                 ))}
             </ul>
-          ) : (
-            preview && <Awaiting label={h('awaiting.label')} needs={h('awaiting.achievements')} />
-          )}
-        </div>
+          </div>
+        )}
       </section>
 
       <section className="sec on-chalk" aria-labelledby="changes-h">
@@ -113,7 +106,7 @@ export default async function CommunityPage({ params }: Props) {
         </div>
       </section>
 
-      <NextStep locale={locale} source="home" />
+      <NextStep locale={locale} source="home" word="joinIn" />
       <Player locale={locale} />
     </>
   );

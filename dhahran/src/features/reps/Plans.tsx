@@ -4,6 +4,8 @@ import type { Locale } from '@/i18n/routing';
 import { offer, perMonthMinor, publicMemberships, registerHref, site, type OfferState, type PublicMembership } from '@/content';
 import { formatPrice } from '@/lib/catalog/resolve';
 import { Out } from '@/components/ui/Out';
+import { CheckIcon } from '@/components/ui/icons';
+import { Stretch } from '@/components/type/Lockup';
 import { whatsappHref } from '@/features/leads/whatsapp-message';
 
 type Group = 'adult' | 'kids';
@@ -18,7 +20,7 @@ async function Plan({ m, locale, source, programId, best }: { m: PublicMembershi
   const c = await getTranslations({ locale, namespace: 'common' });
   const a = m.action;
   const exact = a.kind === 'purchase' && a.price.kind === 'exact' ? a.price : null;
-  const per = m.months && m.months > 1 && m.group === 'adult' ? perMonthMinor(m) : m.id === 'kids-12m' ? perMonthMinor(m) : null;
+  const per = m.months && m.months > 1 ? perMonthMinor(m) : null;
   const was = exact?.previousAmountMinor ? formatPrice(exact.previousAmountMinor, locale) : null;
   const months = m.months as 1 | 3 | 6 | 12 | undefined;
   return (
@@ -54,14 +56,14 @@ async function Plan({ m, locale, source, programId, best }: { m: PublicMembershi
         )}
       </div>
       {a.kind === 'purchase' ? (
-        <Out href={a.url} event="membership_outbound_click" location={source} programId={programId} className="btn btn-ink plan-go">
-          {r('buy')}
+        <Out href={a.url} event="membership_outbound_click" location={source} programId={programId} className="btn btn-fire plan-go">
+          <Stretch>{r('buy')}</Stretch>
           <span className="sr-only">
             : {m.title} ({c('opensNewTab')})
           </span>
         </Out>
       ) : (
-        <Link href={registerHref({ program: programId, intent: 'membership-consultation', src: source })} className="btn btn-ink plan-go">
+        <Link href={registerHref({ program: programId, intent: 'membership-consultation', src: source })} className="btn btn-line plan-go">
           {t('action.interest')}
           <span className="sr-only">: {m.title}</span>
         </Link>
@@ -94,7 +96,21 @@ export async function PlanSet({ locale, source, groups = ['adult', 'kids'], prog
       )}
       {sets.map(({ g, list, low }) => (
         <div key={g} className="plan-set" data-set={g}>
-          <p className="soft plan-note">{r(g === 'kids' ? 'subKids' : 'sub')}</p>
+          {g === 'adult' ? (
+            <div className="incl" data-testid="plan-includes">
+              <p>{r('incl')}</p>
+              <ul>
+                {(['incl1', 'incl2', 'incl3'] as const).map((k) => (
+                  <li key={k}>
+                    <CheckIcon />
+                    {r(k)}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            <p className="plan-note">{r('subKids')}</p>
+          )}
           <ul className="plates" data-in="">
             {list.map((m) => (
               <Plan key={m.id} m={m} locale={locale} source={source} programId={programId} best={low !== null && perMonthMinor(m) === low} />
@@ -102,7 +118,15 @@ export async function PlanSet({ locale, source, groups = ['adult', 'kids'], prog
           </ul>
         </div>
       ))}
-      <p className="plan-foot">{r('store')}</p>
+      <div className="plan-foot">
+        <p>
+          <b>{r('start')}</b>{' '}
+          <Out href={whatsappHref(site.channels.whatsapp.url, r('startMsg'))} event="contact_click" location={source} className="go" testId="plan-start">
+            {r('ask')}
+          </Out>
+        </p>
+        <p className="soft">{r('store')}</p>
+      </div>
     </div>
   );
 }
@@ -137,7 +161,7 @@ export async function Extras({ locale }: { locale: Locale }) {
               )}
               {a.kind === 'purchase' ? (
                 <Out href={a.url} event="membership_outbound_click" location="memberships" className="go">
-                  {r('buy')}
+                  {r('get')}
                   <span className="sr-only">
                     : {m.title} ({c('opensNewTab')})
                   </span>
@@ -155,30 +179,29 @@ export async function Extras({ locale }: { locale: Locale }) {
   );
 }
 
-/** Help for those who cannot decide: a message to the club, already written. */
-export async function AskLine({ locale, location }: { locale: Locale; location: string }) {
-  const r = await getTranslations({ locale, namespace: 'r.plans' });
-  const c = await getTranslations({ locale, namespace: 'contact' });
-  return (
-    <p className="ask">
-      <span>{r('unsure')}</span>{' '}
-      <Out href={whatsappHref(site.channels.whatsapp.url, c('fabMsg'))} event="contact_click" location={location} className="go">
-        {r('ask')}
-      </Out>
-    </p>
-  );
-}
-
-/** The running offer: its name, the time left and the way in. Hidden by the visitor's own clock once it ends. */
+/**
+ * The running offer: its name, the time left, what its store page charges now and
+ * the way in. Hidden by the visitor's own clock once it ends. Only prices that the
+ * store itself shows as reduced are quoted, and nothing is said about them ending.
+ */
 export async function OfferSlab({ locale, state }: { locale: Locale; state: OfferState }) {
   if (state.kind !== 'live') return null;
   const t = await getTranslations({ locale, namespace: 'r.offer' });
   const h = await getTranslations({ locale, namespace: 'home' });
+  const r = await getTranslations({ locale, namespace: 'r.plans' });
+  const items = publicMemberships(locale)
+    .filter((m) => m.group === 'adult' && m.months)
+    .sort((a, b) => b.months! - a.months!)
+    .flatMap((m) => {
+      const p = m.action.kind === 'purchase' && m.action.price.kind === 'exact' ? m.action.price : null;
+      return p?.previousAmountMinor ? [t('item', { plan: r(`m${m.months as 6 | 12}`), price: formatPrice(p.amountMinor, locale), was: formatPrice(p.previousAmountMinor, locale) })] : [];
+    });
   return (
     <div className="slab on-ink" id="offer" data-while="live" data-testid="offer">
       <div>
         <h3 className="h2">{offer.title[locale]}</h3>
         <p className="soft">{offer.summary[locale]}</p>
+        {items.length > 0 && <p className="slab-now">{t('now', { items: new Intl.ListFormat(locale).format(items) })}</p>}
       </div>
       <div>
         <p className="slab-left">{t('left')}</p>
@@ -193,7 +216,7 @@ export async function OfferSlab({ locale, state }: { locale: Locale; state: Offe
           ))}
         </div>
         <Out href={state.payUrl} event="membership_outbound_click" location="offer" className="btn btn-fire" testId="offer-cta">
-          {t('cta')}
+          <Stretch>{r('buy')}</Stretch>
         </Out>
         <p className="soft slab-note">{h('offer.choosePackage')}</p>
       </div>

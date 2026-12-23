@@ -92,11 +92,11 @@ export default async function RegisterPage({ params, searchParams }: Props) {
   };
 
   const whatsapp = (
-    <ExternalLink href={site.channels.whatsapp.url} event="contact_click" location="register" className="btn btn-ink">
+    <ExternalLink href={site.channels.whatsapp.url} event="contact_click" location="register" className="btn btn-line">
       {c('whatsapp')} <bdi className="ltr">{site.channels.whatsapp.e164}</bdi>
     </ExternalLink>
   );
-  // “Book a first visit” buttons lead here with their own title.
+  // “Request a first visit” links lead here with their own title.
   const visit = intent === 'trial-request';
 
   return (

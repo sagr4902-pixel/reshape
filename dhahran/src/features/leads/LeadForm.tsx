@@ -169,7 +169,7 @@ export function LeadForm({ locale, labels, programs, intents, initial, noticeVer
         </h2>
         <p className="mt-3">{labels.successBody}</p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/programs" className="btn btn-ink">
+          <Link href="/programs" className="btn btn-line">
             {labels.explore}
           </Link>
           <button

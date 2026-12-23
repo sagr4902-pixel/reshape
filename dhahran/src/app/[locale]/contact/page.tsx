@@ -70,7 +70,7 @@ export default async function ContactPage({ params }: Props) {
           </div>
           <div>
             <h2 className="h3">{t('registerTitle')}</h2>
-            <Link href={registerHref({ src: 'contact' })} className="btn btn-fire mt-3">
+            <Link href={registerHref({ src: 'contact' })} className="btn btn-line mt-3">
               {c('registerInterest')}
             </Link>
           </div>

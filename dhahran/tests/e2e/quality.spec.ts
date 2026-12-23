@@ -76,6 +76,13 @@ test.describe('site quality', () => {
     test.setTimeout(120_000);
     for (const route of ['', '/programs', '/programs/calisthenics', '/kids', '/community', '/about']) {
       await page.goto(`/ar${route}`, { waitUntil: 'load' });
+      // pictures inside the goals count too (only one goal opens at a time, so the group is untied first)
+      await page.evaluate(() => {
+        for (const d of document.querySelectorAll('main details')) {
+          d.removeAttribute('name');
+          d.setAttribute('open', '');
+        }
+      });
       // bring lazy pictures in, slowly enough for the browser to start them
       await page.evaluate(async () => {
         for (let y = 0; y < document.body.scrollHeight; y += 400) {

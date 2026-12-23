@@ -32,7 +32,7 @@ export default async function FootballPage({ params }: Props) {
   return (
     <>
       <PageHead word={WORDS.football[locale]} tone="ink" kind="under" fill={46} sub={program.summary[locale]} className="head-goal" art={<GoalNet />}>
-        <Link href={cta} className="btn btn-fire" data-testid="football-cta">
+        <Link href={cta} className="btn btn-line" data-testid="football-cta">
           {t('cta')}
         </Link>
       </PageHead>
@@ -63,7 +63,7 @@ export default async function FootballPage({ params }: Props) {
           </ul>
         </div>
       </Answers>
-      <NextStep locale={locale} source="football" first={{ href: cta, label: t('cta') }} sub={program.audienceNote[locale]} tone="ink" />
+      <NextStep locale={locale} source="football" word="season" second={{ href: cta, label: t('cta') }} sub={program.audienceNote[locale]} />
     </>
   );
 }

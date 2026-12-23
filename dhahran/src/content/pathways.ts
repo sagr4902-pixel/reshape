@@ -1,7 +1,8 @@
 import type { Pathway } from '@/lib/catalog/types';
+import { tieContent } from '@/lib/arabic';
 
 /** Calisthenics pathways. Proposed (provisional) until the owner confirms each one. */
-export const pathways: Pathway[] = [
+export const pathways: Pathway[] = tieContent([
   {
     id: 'foundations',
     programId: 'calisthenics',
@@ -51,4 +52,4 @@ export const pathways: Pathway[] = [
     summary: { ar: 'تحضير موجّه لمن يستعد للمشاركة في البطولات.', en: 'Focused preparation for athletes getting ready to compete.' },
     status: 'provisional',
   },
-];
+]);

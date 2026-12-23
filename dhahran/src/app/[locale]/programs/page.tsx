@@ -4,12 +4,13 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/seo';
-import { perMonthMinor, programById, publicMemberships, registerHref } from '@/content';
+import { perMonthMinor, programById, publicMemberships } from '@/content';
 import { formatPrice } from '@/lib/catalog/resolve';
 import { Lockup, Stretch } from '@/components/type/Lockup';
 import { Ball, Belt } from '@/components/type/strokes';
 import { WORDS } from '@/features/reps/words';
 import { PageHead } from '@/features/reps/PageHead';
+import { HeadActs } from '@/features/reps/JoinButton';
 import { NextStep } from '@/features/reps/NextStep';
 
 type Props = { params: Promise<{ locale: Locale }> };
@@ -25,14 +26,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({ locale, path: '/programs', title: t('metaTitle'), description: t('metaDescription'), siteName: m('siteName') });
 }
 
-const pic = (src: string, pos?: string): ReactNode => <img src={src} alt="" width={540} height={540} loading="lazy" style={{ objectPosition: pos }} />;
+/** `pos` keeps the athlete in the frame; `zoom` brings a small figure closer. */
+const pic = (src: string, pos: string, zoom?: number): ReactNode => <img src={src} alt="" width={540} height={540} loading="lazy" style={{ objectPosition: pos, scale: zoom, transformOrigin: pos }} />;
 
 /** The core sport first. Pictures of HYROX and CrossFit are owner-supplied stock, never captioned as the club. */
 const ROWS: [id: string, picture: ReactNode][] = [
-  ['calisthenics', pic('/assets/site/goal-pullup.webp')],
-  ['hybrid-endurance', pic('/assets/site/goal-hyrox.webp')],
+  ['calisthenics', pic('/assets/stills/sessions-bar-flow.webp', '50% 45%')],
+  ['hybrid-endurance', pic('/assets/site/goal-hyrox.webp', '52% 45%', 1.5)],
   ['functional-training', pic('/assets/site/goal-crossfit.webp', '50% 45%')],
-  ['kids', pic('/assets/media/kids-one-two-three.webp', '50% 40%')],
+  ['kids', pic('/assets/stills/kids-one-two-three.webp', '50% 26%')],
   ['football-performance', <Ball key="b" />],
   ['kids-martial-arts', <Belt key="m" className="" fill="var(--color-panel)" />],
 ];
@@ -62,9 +64,7 @@ export default async function ProgramsPage({ params }: Props) {
           </span>
         }
       >
-        <Link href={registerHref({ intent: 'trial-request', src: 'program' })} className="btn btn-ink">
-          {r('hero.visit')}
-        </Link>
+        <HeadActs locale={locale} price="gym" quiet={{ src: 'program' }} />
       </PageHead>
 
       <section className="sec on-ink" aria-labelledby="list-h">
@@ -118,7 +118,7 @@ export default async function ProgramsPage({ params }: Props) {
               {t('band')}
               {per !== null && <b className="kids-from block">{r('kids.from', { price: formatPrice(per, locale) })}</b>}
             </p>
-            <Link href="/memberships" className="btn btn-ink">
+            <Link href="/memberships" className="btn btn-line">
               {r('plans.all')}
             </Link>
           </div>

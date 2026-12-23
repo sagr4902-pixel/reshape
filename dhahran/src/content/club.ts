@@ -8,6 +8,8 @@
  * the person has agreed to appear). An empty list hides its section in
  * production; previews show a marked "awaiting content" card instead.
  */
+import { tieContent } from '@/lib/arabic';
+
 type L = { ar: string; en: string };
 type LL = { ar: string[]; en: string[] };
 
@@ -81,7 +83,7 @@ export interface Partner {
 }
 
 /** Owner, 28 Nov 2026 (titles, experience and message as supplied; English is a translation). */
-export const coaches: Coach[] = [
+export const coaches: Coach[] = tieContent([
   {
     id: 'nawaf-alsaqr',
     lead: true,
@@ -108,7 +110,7 @@ export const coaches: Coach[] = [
       en: 'Before I ever coached, I committed myself to competing in all four disciplines of this sport — Dynamic, Static, Sets & Reps and Street Lifting — to master them, work through their difficulties and obstacles, and learn their secrets so I could pass them on to my community. Thank God, that hard commitment paid off: I have won several local and international championships in Qatar, the UAE and Kuwait, taking first place in every one 🥇🥇🥇. By God’s grace, I am the only athlete in the Gulf to win first place in championships in all four calisthenics disciplines in the same year.',
     },
   },
-];
+]);
 /**
  * From the club's own interview clips (owner, 28 Nov 2026: everyone filmed agreed to appear).
  * Quotes are the speakers' words as transcribed from the clip — only filler sounds removed;
@@ -116,7 +118,7 @@ export const coaches: Coach[] = [
  */
 const v = (file: string) => `/assets/media/${file}.mp4`;
 const poster = (id: string) => `/assets/media/story-${id}.webp`;
-export const stories: Story[] = [
+export const stories: Story[] = tieContent([
   {
     id: 'young-fearless',
     kind: 'mindset',
@@ -186,29 +188,32 @@ export const stories: Story[] = [
     photo: poster('mohammed'),
     consent: true,
   },
-];
+]);
 export const achievements: Achievement[] = [];
-/** Club clips supplied by the owner (Nov 2026), compressed to 540p H.264 under /public/assets/media. */
+/**
+ * Club clips supplied by the owner (Nov 2026), compressed to 540p H.264 under /public/assets/media.
+ * Their stills are frames of the same clips, picked for the moment they show.
+ */
 const clip = (id: string, group: MediaItem['group'], ar: string, en: string): MediaItem => ({
   id,
   group,
   kind: 'video',
   src: `/assets/media/${id}.mp4`,
-  poster: `/assets/media/${id}.webp`,
+  poster: `/assets/stills/${id}.webp`,
   caption: { ar, en },
 });
 
 // Owner, 28 Nov 2026: everyone shown in these clips (including the children's parents and the people interviewed) agreed in advance to appear on the site.
-export const media: MediaItem[] = [
-  clip('sessions-bar-flow', 'sessions', 'حركات على البار فوق المراتب', 'Bar movement over the mats'),
-  clip('sessions-pushup-class', 'sessions', 'حصة جماعية: تمارين الضغط', 'Group class: push-up work'),
-  clip('sessions-inverted-rows', 'sessions', 'حصة جماعية: سحب مقلوب', 'Group class: inverted rows'),
-  clip('sessions-calisthenics-reel', 'sessions', 'لقطات من تمارين الكاليسثنكس في النادي', 'Calisthenics training at the club'),
-
+export const media: MediaItem[] = tieContent([
   clip('championships-athletes-day', 'championships', 'يوم البطولة: الرياضيون أمام الحكام', 'Championship day: athletes in front of the judges'),
   clip('championships-highlights', 'championships', 'أبرز لحظات بطولة الكبار', 'Adult championship highlights'),
   clip('championships-judges-clock', 'championships', 'تحدي الوقت في البطولة', 'Racing the clock at the championship'),
   clip('championships-kids-final', 'championships', 'بطولة الأطفال أمام الجمهور', 'The kids championship in front of the crowd'),
+
+  clip('sessions-bar-flow', 'sessions', 'حركات على البار فوق المراتب', 'Bar movement over the mats'),
+  clip('sessions-pushup-class', 'sessions', 'حصة جماعية: تمارين الضغط', 'Group class: push-up work'),
+  clip('sessions-inverted-rows', 'sessions', 'حصة جماعية: سحب مقلوب', 'Group class: inverted rows'),
+  clip('sessions-calisthenics-reel', 'sessions', 'لقطات من تمارين الكاليسثنكس في النادي', 'Calisthenics training at the club'),
 
   clip('community-open-night', 'community', 'ليلة تدريب مفتوحة مع مجتمع ريشيب', 'An open training night with the RESHAPE community'),
   clip('community-open-gym', 'community', 'تدريب مفتوح للجميع', 'Open gym for everyone'),
@@ -224,6 +229,6 @@ export const media: MediaItem[] = [
   clip('interviews-parents', 'interviews', 'ضيوف البطولة: هل تنصح الشباب بهذه الرياضة؟', 'Championship guests: would you recommend the sport?'),
   clip('interviews-supporters', 'interviews', 'الجمهور: لو كنت لاعبًا؟', 'The crowd: what if you were competing?'),
   clip('interviews-members', 'interviews', 'لقاءات من داخل النادي', 'Interviews from inside the club'),
-];
+]);
 export const schedule: ClassSlot[] = [];
 export const partners: Partner[] = [];

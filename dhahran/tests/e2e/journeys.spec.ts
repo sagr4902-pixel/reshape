@@ -83,36 +83,42 @@ for (const l of LOCALES) {
       expect((await leadByPhone(phone))[0]).toMatchObject({ program_id: 'football-performance', intent: 'membership-consultation' });
     });
 
-    test('E — the home page is one set of eight: strength, goal, start, coach, people, child, price, next set', async ({ page }) => {
+    test('E — the home page is one set of eight: strength, goal, price, start, coach, people, child, next set', async ({ page }) => {
       await page.goto(`/${l}`);
       await expect(page.locator('h1')).toHaveText(l === 'ar' ? 'هنا تبدأ قوّتك' : 'Your strength starts here');
       const parts = await page.locator('main [data-rep]').evaluateAll((ps) => ps.map((p) => p.getAttribute('aria-labelledby')));
-      expect(parts).toEqual(['hero-h', 'goals-h', 'hang-h', 'coach-h', 'people-h', 'kids-h', 'plans-h', 'final-h']);
+      expect(parts).toEqual(['hero-h', 'goals-h', 'plans-h', 'hang-h', 'coach-h', 'people-h', 'kids-h', 'final-h']);
       await expect(page.getByTestId('coach')).toContainText(l === 'ar' ? 'نواف' : 'Nawaf');
       // the only picture of the building is the designed front, and it says so
       await expect(page.locator('.facade img')).toHaveAttribute('src', /\/assets\/design\/facade-/);
       await expect(page.locator('.facade-note')).toContainText(l === 'ar' ? 'تصوّر مبدئي للنادي' : 'Concept visualization');
-      // one main button: from the opening it leads to the prices further down the same page
+      // the lowest monthly price is said in the opening, and is the one worked out from the packages
+      await expect(page.getByTestId('head-from')).toContainText('737');
+      await expect(page.getByTestId('hero-visit')).toHaveAttribute('href', /intent=trial-request&src=home$/);
+      // one main button: from the opening it leads to the prices on the same page
       const join = (await page.getByTestId('hero-join').isVisible()) ? page.getByTestId('hero-join') : page.getByTestId('dock-join');
       await join.click();
       await expect(page).toHaveURL(/#plans$/);
       await expect(page.locator('#plans')).toBeInViewport();
     });
 
-    test('E2 — every inner page has one next step, and unknown facts are marked, not invented', async ({ page }) => {
-      let awaiting = 0;
+    test('E2 — every inner page ends with the same main button, one quieter way in, and its own words', async ({ page }) => {
+      const said: string[] = [];
       for (const route of ['/programs', '/programs/calisthenics', '/kids', '/football-performance', '/community', '/about', '/memberships']) {
         await page.goto(`/${l}${route}`);
         const next = page.getByTestId('next-join');
         await expect(next, route).toHaveCount(1);
-        // football is arranged with the club, and the prices page helps with choosing; every other page leads to the prices
-        const ask = route === '/memberships' || route === '/football-performance';
-        await expect(next, route).toHaveAttribute('href', ask ? new RegExp(`^/${l}/register\\?`) : new RegExp(`^(/${l}/memberships|#plans)$`));
-        if (!ask) await expect(page.getByTestId('next-visit'), route).toHaveAttribute('href', /intent=trial-request/);
-        awaiting += await page.getByTestId('awaiting').count();
+        await expect(next, route).toHaveAccessibleName(l === 'ar' ? 'اشترك الآن' : 'Join now');
+        // it leads to the prices: on the page itself where they are shown, or on the memberships page
+        const priced = ['/programs/calisthenics', '/kids', '/memberships'].includes(route);
+        await expect(next, route).toHaveAttribute('href', priced ? '#plans' : `/${l}/memberships`);
+        if (priced) await expect(page.locator('#plans').getByTestId(/^membership-(gym|kids)-12m$/).first(), route).toBeAttached();
+        await expect(page.getByTestId('next-visit'), route).toHaveAttribute('href', new RegExp(`^/${l}/register\\?`));
+        said.push(await page.locator('main section:last-of-type h2').innerText());
+        // nothing is announced as missing, and nothing unknown is filled in
+        await expect(page.getByTestId('awaiting'), route).toHaveCount(0);
       }
-      // titles, partners and the timetable are not known yet: previews mark what is awaited
-      expect(awaiting).toBe(3);
+      expect(new Set(said).size, said.join(' | ')).toBe(said.length);
       await page.goto(`/${l}/about`);
       await expect(page.getByTestId('coach-nawaf-alsaqr')).toContainText(l === 'ar' ? 'نواف' : 'Nawaf');
       await page.goto(`/${l}/community`);
@@ -149,11 +155,15 @@ for (const l of LOCALES) {
         await expect(join, `join at ${y}`).toBeInViewport({ ratio: 1 });
         await expect(wa, `WhatsApp at ${y}`).toBeInViewport({ ratio: 1 });
       }
-      await expect(join).toHaveAttribute('href', `/${l}/memberships`);
+      // one main button with one wording: straight to the prices when the page has them, otherwise to the memberships page
+      const words = await join.innerText();
+      await expect(join).toHaveAttribute('href', '#plans');
       await expect(wa).toHaveAttribute('href', /^https:\/\/wa\.me\/966575954545\?text=/);
-      // on the prices page the same button offers help choosing
-      await page.goto(`/${l}/memberships`);
-      await expect(join).toHaveAttribute('href', new RegExp(`^/${l}/register\\?intent=membership-consultation`));
+      for (const [route, to] of [['', '#plans'], ['/memberships', '#plans'], ['/programs/calisthenics', '#plans'], ['/community', `/${l}/memberships`], ['/contact', `/${l}/memberships`]]) {
+        await page.goto(`/${l}${route}`);
+        await expect(join, route).toHaveAttribute('href', to);
+        expect(await join.innerText(), route).toBe(words);
+      }
     });
 
     test('F3 — once the offer is over, nothing counts down and the way in is still there', async ({ page }) => {
@@ -184,10 +194,14 @@ for (const l of LOCALES) {
       await page.goto(`/${l}/memberships`);
       const month = async (id: string) => Number((await page.getByTestId(`membership-${id}`).getByTestId('membership-per-month').innerText()).replace(/[^0-9]/g, ''));
       expect([await month('gym-3m'), await month('gym-6m'), await month('gym-12m')]).toEqual([900, 827, 737]);
-      // no monthly figure where a longer package saves nothing
+      // the single month is its own monthly price; every longer package says what a month costs
       await expect(page.getByTestId('membership-kids-1m').getByTestId('membership-per-month')).toHaveCount(0);
-      await expect(page.getByTestId('membership-kids-3m').getByTestId('membership-per-month')).toHaveCount(0);
-      expect(await month('kids-12m')).toBe(575);
+      await page.getByTestId('plans-kids').check({ force: true });
+      expect([await month('kids-3m'), await month('kids-6m'), await month('kids-12m')]).toEqual([750, 637, 575]);
+      // the opening date is not known, so the page says it and offers to answer before anyone pays
+      const start = page.getByTestId('plan-start');
+      await expect(start.locator('..')).toContainText(l === 'ar' ? 'الافتتاح لم يُعلن بعد' : 'The opening date is not announced yet');
+      await expect(start).toHaveAttribute('href', /^https:\/\/wa\.me\/966575954545\?text=/);
       await expect(page.getByTestId('plan-quote')).toHaveCount(2);
     });
 

@@ -59,15 +59,6 @@ function reps(): Off {
   };
 }
 
-function header(): Off {
-  const h = document.querySelector<HTMLElement>('[data-hdr]');
-  if (!h) return () => {};
-  const on = () => h.toggleAttribute('data-solid', scrollY > 90);
-  on();
-  addEventListener('scroll', on, { passive: true });
-  return () => removeEventListener('scroll', on);
-}
-
 /** Time left, by the visitor's clock: pages are prerendered and may be older than the deadline. */
 function clocks(): Off {
   const els = $$('[data-clock]');
@@ -132,7 +123,35 @@ function menu(): Off {
   };
 }
 
+/** Opening one goal closes the one above it: the row that was tapped stays where the finger left it. */
+function goals(): Off {
+  let raf = 0;
+  const stop = () => cancelAnimationFrame(raf);
+  const on = (e: Event) => {
+    const row = (e.target as Element).closest<HTMLElement>('.goal > summary');
+    if (!row || (row.parentElement as HTMLDetailsElement).open) return;
+    const y = row.getBoundingClientRect().top;
+    const end = performance.now() + 700;
+    const keep = () => {
+      const off = row.getBoundingClientRect().top - y;
+      if (Math.abs(off) >= 1) window.scrollBy({ top: off, behavior: 'instant' });
+      if (performance.now() < end) raf = requestAnimationFrame(keep);
+    };
+    stop();
+    raf = requestAnimationFrame(keep);
+  };
+  document.addEventListener('click', on);
+  addEventListener('wheel', stop, { passive: true });
+  addEventListener('touchmove', stop, { passive: true });
+  return () => {
+    stop();
+    document.removeEventListener('click', on);
+    removeEventListener('wheel', stop);
+    removeEventListener('touchmove', stop);
+  };
+}
+
 export function enhance(): Off {
-  const offs = [reveal(), reps(), header(), clocks(), outbound(), menu(), clips(), hold(), live(calm())];
+  const offs = [reveal(), reps(), clocks(), outbound(), menu(), goals(), clips(), hold(), live(calm())];
   return () => offs.forEach((off) => off());
 }

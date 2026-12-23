@@ -6,7 +6,7 @@ import type { Program } from '@/lib/catalog/types';
 import { FaqList } from '@/components/ui/Faq';
 import { Out } from '@/components/ui/Out';
 import { whatsappHref } from '@/features/leads/whatsapp-message';
-import { AskLine, PlanSet } from './Plans';
+import { PlanSet } from './Plans';
 import { ClipStrip, Player } from './People';
 
 /** What is trained, for whom, and in the club's own words. */
@@ -75,12 +75,14 @@ export async function Directions({ program, locale }: { program: Program; locale
 /** Club clips of the sport itself. */
 export async function Watch({ locale, group }: { locale: Locale; group: string }) {
   const t = await getTranslations({ locale, namespace: 'r.program' });
+  const p = await getTranslations({ locale, namespace: 'r.people' });
   return (
-    <section className="sec on-fire" aria-labelledby="watch-h">
-      <div className="wrap">
+    <section className="sec on-ink" aria-labelledby="watch-h">
+      <div className="wrap split-head">
         <h2 id="watch-h" className="h2">
           {t('watch')}
         </h2>
+        <p className="soft">{p('where')}</p>
       </div>
       <ClipStrip locale={locale} only={group} />
       <Player locale={locale} />
@@ -128,9 +130,6 @@ export async function ProgramPlans({ program, locale, source, group }: { program
           {t('plans')}
         </h2>
         <PlanSet locale={locale} source={source} groups={[group]} programId={program.id} />
-        <div className="plans-end">
-          <AskLine locale={locale} location={source} />
-        </div>
       </div>
     </section>
   );

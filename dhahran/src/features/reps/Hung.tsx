@@ -23,7 +23,7 @@ export async function HungClips({ ids, locale, loop }: { ids: string[]; locale: 
     <span className="hung-row" data-clips="">
       {items.map((m, i) => (
         <button key={m.id} type="button" className="hung" data-clip={m.src} data-poster={m.poster} data-caption={m.caption[locale]}>
-          <span className="hung-pic">
+          <span className="hung-pic pic">
             {loop ? (
               <video data-live="" src={`/assets/site/${LOOPS[m.id]}.mp4`} poster={`/assets/site/${LOOPS[m.id]}.webp`} width={396} height={704} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />
             ) : (

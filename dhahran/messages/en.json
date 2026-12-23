@@ -911,11 +911,14 @@
       "d": "days",
       "h": "hours",
       "m": "min",
-      "s": "sec"
+      "s": "sec",
+      "now": "On the offer page now: {items}",
+      "item": "{plan} for {price} instead of {was}"
     },
     "hero": {
       "sub": "Calisthenics, HYROX and CrossFit in Dhahran, with a champion coach and a plan of your own.",
-      "visit": "Book your first visit"
+      "visit": "Request your first visit",
+      "from": "From {price} a month with the one-year package"
     },
     "goals": {
       "sub": "Pick your goal and we’ll show you where to start.",
@@ -997,7 +1000,8 @@
       "sub": "Their words, in their own voices. Tap any picture to hear it in full.",
       "clips": "From classes and championships",
       "all": "Meet the whole community",
-      "play": "Play"
+      "play": "Play",
+      "where": "Filmed at RESHAPE classes and championships, before the Dhahran club opens."
     },
     "kids": {
       "sub": "Separate groups for children, with short stations that suit their age. At the end of each term we show you a skill your child has mastered, and what comes next.",
@@ -1006,8 +1010,8 @@
       "watch": "Watch a kids class"
     },
     "plans": {
-      "sub": "One membership opens every group class: calisthenics, HYROX and CrossFit. The longer you stay, the less each month costs.",
-      "subKids": "Coach-led kids programs. A parent or guardian registers.",
+      "sub": "The longer you stay, the less each month costs.",
+      "subKids": "Separate coach-led groups for children. A parent or guardian registers.",
       "adult": "Adults",
       "kids": "Kids",
       "m1": "1 month",
@@ -1023,11 +1027,17 @@
       "unit12": "months",
       "perMonth": "{price} a month",
       "best": "Lowest monthly price",
-      "buy": "Join",
+      "buy": "Join now",
       "store": "You pay in the official RESHAPE store, which opens in a new tab.",
-      "unsure": "Not sure which one?",
       "ask": "Ask us on WhatsApp",
-      "all": "All packages and extras"
+      "all": "All packages and extras",
+      "incl": "One membership opens every class:",
+      "incl1": "Calisthenics",
+      "incl2": "HYROX",
+      "incl3": "CrossFit",
+      "start": "The opening date is not announced yet. Ask us when your membership starts before you pay.",
+      "startMsg": "Hello, if I join RESHAPE Dhahran now, when does my membership start?",
+      "get": "Get it"
     },
     "final": {
       "sign": "The club’s front in Dhahran",
@@ -1097,7 +1107,7 @@
       "inside": "Part of the adult membership"
     },
     "next": {
-      "sub": "Pick your package now, or book a first visit and we’ll find your starting point.",
+      "sub": "Pick your package now, or request a first visit and we’ll find your starting point.",
       "subKids": "Pick your child’s package now, or ask us first."
     },
     "kidsPage": {
@@ -1132,7 +1142,8 @@
       "sub": "The longer you stay, the less each month costs.",
       "extras": "Extras",
       "faq": "Before you join",
-      "help": "Not sure? Tell us your goal and we’ll suggest the right package."
+      "help": "Tell us your goal and we’ll suggest the right package. Or pick one on this page.",
+      "heard": "They train with us, in their own words"
     },
     "contact": {
       "eyebrow": "Contact",

@@ -2,40 +2,29 @@ import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { registerHref } from '@/content';
-import { Lockup, Stretch, type Word } from '@/components/type/Lockup';
+import { Lockup } from '@/components/type/Lockup';
+import { JoinButton } from './JoinButton';
 import { WORDS } from './words';
 
-/** Every inner page ends the same way: join now, or book a first visit. */
-export async function NextStep({ locale, source, program, word, sub, tone = 'fire', join = '/memberships', first }: { locale: Locale; source: string; program?: string; word?: Word; sub?: string; tone?: 'fire' | 'ink'; join?: string; first?: { href: string; label: string } }) {
-  const n = await getTranslations({ locale, namespace: 'nav' });
+/**
+ * The end of every inner page: its own closing line, the main button, and one
+ * quieter way in (a first visit, unless the page has something closer to its reader).
+ */
+export async function NextStep({ locale, source, program, word = 'place', sub, join, second }: { locale: Locale; source: string; program?: string; word?: keyof typeof WORDS; sub?: string; join?: string; second?: { href: string; label: string } }) {
   const h = await getTranslations({ locale, namespace: 'r.hero' });
   const t = await getTranslations({ locale, namespace: 'r.next' });
-  const cls = `btn ${tone === 'fire' ? 'btn-ink' : 'btn-fire'}`;
+  const quiet = second ?? { href: registerHref({ program, intent: 'trial-request', src: source }), label: h('visit') };
   return (
-    <section className={`sec next on-${tone}`} aria-labelledby="next-h">
+    <section className="sec next on-ink" aria-labelledby="next-h">
       <div className="wrap">
-        <Lockup word={word ?? WORDS.place[locale]} id="next-h" fill={58} />
+        <Lockup word={WORDS[word][locale]} id="next-h" fill={58} className="final-lock" />
         <div className="next-row">
           <p className="sub">{sub ?? t('sub')}</p>
           <div className="acts">
-            {first ? (
-              <Link href={first.href} className={cls} data-testid="next-join">
-                {first.label}
-              </Link>
-            ) : join.startsWith('#') ? (
-              <a href={join} className={cls} data-testid="next-join">
-                <Stretch>{n('join')}</Stretch>
-              </a>
-            ) : (
-              <Link href={join} className={cls} data-testid="next-join">
-                <Stretch>{n('join')}</Stretch>
-              </Link>
-            )}
-            {!first && (
-              <Link href={registerHref({ program, intent: 'trial-request', src: source })} className="btn btn-line" data-testid="next-visit">
-                {h('visit')}
-              </Link>
-            )}
+            <JoinButton locale={locale} to={join} testId="next-join" />
+            <Link href={quiet.href} className="go" data-testid="next-visit">
+              {quiet.label}
+            </Link>
           </div>
         </div>
       </div>

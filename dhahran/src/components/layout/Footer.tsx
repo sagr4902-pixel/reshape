@@ -14,7 +14,7 @@ export async function Footer({ locale }: { locale: Locale }) {
       <div className="wrap">
         <div className="ftr-grid">
           <div>
-            <img src="/assets/brand/reshape-wordmark-light.png" alt="RESHAPE" width={135} height={40} loading="lazy" />
+            <img src="/assets/brand/reshape-word.png" alt="RESHAPE" width={136} height={29} loading="lazy" />
             <p className="soft mt-3 max-w-sm">{t('stage')}</p>
           </div>
           <nav aria-label={t('explore')}>

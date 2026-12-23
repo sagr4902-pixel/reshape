@@ -1,6 +1,5 @@
 import { getTranslations } from 'next-intl/server';
 import type { Locale } from '@/i18n/routing';
-import { Lockup } from '@/components/type/Lockup';
 import { WORDS } from './words';
 
 /** The clip runs and the clock counts only while the visitor holds the button (see src/lib/enhance/hold.ts). */
@@ -23,7 +22,7 @@ export async function HangGame({ locale }: { locale: Locale }) {
     <div className="game" id="hang" data-hold="" data-words={JSON.stringify(words)} data-testid="hang-game">
       <div className="game-view">
         {/* the still is a lazy picture under the clip: a poster would load with the first screen */}
-        <img src="/assets/media/kids-dead-hang.webp" alt="" width={540} height={960} loading="lazy" />
+        <img src="/assets/stills/kids-dead-hang.webp" alt="" width={540} height={960} loading="lazy" />
         <video src="/assets/media/kids-dead-hang.mp4" width={540} height={960} preload="none" muted playsInline loop aria-label={t('clip')} />
         <p className="game-clock num" data-hold-clock="" data-testid="hang-clock">
           00:00.0
@@ -49,11 +48,13 @@ export async function Hang({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: 'r.hang' });
   const s = await getTranslations({ locale, namespace: 'story' });
   return (
-    <section className="sec on-chalk" data-rep="" aria-labelledby="hang-h">
+    <section className="sec on-fire" data-rep="" aria-labelledby="hang-h">
       <div className="wrap">
         <div className="split-head">
-          <Lockup word={WORDS.hang[locale]} id="hang-h" />
-          <p className="sub soft">{t('sub')}</p>
+          <h2 id="hang-h" className="h2">
+            {WORDS.hang[locale].text}
+          </h2>
+          <p className="sub">{t('sub')}</p>
         </div>
         <div className="hang-grid">
           <HangGame locale={locale} />

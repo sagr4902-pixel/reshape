@@ -42,7 +42,7 @@ export function hold(): () => void {
     btn.firstElementChild!.textContent = words.again;
     const s = Math.floor(ms / 1000);
     say.textContent = `${words.done.replace('{s}', String(s))} ${words.lines.filter(([n]) => s >= n).at(-1)![1]}`;
-    share.href = `https://wa.me/?text=${encodeURIComponent(`${words.share.replace('{s}', String(s))}\n${location.origin}${location.pathname}#hang`)}`;
+    share.href = `https://wa.me/?text=${encodeURIComponent(`${words.share.replace('{s}', String(s)).replaceAll('\u00a0', ' ')}\n${location.origin}${location.pathname}#hang`)}`;
     share.hidden = s < 3;
   };
   const down = (e: PointerEvent) => {

@@ -4,11 +4,10 @@ import type { Locale } from '@/i18n/routing';
 import { perMonthMinor, publicMemberships } from '@/content';
 import { media } from '@/content/club';
 import { formatPrice } from '@/lib/catalog/resolve';
-import { Lockup } from '@/components/type/Lockup';
 import { PlayIcon } from '@/components/ui/icons';
 import { WORDS } from './words';
 
-const PICS = ['kids-first-skills', 'kids-splits-with-coach', 'community-tug-of-war'];
+const PICS = ['kids-first-skills', 'kids-splits-with-coach', 'kids-one-two-three'];
 
 /** Rep 6. For parents: what the child does, and what they will be shown. */
 export async function KidsRep({ locale }: { locale: Locale }) {
@@ -17,13 +16,15 @@ export async function KidsRep({ locale }: { locale: Locale }) {
   const per = year ? perMonthMinor(year) : null;
   const pics = PICS.map((id) => media.find((m) => m.id === id)!);
   return (
-    <section className="sec on-sand" data-rep="" aria-labelledby="kids-h" data-testid="kids">
+    <section className="sec on-chalk" data-rep="" aria-labelledby="kids-h" data-testid="kids">
       <div className="wrap kids-grid">
         <div>
-          <Lockup word={WORDS.kids[locale]} id="kids-h" />
+          <h2 id="kids-h" className="h2">
+            {WORDS.kids[locale].text}
+          </h2>
           <p className="sub">{t('sub')}</p>
           {per !== null && <p className="kids-from">{t('from', { price: formatPrice(per, locale) })}</p>}
-          <Link href="/kids" className="btn btn-ink">
+          <Link href="/kids" className="btn btn-line">
             {t('cta')}
           </Link>
         </div>
@@ -31,9 +32,11 @@ export async function KidsRep({ locale }: { locale: Locale }) {
           {pics.map((m) => (
             <li key={m.id}>
               <button type="button" className="print" data-clip={m.src} data-poster={m.poster} data-caption={m.caption[locale]}>
-                <img src={m.poster} alt="" width={540} height={960} loading="lazy" />
-                <span className="play">
-                  <PlayIcon size={18} />
+                <span className="pic">
+                  <img src={m.poster} alt="" width={540} height={960} loading="lazy" />
+                  <span className="play">
+                    <PlayIcon />
+                  </span>
                 </span>
                 <span className="print-c">{m.caption[locale]}</span>
               </button>

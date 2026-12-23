@@ -1,4 +1,5 @@
 import type { Program } from '@/lib/catalog/types';
+import { tieContent } from '@/lib/arabic';
 
 /**
  * Program content. One record per offering; pages and the
@@ -10,7 +11,7 @@ import type { Program } from '@/lib/catalog/types';
  */
 const BRIEF = { status: 'owner-confirmed', verifiedAt: '2026-11-21T07:00:00Z', note: 'Offering listed in the owner brief of 21 Nov 2026; details unconfirmed.' } as const;
 
-export const programs: Program[] = [
+export const programs: Program[] = tieContent([
   {
     id: 'calisthenics',
     slug: 'calisthenics',
@@ -281,4 +282,4 @@ export const programs: Program[] = [
     imageId: 't-strength',
     evidence: BRIEF,
   },
-];
+]);

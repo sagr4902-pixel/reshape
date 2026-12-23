@@ -6,7 +6,8 @@ import { registerHref } from '@/content';
 import { WORDS } from '@/features/reps/words';
 import { PageHead } from '@/features/reps/PageHead';
 import { NextStep } from '@/features/reps/NextStep';
-import { AskLine, Extras, PlanSet } from '@/features/reps/Plans';
+import { Extras, PlanSet } from '@/features/reps/Plans';
+import { Player } from '@/features/reps/People';
 import { Say } from '@/features/reps/Say';
 
 type Props = { params: Promise<{ locale: Locale }> };
@@ -41,22 +42,21 @@ export default async function MembershipsPage({ params }: Props) {
         fill={50}
         cap="min(15rem, 25svh)"
         className="head-load"
-        art={
-          <span className="art art-on drop">
-            <img src="/assets/site/kneel.svg" alt="" width={700} height={956} fetchPriority="high" />
-          </span>
-        }
         extra={
           <div id="plans" className="load-plans">
             <PlanSet locale={locale} source="memberships" />
-            <AskLine locale={locale} location="memberships" />
           </div>
         }
       />
-      <section className="sec on-fire" aria-label={m('quotes.more')}>
-        <div className="wrap two two-even">
-          <Say id="majed" locale={locale} />
-          <Say id="confidence" locale={locale} />
+      <section className="sec on-fire says" aria-labelledby="heard-h" data-clips="">
+        <div className="wrap">
+          <h2 id="heard-h" className="h3">
+            {t('heard')}
+          </h2>
+          <div className="two two-even">
+            <Say id="majed" locale={locale} />
+            <Say id="mohammed" locale={locale} />
+          </div>
         </div>
       </section>
       <section className="sec on-sand" aria-labelledby="extras-h">
@@ -84,7 +84,8 @@ export default async function MembershipsPage({ params }: Props) {
           </div>
         </div>
       </section>
-      <NextStep locale={locale} source="memberships" sub={t('help')} tone="ink" first={{ href: registerHref({ intent: 'membership-consultation', src: 'memberships' }), label: m('helpCta') }} />
+      <NextStep locale={locale} source="memberships" word="unsure" sub={t('help')} join="#plans" second={{ href: registerHref({ intent: 'membership-consultation', src: 'memberships' }), label: m('helpCta') }} />
+      <Player locale={locale} />
     </>
   );
 }

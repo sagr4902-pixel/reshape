@@ -7,6 +7,9 @@ import { Lockup, type Word } from '@/components/type/Lockup';
  *
  * kind: plain (words only) · over (a figure stands on the stroke, words beside it)
  * · under (something hangs from the stroke, words beside it) · photo (a picture behind).
+ *
+ * On orange the words and buttons stand on a block of ink, so the orange button
+ * never sinks into the page: the block grows out of the header or the next section.
  */
 export function PageHead({
   word,
@@ -47,7 +50,7 @@ export function PageHead({
           {art}
         </Lockup>
         {(eyebrow || sub || children) && (
-          <div className="phead-txt">
+          <div className={`phead-txt ${tone === 'fire' && children ? 'phead-block on-ink' : ''}`}>
             {eyebrow && <p className="phead-eye">{eyebrow}</p>}
             {sub && <p className="sub">{sub}</p>}
             {children && <div className="acts">{children}</div>}

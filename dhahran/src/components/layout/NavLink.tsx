@@ -14,28 +14,12 @@ export function NavLink({ href, children, className }: { href: string; children:
   );
 }
 
-/**
- * The one button that is always within reach. On the home page it goes to the
- * prices already on that page, on the prices page it offers help choosing, and
- * everywhere else it opens the prices.
- */
-export function JoinLink({ className, join, help, testId }: { className: string; join: ReactNode; help: string; testId: string }) {
+/** Pages that carry their own prices, under #plans. */
+const PRICED = /^\/$|^\/memberships$|^\/kids$|^\/programs\/./;
+
+/** The one button that is always within reach: it opens the prices, on this page when it has them. */
+export function JoinLink({ className, children, testId }: { className: string; children: ReactNode; testId: string }) {
   const path = usePathname();
-  if (path === '/')
-    return (
-      <a href="#plans" className={className} data-testid={testId}>
-        {join}
-      </a>
-    );
-  if (path === '/memberships' || path === '/register')
-    return (
-      <Link href={path === '/register' ? '/memberships' : '/register?intent=membership-consultation&src=header'} className={className} data-testid={testId}>
-        {path === '/register' ? join : help}
-      </Link>
-    );
-  return (
-    <Link href="/memberships" className={className} data-testid={testId}>
-      {join}
-    </Link>
-  );
+  const p = { className, 'data-testid': testId, children };
+  return PRICED.test(path) ? <a href="#plans" {...p} /> : <Link href="/memberships" {...p} />;
 }

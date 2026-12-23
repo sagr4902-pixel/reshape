@@ -13,7 +13,7 @@ import { Hang } from '@/features/reps/Hang';
 import { CoachRep } from '@/features/reps/CoachRep';
 import { People, Player } from '@/features/reps/People';
 import { KidsRep } from '@/features/reps/KidsRep';
-import { AskLine, OfferSlab, PlanSet } from '@/features/reps/Plans';
+import { OfferSlab, PlanSet } from '@/features/reps/Plans';
 import { Final } from '@/features/reps/Final';
 
 type Props = { params: Promise<{ locale: Locale }> };
@@ -31,9 +31,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /**
- * The home page is one training set of eight repetitions: strength, goal, start,
- * coach, people, child, price, and the next set. Each part answers the question
- * the one before it raises, and the counter in the header and dock keeps score.
+ * The home page is one training set of eight repetitions: strength, goal, price,
+ * start, coach, people, child, and the next set. Prices come early, for those who
+ * came for them; everything after answers "is it for me?". The line on the dock
+ * keeps count. Only four titles are stretched, so the stroke stays an event.
  */
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
@@ -43,23 +44,20 @@ export default async function HomePage({ params }: Props) {
     <>
       <Hero locale={locale} />
       <Goals locale={locale} />
-      <Hang locale={locale} />
-      <CoachRep locale={locale} />
-      <People locale={locale} />
-      <KidsRep locale={locale} />
       <section className="sec on-chalk plans-sec" id="plans" data-rep="" aria-labelledby="plans-h">
         <div className="wrap">
           <OfferSlab locale={locale} state={offerState(offer, env().appEnv)} />
           <Lockup word={WORDS.plans[locale]} id="plans-h" fill={64} />
           <PlanSet locale={locale} source="home" />
-          <div className="plans-end">
-            <AskLine locale={locale} location="home" />
-            <Link href="/memberships" className="go">
-              {r('all')}
-            </Link>
-          </div>
+          <Link href="/memberships" className="go mt-3">
+            {r('all')}
+          </Link>
         </div>
       </section>
+      <Hang locale={locale} />
+      <CoachRep locale={locale} />
+      <People locale={locale} />
+      <KidsRep locale={locale} />
       <Final locale={locale} />
       <Player locale={locale} />
     </>

@@ -33,6 +33,12 @@ describe('environment gates', () => {
     expect(auto.appEnv).toBe('preview');
     expect(auto.siteUrl).toBe('https://reshape-git-demo.vercel.app');
     expect(auto.indexable).toBe(false);
+    // the live site uses its public address (the branch's own one asks for a sign-in); it stays out of search until told otherwise
+    const live = readEnv({ VERCEL: '1', VERCEL_ENV: 'production', VERCEL_PROJECT_PRODUCTION_URL: 'reshape.vercel.app', VERCEL_BRANCH_URL: 'reshape-git-demo.vercel.app' });
+    expect(live.siteUrl).toBe('https://reshape.vercel.app');
+    expect(live.indexable).toBe(false);
+    const branch = readEnv({ VERCEL: '1', VERCEL_ENV: 'preview', VERCEL_PROJECT_PRODUCTION_URL: 'reshape.vercel.app', VERCEL_BRANCH_URL: 'reshape-git-demo.vercel.app' });
+    expect(branch.siteUrl).toBe('https://reshape-git-demo.vercel.app');
     const explicit = readEnv({ VERCEL: '1', VERCEL_URL: 'x.vercel.app', APP_ENV: 'production', SITE_URL: 'https://example.sa' });
     expect(explicit.appEnv).toBe('production');
     expect(explicit.siteUrl).toBe('https://example.sa');

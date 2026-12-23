@@ -17,6 +17,7 @@ export function pageMetadata(opts: {
   const path = opts.path === '/' ? '' : opts.path;
   const url = (l: Locale) => `${e.siteUrl}/${l}${path}`;
   const index = e.indexable && !opts.noindex;
+  const card = `/assets/brand/og-${opts.locale}.jpg`;
   const title = opts.absoluteTitle ? opts.title : `${opts.title} | ${opts.siteName}`;
   return {
     metadataBase: new URL(e.siteUrl),
@@ -34,8 +35,8 @@ export function pageMetadata(opts: {
       title,
       description: opts.description,
       locale: opts.locale === 'ar' ? 'ar_SA' : 'en_US',
-      images: [{ url: '/assets/brand/og.jpg', width: 1200, height: 630 }],
+      images: [{ url: card, width: 1200, height: 630 }],
     },
-    twitter: { card: 'summary_large_image', title, description: opts.description, images: ['/assets/brand/og.jpg'] },
+    twitter: { card: 'summary_large_image', title, description: opts.description, images: [card] },
   };
 }

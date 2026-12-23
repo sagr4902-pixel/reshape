@@ -29,7 +29,9 @@ export function readEnv(source: Record<string, string | undefined> = process.env
   // On Vercel, work without configuration: a non-indexed preview on the deployment's own address.
   // Explicit APP_ENV / SITE_URL always win.
   if (blankToUndefined.VERCEL === '1') {
-    const host = blankToUndefined.VERCEL_BRANCH_URL ?? blankToUndefined.VERCEL_URL;
+    // The live site gives its public address: the branch's own address asks visitors to sign in, so shared links would lose their picture.
+    const live = blankToUndefined.VERCEL_ENV === 'production' ? blankToUndefined.VERCEL_PROJECT_PRODUCTION_URL : undefined;
+    const host = live ?? blankToUndefined.VERCEL_BRANCH_URL ?? blankToUndefined.VERCEL_URL;
     blankToUndefined.APP_ENV ??= 'preview';
     if (host) blankToUndefined.SITE_URL ??= `https://${host}`;
   }

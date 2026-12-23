@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import type { Locale } from '@/i18n/routing';
 import { stories } from '@/content/club';
 import { PlayIcon } from '@/components/ui/icons';
+import { still } from '@/lib/still';
 
 /** One person’s own words beside a decision; the picture plays them. The page needs a <Player />. */
 export async function Say({ id, locale }: { id: string; locale: Locale }) {
@@ -12,7 +13,7 @@ export async function Say({ id, locale }: { id: string; locale: Locale }) {
   return (
     <figure className="say" data-testid="plan-quote">
       <button type="button" className="pic" data-clip={s.video} data-start={s.start} data-poster={s.photo} data-caption={`${words} ${s.name[locale]}`} aria-label={`${t('play')}: ${s.name[locale]}`}>
-        <img src={s.photo} alt="" width={720} height={1280} loading="lazy" decoding="async" />
+        <img {...still(s.photo!, '(min-width: 640px) 178px, 105px')} alt="" width={720} height={1280} loading="lazy" decoding="async" />
         <span className="play">
           <PlayIcon />
         </span>

@@ -69,7 +69,7 @@ export const memberships: Membership[] = [
   ).map(make('kids', KIDS_PROGRAMS)),
   ...(
     [
-      ['pause-1w', 'SUBSCRIPTION PAUSE 1 WEEK', 'إيقاف الاشتراك — أسبوع', 'Subscription pause — 1 week', null, 68, 100, 'subscription-pause-1-week/p1409694364'],
+      ['pause-1w', 'SUBSCRIPTION PAUSE 1 WEEK', 'إيقاف الاشتراك لأسبوع', 'Subscription pause — 1 week', null, 68, 100, 'subscription-pause-1-week/p1409694364'],
       ['travel-extra', 'Travel program (EXTRA)', 'برنامج السفر (إضافي)', 'Travel program (extra)', null, 90, null, 'travel-program-extra/p1145519985'],
       ['pt-test', 'PT TEST', 'اختبار اللياقة (PT Test)', 'PT test', null, 300, null, 'pt-test/p2083324497'],
     ] as const satisfies readonly Row[]

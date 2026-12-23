@@ -5,6 +5,7 @@ import { perMonthMinor, publicMemberships } from '@/content';
 import { media } from '@/content/club';
 import { formatPrice } from '@/lib/catalog/resolve';
 import { PlayIcon } from '@/components/ui/icons';
+import { still } from '@/lib/still';
 import { WORDS } from './words';
 
 const PICS = ['kids-first-skills', 'kids-splits-with-coach', 'kids-one-two-three'];
@@ -33,7 +34,7 @@ export async function KidsRep({ locale }: { locale: Locale }) {
             <li key={m.id}>
               <button type="button" className="print" data-clip={m.src} data-poster={m.poster} data-caption={m.caption[locale]}>
                 <span className="pic">
-                  <img src={m.poster} alt="" width={540} height={960} loading="lazy" />
+                  <img {...still(m.poster!, '(min-width: 1000px) 13vw, 28vw')} alt="" width={540} height={960} loading="lazy" />
                   <span className="play">
                     <PlayIcon />
                   </span>

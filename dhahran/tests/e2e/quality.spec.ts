@@ -107,7 +107,8 @@ test.describe('site quality', () => {
           checked++;
           const drawn = getComputedStyle(img).objectFit === 'cover' ? Math.max(w, (h * img.naturalWidth) / img.naturalHeight) : w;
           // responsive pictures report their size already divided by the density they were picked for
-          const file = Number(/-(\d+)\.(?:avif|webp)$/.exec(img.currentSrc)?.[1] ?? img.naturalWidth);
+          const own = Array.from(img.srcset.matchAll(/(\S+) (\d+)w/g)).find((m) => img.currentSrc.endsWith(m[1]!))?.[2];
+          const file = Number(own ?? /-(\d+)\.(?:avif|webp)$/.exec(img.currentSrc)?.[1] ?? img.naturalWidth);
           const widths = Array.from((img.parentElement!.querySelector('source')?.srcset ?? '').matchAll(/ (\d+)w/g), (m) => Number(m[1]));
           if (file / drawn < floor && !(widths.length && file >= Math.max(...widths))) out.push(`${img.currentSrc.split('/').pop()} (${file}px) is drawn ${Math.round(drawn)} CSS px wide at ${window.devicePixelRatio}x`);
         }

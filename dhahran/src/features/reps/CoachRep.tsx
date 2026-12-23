@@ -29,7 +29,7 @@ export async function CoachRep({ locale }: { locale: Locale }) {
         <p className="coach-role">{t('role')}</p>
         <Lockup word={WORDS.coach[locale]} id="coach-h" fill={62} />
         <Bibs locale={locale} />
-        <blockquote className="coach-q d">{s('coach.quote')}</blockquote>
+        <blockquote className="coach-q d">{locale === 'ar' ? `«${s('coach.quote')}»` : `“${s('coach.quote')}”`}</blockquote>
         <Link href="/about#coach" className="go">
           {t('full')}
         </Link>

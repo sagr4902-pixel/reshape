@@ -6,6 +6,7 @@ import type { Locale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/seo';
 import { perMonthMinor, programById, publicMemberships } from '@/content';
 import { formatPrice } from '@/lib/catalog/resolve';
+import { still } from '@/lib/still';
 import { Lockup, Stretch } from '@/components/type/Lockup';
 import { Ball, Belt } from '@/components/type/strokes';
 import { WORDS } from '@/features/reps/words';
@@ -27,14 +28,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /** `pos` keeps the athlete in the frame; `zoom` brings a small figure closer. */
-const pic = (src: string, pos: string, zoom?: number): ReactNode => <img src={src} alt="" width={540} height={540} loading="lazy" style={{ objectPosition: pos, scale: zoom, transformOrigin: pos }} />;
+const ROW = '(min-width: 1000px) 240px, 84px';
+const pic = (file: { src: string; srcSet?: string; sizes?: string }, pos: string, zoom?: number): ReactNode => <img {...file} alt="" width={540} height={540} loading="lazy" style={{ objectPosition: pos, scale: zoom, transformOrigin: pos }} />;
 
 /** The core sport first. Pictures of HYROX and CrossFit are owner-supplied stock, never captioned as the club. */
 const ROWS: [id: string, picture: ReactNode][] = [
-  ['calisthenics', pic('/assets/stills/sessions-bar-flow.webp', '50% 45%')],
-  ['hybrid-endurance', pic('/assets/site/goal-hyrox.webp', '52% 45%', 1.5)],
-  ['functional-training', pic('/assets/site/goal-crossfit.webp', '50% 45%')],
-  ['kids', pic('/assets/stills/kids-one-two-three.webp', '50% 26%')],
+  ['calisthenics', pic(still('/assets/stills/sessions-bar-flow.webp', ROW), '50% 45%')],
+  ['hybrid-endurance', pic({ src: '/assets/site/goal-hyrox.webp' }, '52% 45%', 1.5)],
+  ['functional-training', pic({ src: '/assets/site/goal-crossfit.webp' }, '50% 45%')],
+  ['kids', pic(still('/assets/stills/kids-one-two-three.webp', ROW), '50% 26%')],
   ['football-performance', <Ball key="b" />],
   ['kids-martial-arts', <Belt key="m" className="" fill="var(--color-panel)" />],
 ];

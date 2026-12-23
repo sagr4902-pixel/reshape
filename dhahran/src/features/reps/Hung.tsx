@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import type { Locale } from '@/i18n/routing';
 import { media } from '@/content/club';
 import { PlayIcon } from '@/components/ui/icons';
+import { still } from '@/lib/still';
 
 /** A silent loop cut from the clip it opens. */
 const LOOPS: Record<string, string> = {
@@ -11,7 +12,7 @@ const LOOPS: Record<string, string> = {
 };
 
 /**
- * Clips hung from a page title’s stroke: one on phones, three on wide screens.
+ * Clips hung from a page title’s stroke: two on phones, three on wide screens.
  * `loop` ones move silently where they hang (src/lib/enhance/live.ts); pressing
  * any opens the whole clip with sound.
  */
@@ -27,7 +28,7 @@ export async function HungClips({ ids, locale, loop }: { ids: string[]; locale: 
             {loop ? (
               <video data-live="" src={`/assets/site/${LOOPS[m.id]}.mp4`} poster={`/assets/site/${LOOPS[m.id]}.webp`} width={396} height={704} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />
             ) : (
-              <img src={m.poster} alt="" width={540} height={960} {...(i ? { loading: 'lazy' as const } : { fetchPriority: 'high' as const })} />
+              <img {...still(m.poster!, '(min-width: 1000px) 13vw, 38vw')} alt="" width={540} height={960} {...(i > 1 ? { loading: 'lazy' as const } : { fetchPriority: 'high' as const })} />
             )}
             <span className="play">
               <PlayIcon />

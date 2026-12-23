@@ -30,11 +30,12 @@ export async function HangGame({ locale }: { locale: Locale }) {
       </div>
       <div className="game-txt">
         <h3 className="h3">{t('game')}</h3>
-        <p className="soft">{t('hint')}</p>
         <button type="button" className="game-btn" data-hold-btn="" aria-pressed="false" data-testid="hang-btn">
           <span>{t('hold')}</span>
         </button>
-        <p className="game-say" data-hold-say="" role="status" data-testid="hang-say" />
+        <p className="game-say" data-hold-say="" role="status" data-testid="hang-say">
+          {t('hint')}
+        </p>
         <a className="go" data-hold-share="" href="https://wa.me/" target="_blank" rel="noopener noreferrer" hidden>
           {t('share')}
         </a>

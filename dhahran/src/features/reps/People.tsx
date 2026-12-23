@@ -3,6 +3,7 @@ import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { media, stories } from '@/content/club';
 import { PlayIcon } from '@/components/ui/icons';
+import { still } from '@/lib/still';
 import { WORDS } from './words';
 
 const q = (txt: string, locale: Locale) => (locale === 'ar' ? `«${txt}»` : `“${txt}”`);
@@ -18,7 +19,7 @@ export async function StoryRow({ locale }: { locale: Locale }) {
           <li key={s.id} className="story">
             <button type="button" className="story-pic" data-clip={s.video} data-start={s.start} data-poster={s.photo} data-caption={`${q(s.quote[locale], locale)} ${s.name[locale]}`} aria-label={`${t('play')}: ${s.name[locale]}`}>
               <span className="pic">
-                <img src={s.photo} alt="" width={720} height={1280} loading="lazy" />
+                <img {...still(s.photo!, '244px')} alt="" width={720} height={1280} loading="lazy" />
                 <span className="play">
                   <PlayIcon />
                 </span>
@@ -54,7 +55,7 @@ export async function ClipStrip({ locale, only, ids }: { locale: Locale; only?: 
           <li key={m.id} data-group={m.group}>
             <button type="button" className="clip" data-clip={m.src} data-poster={m.poster} data-caption={m.caption[locale]} data-testid="reel-card">
               <span className="pic">
-                <img src={m.poster} alt="" width={540} height={960} loading="lazy" />
+                <img {...still(m.poster!, '(min-width: 640px) 25vw, 37vw')} alt="" width={540} height={960} loading="lazy" />
                 <span className="play">
                   <PlayIcon />
                 </span>

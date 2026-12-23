@@ -102,8 +102,11 @@ for (const l of LOCALES) {
       // the only picture of the building is the designed front, and it says so
       await expect(page.locator('.facade img')).toHaveAttribute('src', /\/assets\/design\/facade-/);
       await expect(page.locator('.facade-note')).toContainText(l === 'ar' ? 'تصوّر مبدئي للنادي' : 'Concept visualization');
-      // the lowest monthly price is said in the opening, and is the one worked out from the packages
+      // the price in the opening is the whole amount for a year, with what it comes to a month beside it
+      await expect(page.getByTestId('head-from')).toContainText('8,840');
       await expect(page.getByTestId('head-from')).toContainText('737');
+      // grown-ups first: the visitor hangs beside an adult competitor, not beside children
+      await expect(page.getByTestId('hang-game').locator('video')).toHaveAttribute('src', '/assets/site/hang-adult.mp4');
       await expect(page.getByTestId('hero-visit')).toHaveAttribute('href', /intent=trial-request&src=home$/);
       // one main button: from the opening it leads to the prices on the same page
       const join = (await page.getByTestId('hero-join').isVisible()) ? page.getByTestId('hero-join') : page.getByTestId('dock-join');
@@ -114,6 +117,7 @@ for (const l of LOCALES) {
 
     test('E2 — every inner page ends with the same main button, one quieter way in, and its own words', async ({ page }) => {
       const said: string[] = [];
+      const why: string[] = [];
       for (const route of ['/programs', '/programs/calisthenics', '/kids', '/football-performance', '/community', '/about', '/memberships']) {
         await page.goto(`/${l}${route}`);
         const next = page.getByTestId('next-join');
@@ -125,10 +129,12 @@ for (const l of LOCALES) {
         if (priced) await expect(page.locator('#plans').getByTestId(/^membership-(gym|kids)-12m$/).first(), route).toBeAttached();
         await expect(page.getByTestId('next-visit'), route).toHaveAttribute('href', new RegExp(`^/${l}/register\\?`));
         said.push(await page.locator('main section:last-of-type h2').innerText());
+        why.push(await page.locator('main section:last-of-type .bill > p').innerText());
         // nothing is announced as missing, and nothing unknown is filled in
         await expect(page.getByTestId('awaiting'), route).toHaveCount(0);
       }
       expect(new Set(said).size, said.join(' | ')).toBe(said.length);
+      expect(new Set(why).size, why.join(' | ')).toBe(why.length);
       await page.goto(`/${l}/about`);
       await expect(page.getByTestId('coach-nawaf-alsaqr')).toContainText(l === 'ar' ? 'نواف' : 'Nawaf');
       await page.goto(`/${l}/community`);
@@ -204,10 +210,12 @@ for (const l of LOCALES) {
       await page.goto(`/${l}/memberships`);
       const month = async (id: string) => Number((await page.getByTestId(`membership-${id}`).getByTestId('membership-per-month').innerText()).replace(/[^0-9]/g, ''));
       expect([await month('gym-3m'), await month('gym-6m'), await month('gym-12m')]).toEqual([900, 827, 737]);
-      // a monthly figure is only shown where it beats the price of a single month (three kids' months cost the same)
+      // every package longer than a month says what it comes to a month, the dearest too
       await page.getByTestId('plans-kids').check({ force: true });
-      for (const id of ['kids-1m', 'kids-3m']) await expect(page.getByTestId(`membership-${id}`).getByTestId('membership-per-month'), id).toHaveCount(0);
-      expect([await month('kids-6m'), await month('kids-12m')]).toEqual([637, 575]);
+      await expect(page.getByTestId('membership-kids-1m').getByTestId('membership-per-month')).toHaveCount(0);
+      expect([await month('kids-3m'), await month('kids-6m'), await month('kids-12m')]).toEqual([750, 637, 575]);
+      // and its button names it
+      for (const [id, name] of [['kids-1m', l === 'ar' ? 'اشترك شهرًا' : 'Get 1 month'], ['kids-12m', l === 'ar' ? 'اشترك سنة' : 'Get 1 year']] as const) await expect(page.getByTestId(`membership-${id}`).locator('.plan-go')).toHaveAccessibleName(new RegExp(`^${name.replaceAll(' ', '\\s')}`));
       // what the year saves against the shortest package is worked out from the same prices: 900 - 736.67
       await page.getByTestId('plans-adult').check({ force: true });
       await expect(page.getByTestId('membership-saves').filter({ visible: true })).toHaveCount(1);

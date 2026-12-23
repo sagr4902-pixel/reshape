@@ -17,14 +17,13 @@ const worthSaying = (now: number, before?: number) => !!before && (before - now)
  * One package. Whether it can be bought, and whether its price may be shown, was
  * decided by resolveMembershipAction(); this only draws the answer.
  */
-async function Plan({ m, locale, source, programId, best, single, short }: { m: PublicMembership; locale: Locale; source: string; programId?: string; best: boolean; /** What one month alone costs, where it is sold. */ single: number | null; /** The shortest package beside it, to say what the longest one saves. */ short?: PublicMembership }) {
+async function Plan({ m, locale, source, programId, best, short }: { m: PublicMembership; locale: Locale; source: string; programId?: string; best: boolean; /** The shortest package beside it, to say what the longest one saves. */ short?: PublicMembership }) {
   const t = await getTranslations({ locale, namespace: 'memberships' });
   const r = await getTranslations({ locale, namespace: 'r.plans' });
   const c = await getTranslations({ locale, namespace: 'common' });
   const a = m.action;
   const exact = a.kind === 'purchase' && a.price.kind === 'exact' ? a.price : null;
   const month = m.months && m.months > 1 ? perMonthMinor(m) : null;
-  const per = month !== null && (single === null || month < single) ? month : null;
   const was = exact && worthSaying(exact.amountMinor, exact.previousAmountMinor) ? formatPrice(exact.previousAmountMinor!, locale) : null;
   const months = m.months as 1 | 3 | 6 | 12 | undefined;
   const least = best && short ? perMonthMinor(short) : null;
@@ -55,9 +54,9 @@ async function Plan({ m, locale, source, programId, best, single, short }: { m: 
         ) : (
           <p className="soft">{a.kind === 'purchase' ? t('price.seeStore') : a.kind === 'unavailable' ? t('action.unavailable') : t('price.pending')}</p>
         )}
-        {per !== null && (
+        {month !== null && (
           <p className="plan-m" data-testid="membership-per-month">
-            {r('perMonth', { price: formatPrice(per, locale) })}
+            {r('perMonth', { price: formatPrice(month, locale) })}
           </p>
         )}
         {saves !== null && (
@@ -68,7 +67,7 @@ async function Plan({ m, locale, source, programId, best, single, short }: { m: 
       </div>
       {a.kind === 'purchase' ? (
         <Out href={a.url} event="membership_outbound_click" location={source} programId={programId} className={`btn ${best ? 'btn-fire' : 'btn-line'} plan-go`}>
-          <Stretch>{r('buy')}</Stretch>
+          <Stretch>{months ? r(`buy${months}`) : r('buy')}</Stretch>
           <span className="sr-only">
             : {m.title} ({c('opensNewTab')})
           </span>
@@ -90,8 +89,7 @@ export async function PlanSet({ locale, source, groups = ['adult', 'kids'], prog
   const sets = groups.map((g) => {
     const list = all.filter((m) => m.group === g && (!programId || m.programIds.includes(programId)));
     const pers = list.map(perMonthMinor).filter((x): x is number => x !== null);
-    const one = list.find((m) => m.months === 1);
-    return { g, list, low: pers.length > 1 ? Math.min(...pers) : null, single: one ? perMonthMinor(one) : null };
+    return { g, list, low: pers.length > 1 ? Math.min(...pers) : null };
   });
   return (
     <div className="plans" data-testid="plans">
@@ -110,7 +108,7 @@ export async function PlanSet({ locale, source, groups = ['adult', 'kids'], prog
       <p className="plan-ask" data-testid="plan-status">
         {r('start')}
       </p>
-      {sets.map(({ g, list, low, single }) => (
+      {sets.map(({ g, list, low }) => (
         <div key={g} className="plan-set" data-set={g}>
           {g === 'adult' ? (
             <div className="incl" data-testid="plan-includes">
@@ -129,7 +127,7 @@ export async function PlanSet({ locale, source, groups = ['adult', 'kids'], prog
           )}
           <ul className="plates" data-in="">
             {list.map((m) => (
-              <Plan key={m.id} m={m} locale={locale} source={source} programId={programId} best={low !== null && perMonthMinor(m) === low} single={single} short={list.find((x) => x.months && x.months <= 3)} />
+              <Plan key={m.id} m={m} locale={locale} source={source} programId={programId} best={low !== null && perMonthMinor(m) === low} short={list.find((x) => x.months && x.months <= 3)} />
             ))}
           </ul>
         </div>

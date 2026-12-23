@@ -1,11 +1,10 @@
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
-import { perMonthMinor, publicMemberships } from '@/content';
 import { media } from '@/content/club';
-import { formatPrice } from '@/lib/catalog/resolve';
 import { PlayIcon } from '@/components/ui/icons';
 import { still } from '@/lib/still';
+import { yearPrice } from './price';
 import { WORDS } from './words';
 
 const PICS = ['kids-first-skills', 'kids-splits-with-coach', 'championships-kids-final'];
@@ -13,8 +12,7 @@ const PICS = ['kids-first-skills', 'kids-splits-with-coach', 'championships-kids
 /** Rep 7. For parents: what the child does, and what they will be shown. */
 export async function KidsRep({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: 'r.kids' });
-  const year = publicMemberships(locale).find((m) => m.id === 'kids-12m');
-  const per = year ? perMonthMinor(year) : null;
+  const year = yearPrice('kids-12m', locale);
   const pics = PICS.map((id) => media.find((m) => m.id === id)!);
   return (
     <section className="sec on-chalk" data-rep="" aria-labelledby="kids-h" data-testid="kids">
@@ -24,7 +22,7 @@ export async function KidsRep({ locale }: { locale: Locale }) {
             {WORDS.kids[locale].text}
           </h2>
           <p className="sub">{t('sub')}</p>
-          {per !== null && <p className="kids-from">{t('from', { price: formatPrice(per, locale) })}</p>}
+          {year && <p className="kids-from">{t('from', year)}</p>}
           <Link href="/kids" className="btn btn-line">
             {t('cta')}
           </Link>

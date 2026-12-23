@@ -433,7 +433,7 @@
     "dataTitle": "Your child’s data",
     "dataBody": "When you register interest we ask only for the guardian’s name and mobile number. We do not ask for the child’s name, date of birth or any health information.",
     "martialTitle": "Also planned: kids martial arts",
-    "cta": "Enquire as a guardian"
+    "cta": "Ask about your child’s program"
   },
   "football": {
     "metaTitle": "Football performance",
@@ -918,7 +918,7 @@
     "hero": {
       "sub": "Opening soon in Dhahran: calisthenics, HYROX and CrossFit, with a champion coach and a plan of your own.",
       "visit": "Request your first visit",
-      "from": "From {price} a month, paid yearly",
+      "from": "1 year for {total}, that’s {price} a month",
       "visitNote": "We find your starting point, and contact you when times are available."
     },
     "goals": {
@@ -959,7 +959,7 @@
     },
     "hang": {
       "sub": "Everyone starts the same way: hang, take control, then pull yourself up.",
-      "game": "How long can you hang with them?",
+      "game": "How long can you hang with him?",
       "hint": "The clip runs only while you hold.",
       "hold": "Press and hang on",
       "go": "Don’t let go",
@@ -971,7 +971,7 @@
       "l60": "A full minute! You belong on the real bar.",
       "share": "Challenge a friend",
       "shareText": "I hung on the RESHAPE bar for {s} seconds. How long can you last?",
-      "clip": "Children hanging from the bar in the dead-hang challenge",
+      "clip": "A competitor hanging from the bar with added weight at the adult championship",
       "after": "And after the hang?",
       "quote": "Someone here remembers the rep you missed last week."
     },
@@ -1006,7 +1006,7 @@
     },
     "kids": {
       "sub": "Separate groups for children, with short stations that suit their age. At the end of each term we show you a skill your child has mastered, and what comes next.",
-      "from": "From {price} a month, paid yearly",
+      "from": "1 year for {total}, that’s {price} a month",
       "cta": "Kids programs",
       "watch": "Watch a kids class"
     },
@@ -1042,7 +1042,11 @@
       "startQ": "When does your membership start?",
       "saves": "{price} less each month than {plan}",
       "than1": "a single month",
-      "than3": "3 months"
+      "than3": "3 months",
+      "buy1": "Get 1 month",
+      "buy3": "Get 3 months",
+      "buy6": "Get 6 months",
+      "buy12": "Get 1 year"
     },
     "final": {
       "sign": "The club’s front in Dhahran",
@@ -1116,7 +1120,15 @@
     },
     "next": {
       "sub": "Pick your package now, or request a first visit and we’ll find your starting point.",
-      "subKids": "Pick your child’s package now, or ask us first."
+      "subKids": "Pick your child’s package now, or ask us first.",
+      "own": {
+        "place": "Pick your package now, or request a first visit and we’ll show you where to start.",
+        "joinIn": "Pick your package and train with them, or request a first visit and meet them.",
+        "dayOne": "Join before we open, or request a first visit and we’ll contact you when times are available.",
+        "bar": "Still far from your first pull-up? We start you with a hang.",
+        "race": "We build your engine station by station, at an intensity that suits you.",
+        "ceiling": "We get the movement right first, then add the weight."
+      }
     },
     "kidsPage": {
       "eyebrow": "Kids programs",
@@ -1145,9 +1157,9 @@
       "sub": "A Saudi sports and movement company. The Champions Chamber in Dhahran is its first club.",
       "coach": "Who leads you",
       "club": "The whole club",
-      "film1": "A championship athlete",
+      "film1": "A competitor",
       "film2": "Watch the film",
-      "film3": "Faces of the day"
+      "film3": "A competitor"
     },
     "members": {
       "eyebrow": "Memberships",

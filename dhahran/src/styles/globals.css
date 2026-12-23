@@ -262,7 +262,7 @@
   .phead-in { position: relative; }
   .phead .lock { padding-top: var(--air, 0px); }
   .phead-txt { margin-top: 1.1rem; }
-  .phead-eye { font-weight: 600; }
+  .phead-eye { margin-bottom: 0.3rem; font: 800 1.2rem / 1.4 var(--font-display); }
   .phead-txt .sub { font-weight: 600; }
   .phead .acts { margin-top: 0.9rem; }
   .phead .btn-line { margin-block: 0.4rem; }
@@ -321,6 +321,11 @@
     :is(.head-kid, .head-live, .head-faces) .hung-row { top: calc(100% - var(--foot-len)); }
     /* the straps leave from the stroke, clear of the tails of و and ن */
     :lang(ar) .head-live .hung:first-child::after { right: 34%; }
+    /* and the pictures start under the tail of و */
+    :lang(ar) .head-live { --drop: calc(var(--fig) * 1.25 + 122px); }
+    :lang(ar) .head-live .hung-row { padding-top: 40px; }
+    :lang(ar) .head-live .hung:first-child { --len: 40px; }
+    :lang(ar) .head-live .hung:nth-child(2) { --len: 62px; }
     :lang(ar) .head-faces .hung:nth-child(2)::before { left: 40%; }
     :lang(en) .head-kid { --drop: calc(var(--fig) * 1.25 + 92px); }
     :lang(en) .head-live { --drop: calc(var(--fig) * 1.25 + 128px); }
@@ -743,7 +748,7 @@
   .hang-grid { display: grid; gap: 2.8rem; }
   .game { padding: 8px 8px 0; background: var(--color-ink); color: var(--color-paper); --soft: var(--color-mute-dark); --hot: var(--color-accent); }
   .game-view { position: relative; overflow: clip; aspect-ratio: 8 / 7; container-type: inline-size; }
-  .game-view :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; }
+  .game-view :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
   .game-clock { position: absolute; inset-inline: 0; bottom: 0; padding: 0 1.1rem; font-size: 18.5cqi; line-height: 1.15; color: var(--color-paper); background: linear-gradient(transparent, rgb(18 17 16 / 0.9) 78%); }
   .game[data-state='on'] .game-clock { color: var(--color-accent); }
   .game-txt { padding: 1.1rem 0.7rem 1.4rem; container-type: inline-size; }
@@ -762,11 +767,19 @@
     .after .steps-t { font-size: 1.45rem; }
     .after .steps .soft { font-size: 0.98rem; line-height: 1.6; }
   }
-  .after-q { margin-top: 1.6rem; color: var(--hot); font-size: clamp(1.35rem, 1.2rem + 0.8vw, 1.9rem); line-height: 1.4; }
+  .lesson { margin-top: 1.8rem; }
+  .lesson .pic { width: 100%; padding: 0; cursor: pointer; }
+  .lesson img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 42%; }
+  @media (min-width: 640px) {
+    .lesson { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); gap: 1.5rem; align-items: center; }
+    .lesson img { aspect-ratio: 1; }
+  }
+  .lesson figcaption { margin-top: 0.8rem; font-size: clamp(1.35rem, 1.2rem + 0.8vw, 1.9rem); line-height: 1.4; text-wrap: balance; }
   @media (min-width: 1000px) {
-    .hang-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 4.5rem; align-items: start; }
+    /* the game is as tall as the steps beside it: he hangs at full length */
+    .hang-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 4.5rem; align-items: stretch; }
     .game { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 12px; }
-    .game-view { aspect-ratio: 4 / 5; }
+    .game-view { aspect-ratio: auto; min-height: 30rem; }
     .game-txt { display: flex; flex-direction: column; justify-content: flex-end; padding: 1.6rem; }
     .game-btn { min-height: 150px; }
   }
@@ -798,7 +811,7 @@
   .wire, .strip-row { display: grid; grid-auto-flow: column; justify-content: start; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--g); padding-inline: max(var(--g), (100vw - var(--max)) / 2 + var(--g)); scrollbar-width: none; }
   .wire::-webkit-scrollbar, .strip-row::-webkit-scrollbar { display: none; }
   .wire { grid-auto-columns: min(64vw, 262px); gap: 18px; margin-top: 1.8rem; padding-bottom: 6px; background: linear-gradient(var(--strap) 0 0) 0 0 / 100% var(--rail) no-repeat; }
-  .story { position: relative; padding-top: 30px; scroll-snap-align: start; transform-origin: 50% 0; }
+  .story { position: relative; display: flex; flex-direction: column; padding-top: 30px; scroll-snap-align: start; transform-origin: 50% 0; }
   .story::before, .story::after { top: 0; height: 32px; }
   .story-pic, .clip, .print { position: relative; display: block; width: 100%; padding: 0; text-align: start; cursor: pointer; }
   .story-pic { padding: 9px 9px 0; background: var(--color-panel); }
@@ -813,6 +826,8 @@
     :is(.hung, .clip) .play svg { width: 18px; }
     :is(.print, .say) .play svg { width: 15px; }
   }
+  /* cards in one row end together, whatever the length of the words */
+  .story > :last-child { flex: 1; }
   .story-q { padding: 0.7rem 0.75rem 0.4rem; background: var(--color-panel); color: var(--color-ink); font-weight: 600; font-size: 1.06rem; line-height: 1.6; text-wrap: pretty; }
   .story-n { padding: 0 0.75rem 0.8rem; background: var(--color-panel); color: var(--color-mute); font-size: 0.95rem; }
   .story-r { margin-top: -0.6rem; padding: 0 0.75rem 0.8rem; background: var(--color-panel); color: var(--color-accent-ink); font-weight: 600; font-size: 0.95rem; line-height: 1.5; }
@@ -899,6 +914,9 @@
   .plan-p s { color: var(--soft); }
   .plan-m { font-weight: 600; color: var(--hot); }
   .plan-go { min-height: 48px; padding-inline: 0.85rem; font-size: 1rem; }
+  /* in a row the button names its package on a second line, so the price keeps its place */
+  @media (max-width: 345px) { .plate { display: none; } .plan { grid-template-columns: minmax(0, 1fr) auto; } }
+  @media (max-width: 639px) { .plan-go { width: 5.75rem; min-height: 56px; padding: 0.3rem 0.4rem; line-height: 1.35; white-space: normal; text-align: center; } }
   .plan-save { font-size: 0.94rem; line-height: 1.5; }
   .plan-foot { max-width: 46rem; margin-top: 0.9rem; font-weight: 600; line-height: 1.65; }
   .plan-foot .go { display: inline; }

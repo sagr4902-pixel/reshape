@@ -95,30 +95,34 @@ export async function Watch({ locale, group }: { locale: Locale; group: string }
   );
 }
 
-/** What is there, and the questions people really ask. */
+/** The questions people really ask. A page with limits to state says them, and what it offers, beside the answers. */
 export async function Answers({ program, locale, location, children }: { program: Program; locale: Locale; location: string; children?: ReactNode }) {
   const t = await getTranslations({ locale, namespace: 'r.program' });
   const c = await getTranslations({ locale, namespace: 'contact' });
   return (
     <section className="sec on-sand" aria-labelledby="ask-h">
       <div className="wrap two two-even">
-        <div>
-          <h2 className="h3">{t('find')}</h2>
-          <ul className="plain-list mt-3">
-            {program.benefits[locale].map((x) => (
-              <li key={x}>{x}</li>
-            ))}
-          </ul>
-          {children}
-        </div>
-        <div>
-          <h2 id="ask-h" className="h3">
+        {children && (
+          <div>
+            <h2 className="h3">{t('find')}</h2>
+            <ul className="plain-list mt-3">
+              {program.benefits[locale].map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ul>
+            {children}
+          </div>
+        )}
+        <div className={children ? undefined : 'contents'}>
+          <h2 id="ask-h" className={children ? 'h3' : 'h2'}>
             {t('ask')}
           </h2>
-          <FaqList faqs={program.faqs} locale={locale} />
-          <Out href={whatsappHref(site.channels.whatsapp.url, c('fabMsg'))} event="contact_click" location={location} programId={program.id} className="go mt-2">
-            {c('fab')}
-          </Out>
+          <div>
+            <FaqList faqs={program.faqs} locale={locale} />
+            <Out href={whatsappHref(site.channels.whatsapp.url, c('fabMsg'))} event="contact_click" location={location} programId={program.id} className="go mt-2">
+              {c('fab')}
+            </Out>
+          </div>
         </div>
       </div>
     </section>

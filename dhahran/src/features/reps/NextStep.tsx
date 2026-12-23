@@ -34,12 +34,18 @@ export async function Closing({ locale, id, word, sub, join, joinId, quiet }: { 
   );
 }
 
+/** Closing words with a sentence of their own; the others are given theirs by the page. */
+const OWN = ['place', 'joinIn', 'dayOne', 'bar', 'race', 'ceiling'] as const;
+type Own = (typeof OWN)[number];
+
 /** The end of every inner page: its own closing line and its two ways in (the second is a first visit, unless the page has something closer to its reader). */
 export async function NextStep({ locale, source, program, word = 'place', sub, join, second }: { locale: Locale; source: string; program?: string; word?: keyof typeof WORDS; sub?: string; join?: string; second?: { href: string; label: string } }) {
+  const t = await getTranslations({ locale, namespace: 'r.next.own' });
+  const own = OWN.includes(word as Own) ? t(word as Own) : undefined;
   return (
     <section className="sec next on-ink" aria-labelledby="next-h">
       <div className="wrap">
-        <Closing locale={locale} id="next-h" word={word} sub={sub} join={join} joinId="next-join" quiet={{ ...(second ?? { href: registerHref({ program, intent: 'trial-request', src: source }) }), testId: 'next-visit' }} />
+        <Closing locale={locale} id="next-h" word={word} sub={sub ?? own} join={join} joinId="next-join" quiet={{ ...(second ?? { href: registerHref({ program, intent: 'trial-request', src: source }) }), testId: 'next-visit' }} />
       </div>
     </section>
   );

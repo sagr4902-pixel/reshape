@@ -7,7 +7,7 @@ const NB = '\u00a0';
 const LEAN = 'في|من|مع|عن|على|إلى|لا|ما|لم|لن|أو|أن|إن|كم|كل|أي|يا|هل|قد|ثم|بلا|حتى|هذا|هذه|متى|أين|كيف|بين|غير|أول';
 const PARTICLE = new RegExp(`(?<=^|[\\s«("،—])((?:و|ف)?(?:${LEAN})) (?=\\S)`, 'g');
 const NUMBER = /(?<=^|[\s«("،—])([\d,.+٠-٩]+) (?=\p{L})/gu;
-const PAIRS = /(وليّ|ولي) (?=الأمر|أمر)|(شاهد) (?=لقاءاتهم)|(النفس) (?=الطويل)|(كروس) (?=فيت)|(مسل) (?=أب)|(Sets|&) (?=&|Reps)|(Street) (?=Lifting)/g;
+const PAIRS = /(وليّ|ولي) (?=الأمر|أمر)|(شاهد) (?=لقاءاتهم)|(النفس) (?=الطويل)|(كروس) (?=فيت)|(مسل) (?=أب)|(شاء) (?=الله)|(Sets|&) (?=&|Reps)|(Street) (?=Lifting)/g;
 
 export const tie = (s: string): string => s.replace(PARTICLE, `$1${NB}`).replace(NUMBER, `$1${NB}`).replace(PAIRS, (m) => m.trimEnd() + NB);
 

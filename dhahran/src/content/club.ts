@@ -157,6 +157,7 @@ export const stories: Story[] = tieContent([
     video: v('interviews-parents'),
     start: 37,
     photo: poster('seven-years'),
+    face: '/assets/site/say-seven-years.webp',
     consent: true,
   },
   {
@@ -170,6 +171,7 @@ export const stories: Story[] = tieContent([
     video: v('interviews-parents'),
     start: 3,
     photo: poster('energy'),
+    face: '/assets/site/say-energy.webp',
     consent: true,
   },
   {
@@ -180,6 +182,7 @@ export const stories: Story[] = tieContent([
     video: v('interviews-parents'),
     start: 23,
     photo: poster('confidence'),
+    face: '/assets/site/say-confidence.webp',
     consent: true,
   },
   {

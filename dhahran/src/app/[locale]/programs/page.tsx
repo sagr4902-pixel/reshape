@@ -3,12 +3,12 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/seo';
-import { perMonthMinor, programById, publicMemberships } from '@/content';
-import { formatPrice } from '@/lib/catalog/resolve';
+import { programById } from '@/content';
 import { still } from '@/lib/still';
 import { Banner, Stretch } from '@/components/type/Lockup';
 import { HeadActs } from '@/features/reps/JoinButton';
 import { NextStep } from '@/features/reps/NextStep';
+import { yearPrice } from '@/features/reps/price';
 
 type Props = { params: Promise<{ locale: Locale }> };
 
@@ -46,8 +46,7 @@ export default async function ProgramsPage({ params }: Props) {
   const r = await getTranslations({ locale, namespace: 'r' });
   const h = await getTranslations({ locale, namespace: 'home' });
   const g = await getTranslations({ locale, namespace: 'programs' });
-  const year = publicMemberships(locale).find((m) => m.id === 'gym-12m');
-  const per = year ? perMonthMinor(year) : null;
+  const year = yearPrice('gym-12m', locale);
 
   return (
     <>
@@ -125,7 +124,7 @@ export default async function ProgramsPage({ params }: Props) {
             {t('single')}
           </h2>
           <p className="sub mt-4">{t('band')}</p>
-          {per !== null && <p className="kids-from">{r('kids.from', { price: formatPrice(per, locale) })}</p>}
+          {year && <p className="kids-from">{r('hero.from', year)}</p>}
           <Link href="/memberships" className="btn btn-line mt-5">
             {r('plans.all')}
           </Link>

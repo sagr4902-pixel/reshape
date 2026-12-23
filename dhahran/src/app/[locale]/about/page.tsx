@@ -44,19 +44,6 @@ export default async function AboutPage({ params }: Props) {
         <HeadActs locale={locale} quiet={{ src: 'home' }} />
       </PageHead>
 
-      <section className="sec on-ink coach" id="coach" aria-labelledby="coach-h" data-testid={`coach-${coach.id}`}>
-        <div className="wrap">
-          <p className="coach-role">{r('coach.role')}</p>
-          <CoachName locale={locale} />
-          <Bibs locale={locale} />
-          <blockquote className="coach-q d">{locale === 'ar' ? `«${s('coach.quote')}»` : `“${s('coach.quote')}”`}</blockquote>
-          <details className="letter-more">
-            <summary className="btn btn-line">{r('coach.full')}</summary>
-            <p className="letter">{/* the medals already hang above as figures */ coach.message?.[locale].replace(/\s*\p{Extended_Pictographic}+/gu, '')}</p>
-          </details>
-        </div>
-      </section>
-
       <section className="sec on-chalk" aria-labelledby="origin-h">
         <div className="wrap two origin-row">
           <div>
@@ -94,6 +81,19 @@ export default async function AboutPage({ params }: Props) {
               ))}
             </ul>
           </div>
+        </div>
+      </section>
+
+      <section className="sec on-ink coach" id="coach" aria-labelledby="coach-h" data-testid={`coach-${coach.id}`}>
+        <div className="wrap">
+          <p className="coach-role">{r('coach.role')}</p>
+          <CoachName locale={locale} />
+          <Bibs locale={locale} />
+          <blockquote className="coach-q d">{locale === 'ar' ? `«${s('coach.quote')}»` : `“${s('coach.quote')}”`}</blockquote>
+          <details className="letter-more">
+            <summary className="btn btn-line">{r('coach.full')}</summary>
+            <p className="letter">{/* the medals already hang above as figures */ coach.message?.[locale].replace(/\s*\p{Extended_Pictographic}+/gu, '')}</p>
+          </details>
         </div>
       </section>
 

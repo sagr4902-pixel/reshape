@@ -36,7 +36,7 @@ export const WORDS = {
   joinIn: w({ text: 'مكانك بينهم', lead: 'مكانك', a: 'بينه', b: 'م', em: 2.56, aw: 1.86, lift: 0.3 }, { text: 'There’s room for one more', lead: 'There’s room for', a: 'One more', em: 4.67, aw: 4.59 }),
   dayOne: w({ text: 'كن من الأوائل', lead: 'كن من', a: 'الأوائ', b: 'ل', em: 2.94, aw: 2.26, lift: 0.1 }, { text: 'Be here from day one', lead: 'Be here from day', a: 'One', em: 1.85, aw: 1.83 }),
   season: w({ text: 'استعد للموسم', lead: 'استعد', a: 'للموس', b: 'م', em: 3.81, aw: 3.11, lift: 0.25 }, { text: 'Be ready for the game', lead: 'Be ready for the', a: 'Game', em: 2.55, aw: 2.51 }),
-  bar: w({ text: 'البار ينتظرك', lead: 'البار', a: 'ينت', b: 'ظرك', em: 3.2, aw: 1.08, lift: 0.1 }, { text: 'The bar is waiting. Pull', lead: 'The bar is waiting.', a: 'Pull', em: 2.1, aw: 2.07 }),
+  bar: w({ text: 'العقلة تنتظرك', lead: 'العقلة', a: 'تنت', b: 'ظرك', em: 3.2, aw: 1.08, lift: 0.1 }, { text: 'The bar is waiting. Pull', lead: 'The bar is waiting.', a: 'Pull', em: 2.1, aw: 2.07 }),
   childTurn: w({ text: 'الآن دور طفلك', lead: 'الآن دور', a: 'طفل', b: 'ك', em: 2.81, aw: 1.89, lift: 0.25 }, { text: 'Your turn, little one', lead: 'Your turn,', a: 'Little one', em: 4.75, aw: 4.65 }),
   race: w({ text: 'ابدأ سباقك', lead: 'ابدأ', a: 'سباق', b: 'ك', em: 3.32, aw: 2.4, lift: 0.1 }, { text: 'Start your race', lead: 'Start your', a: 'Race', em: 2.3, aw: 2.26 }),
   ceiling: w({ text: 'ارفع سقفك', lead: 'ارفع', a: 'سقف', b: 'ك', em: 3.33, aw: 2.41, lift: 0.1 }, { text: 'Raise your ceiling', lead: 'Raise your', a: 'Ceil', b: 'ing', em: 3.33, aw: 1.74 }),

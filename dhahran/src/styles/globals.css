@@ -218,7 +218,7 @@
     .hdr-nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 0.7rem; font-weight: 600; text-decoration: none; }
     .hdr-nav a:hover { box-shadow: inset 0 -4px 0 currentColor; }
     .hdr-nav a[aria-current] { box-shadow: inset 0 -4px 0 var(--color-accent); }
-    .hdr-cta { display: inline-flex; min-height: 46px; }
+    .hdr-cta { display: inline-flex; min-height: 46px; white-space: nowrap; }
     .hdr-wa { display: grid; place-items: center; width: 46px; height: 46px; }
     .hdr-tag { font-size: 0.95rem; }
   }
@@ -247,14 +247,23 @@
   .motion .puff { animation: puff 1.5s 0.72s ease-out; }
   @keyframes puff { from { transform: scale(0.2); opacity: 0.95; } to { transform: scale(2.2) translateY(-18%); opacity: 0; } }
   @media (min-width: 1000px) {
-    .hero { --short: max(8.5rem, 41svh - 74px); --fs: min(23.5vw - 19px, 336px, var(--short)); --ath: min(27vw, 420px, (100svh - var(--hdr) - var(--strip) - var(--fs) * 1.12) / 1.42); }
+    /* the block of ink takes its height (--pan) first; the word, tail and all (--k of its size), gets what is left above it */
+    .hero { --pan: 15.6rem; --k: 1.65; --short: max(8rem, min(41svh - 74px, (100svh - var(--hdr) - var(--strip) - var(--pan) - 34px) / var(--k))); --fs: min(23.5vw - 19px, 336px, var(--short)); --ath: min(27vw, 420px, (100svh - var(--hdr) - var(--strip) - var(--fs) * 1.12) / 1.42); }
     .hero .wrap { display: block; padding-inline: var(--g); }
     .hero .lock { padding-top: 14px; }
     .hero .lock-lead { margin-bottom: -0.17em; }
-    .hero-txt { position: absolute; inset-inline-start: 0; bottom: 0; margin: 0; padding: 1.9rem var(--g) 1.3rem; width: calc(min(31rem, 32vw) + 2 * var(--g)); }
+    .hero:lang(en) { --pan: 18.6rem; --k: 1.27; }
+    .hero-txt { position: absolute; inset-inline-start: 0; bottom: 0; margin: 0; padding: 1.4rem var(--g) 1.1rem; width: calc(min(34rem, 37vw) + 2 * var(--g)); }
     .hero-body { position: static; }
-    .hero-txt .sub { font-size: 1.32rem; }
+    .hero-txt .sub { font-size: 1.24rem; line-height: 1.62; }
     .hero-txt .acts { gap: 0.5rem 1.5rem; margin-top: 0.4rem; }
+    .hero-txt .btn { padding-inline: 1.3rem; }
+    .hero-txt .act-note { flex-basis: 12.4rem; }
+  }
+  @media (min-width: 1000px) and (max-width: 1239px) {
+    .hero { --pan: 17.2rem; }
+    .hero:lang(en) { --pan: 19.6rem; }
+    .hdr-nav a { padding-inline: 0.5rem; }
   }
 
   /* ── Openings of the inner pages ──────────────────────────────────────── */
@@ -297,6 +306,14 @@
     .phead-pic { position: absolute; inset-block: 0; inset-inline-end: 0; width: 47%; height: auto; margin: 0; }
     .phead-photo .phead-in { margin-top: 0; padding-top: min(10rem, 12svh); }
     .phead-photo .phead-txt { width: 50%; display: block; }
+  }
+  /* small laptops and tablets on their side: the two ways in share one line */
+  @media (min-width: 1000px) and (max-width: 1239px) {
+    .phead .btn { padding-inline: 1.05rem; }
+    .phead .acts { column-gap: 0.8rem; }
+    .phead-txt .sub { font-size: 1.12rem; }
+    .phead-txt .from { font-size: 0.96rem; }
+    .phead-over:not(:has(.phead-block)) .phead-txt { width: 45%; }
   }
 
   /* on one hand, on the letter: he stands clear above the word */
@@ -342,6 +359,8 @@
     .phead.head-lift { padding-bottom: 2.2rem; }
     .head-lift .phead-pic { margin-top: 0; }
     .head-lift .phead-in { position: relative; padding-top: 0; margin-top: 0; }
+    /* capitals stand taller than Arabic letters: clear of the buttons above them */
+    :lang(en) .phead.head-lift .phead-in { padding-top: 1.4rem; }
     .phead.head-lift .phead-txt { position: absolute; bottom: 100%; inset-inline-start: 0; display: flex; flex-direction: column; justify-content: center; align-items: stretch; width: 44%; height: var(--pic); margin: 0; padding: 1.5rem var(--g); }
     .head-goal { --drop: min(23vw, 340px); --post: 15px; padding-bottom: 0; }
     .head-goal .net { left: 0; right: 30%; }

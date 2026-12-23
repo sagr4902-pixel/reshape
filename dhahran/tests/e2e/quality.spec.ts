@@ -119,6 +119,68 @@ test.describe('site quality', () => {
     }
   });
 
+  test('opening a goal holds the tapped row in its place, and never pulls the page back from the visitor', async ({ page }) => {
+    await page.goto('/ar');
+    await page.evaluate(() => document.fonts.ready);
+    const off = await page.evaluate(async () => {
+      const rest = (ms: number) => new Promise((done) => setTimeout(done, ms));
+      const rows = [...document.querySelectorAll<HTMLElement>('.goal > summary')];
+      const top = (row: HTMLElement) => row.getBoundingClientRect().top;
+      const open = async (row: HTMLElement, then = 0) => {
+        row.scrollIntoView({ block: 'center', behavior: 'instant' });
+        await rest(50);
+        const y = top(row);
+        row.click();
+        await rest(120);
+        if (then) window.scrollBy({ top: then, behavior: 'instant' });
+        await rest(900);
+        return Math.abs(top(row) - (y - then));
+      };
+      await open(rows[0]);
+      return { held: await open(rows[1]), left: await open(rows[2], 160) };
+    });
+    expect(off.held).toBeLessThan(2);
+    expect(off.left).toBeLessThan(2);
+  });
+
+  test('on wide screens nothing covers the big word of the opening, tail and all', async ({ page }) => {
+    test.skip(test.info().project.name === 'mobile', 'the words stand beside the figure on wide screens only');
+    for (const l of ['ar', 'en']) {
+      for (const [width, height] of [[1000, 700], [1024, 768], [1180, 820], [1280, 720], [1366, 768], [1440, 900], [1536, 864], [1920, 1080]] as const) {
+        await page.setViewportSize({ width, height });
+        await page.goto(`/${l}`);
+        await page.evaluate(() => document.fonts.ready);
+        const clear = await page.evaluate(() => {
+          const word = document.querySelector('.hero .lock-word') as HTMLElement;
+          const style = getComputedStyle(word);
+          const pen = document.createElement('canvas').getContext('2d') as CanvasRenderingContext2D;
+          pen.font = `800 100px ${style.fontFamily}`;
+          const tail = (pen.measureText((word.firstElementChild as HTMLElement).textContent ?? '').actualBoundingBoxDescent * parseFloat(style.fontSize)) / 100;
+          const foot = (word.querySelector('.kash') as HTMLElement).getBoundingClientRect().bottom + Math.max(0, tail);
+          return Math.round((document.querySelector('.hero-txt') as HTMLElement).getBoundingClientRect().top - foot);
+        });
+        expect(clear, `${l} ${width}×${height}`).toBeGreaterThanOrEqual(8);
+        // on these two pages the words stand above the big word: below the header, and off its letters
+        for (const page_ of ['calisthenics', 'functional-training']) {
+          await page.goto(`/${l}/programs/${page_}`);
+          await page.evaluate(() => document.fonts.ready);
+          const [under, over] = await page.evaluate(() => {
+            const word = document.querySelector('.phead .lock-word') as HTMLElement;
+            const style = getComputedStyle(word);
+            const pen = document.createElement('canvas').getContext('2d') as CanvasRenderingContext2D;
+            pen.font = `800 100px ${style.fontFamily}`;
+            const rise = Math.max(...[...word.querySelectorAll(':scope > span[aria-hidden]')].map((e) => pen.measureText(style.textTransform === 'uppercase' ? (e.textContent ?? '').toUpperCase() : (e.textContent ?? '')).actualBoundingBoxAscent));
+            const top = (word.querySelector('.kash') as HTMLElement).getBoundingClientRect().bottom - (rise * parseFloat(style.fontSize)) / 100;
+            const words = [...document.querySelectorAll('.phead-txt > *, .phead-txt .btn')].map((e) => e.getBoundingClientRect()).filter((r) => r.height > 0);
+            return [Math.min(...words.map((r) => r.top)) - (document.querySelector('header') as HTMLElement).getBoundingClientRect().bottom, top - Math.max(...words.map((r) => r.bottom))].map(Math.round);
+          });
+          expect(under, `${page_} ${l} ${width}×${height}, from the header`).toBeGreaterThanOrEqual(0);
+          expect(over, `${page_} ${l} ${width}×${height}, from the word`).toBeGreaterThanOrEqual(0);
+        }
+      }
+    }
+  });
+
   test('with less motion asked for, everything is shown at once and nothing keeps moving', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     for (const route of ['', '/memberships', '/community']) {

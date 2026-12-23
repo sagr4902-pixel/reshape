@@ -123,21 +123,40 @@ function menu(): Off {
   };
 }
 
-/** Opening one goal closes the one above it: the row that was tapped stays where the finger left it. */
+/**
+ * Opening one goal closes the one above it: the row that was tapped stays where the finger left it.
+ * Only what the closing row takes away is given back, so any other scrolling is left alone.
+ */
 function goals(): Off {
+  const root = document.documentElement;
   let raf = 0;
-  const stop = () => cancelAnimationFrame(raf);
+  const stop = () => {
+    cancelAnimationFrame(raf);
+    root.style.overflowAnchor = '';
+  };
   const on = (e: Event) => {
     const row = (e.target as Element).closest<HTMLElement>('.goal > summary');
     if (!row || (row.parentElement as HTMLDetailsElement).open) return;
-    const y = row.getBoundingClientRect().top;
+    const place = () => row.getBoundingClientRect().top + window.scrollY;
     const end = performance.now() + 700;
+    let was = place();
+    let owed = 0;
     const keep = () => {
-      const off = row.getBoundingClientRect().top - y;
-      if (Math.abs(off) >= 1) window.scrollBy({ top: off, behavior: 'instant' });
+      const now = place();
+      owed += now - was;
+      was = now;
+      if (Math.abs(owed) >= 1) {
+        const from = window.scrollY;
+        window.scrollBy({ top: owed, behavior: 'instant' });
+        owed -= window.scrollY - from;
+        // what is left is a rounded-off fraction, unless the page has ended
+        if (Math.abs(owed) >= 1) owed = 0;
+      }
       if (performance.now() < end) raf = requestAnimationFrame(keep);
+      else stop();
     };
     stop();
+    root.style.overflowAnchor = 'none';
     raf = requestAnimationFrame(keep);
   };
   document.addEventListener('click', on);

@@ -46,10 +46,12 @@ const LOOK: Record<string, { word: keyof typeof WORDS; end: keyof typeof WORDS }
     end: 'bar',
     tone: 'fire',
     kind: 'over',
-    className: 'head-dip',
+    className: 'head-palm',
+    fill: 70,
+    // drawn from the club's own championship clip, reduced to three flat inks
     art: (
-      <span className="art art-grip rise">
-        <img src="/assets/site/above.svg" alt="" width={628} height={1992} fetchPriority="high" />
+      <span className="art art-palm stand">
+        <img src="/assets/site/onearm.svg" alt="" width={597} height={1339} fetchPriority="high" />
       </span>
     ),
   },

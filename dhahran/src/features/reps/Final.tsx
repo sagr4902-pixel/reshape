@@ -1,11 +1,8 @@
 import { getTranslations } from 'next-intl/server';
-import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { designImage, registerHref } from '@/content';
 import { DesignPicture } from '@/components/ui/DesignPicture';
-import { Lockup } from '@/components/type/Lockup';
-import { JoinButton } from './JoinButton';
-import { WORDS } from './words';
+import { Closing } from './NextStep';
 
 /** The club's front, as designed: hung like a shop sign, always with the note that it is a design. */
 export async function Sign({ locale }: { locale: Locale }) {
@@ -26,7 +23,6 @@ export async function Sign({ locale }: { locale: Locale }) {
 /** Rep 8. The last questions, then the way in. */
 export async function Final({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: 'r.final' });
-  const h = await getTranslations({ locale, namespace: 'r.hero' });
   const n = await getTranslations({ locale, namespace: 'nav' });
   return (
     <section className="sec on-ink final" data-rep="" aria-labelledby="final-h">
@@ -48,16 +44,10 @@ export async function Final({ locale }: { locale: Locale }) {
             </div>
           </div>
         </div>
-        <Lockup word={WORDS.final[locale]} id="final-h" fill={56} className="final-lock" />
-        <div className="acts">
-          <JoinButton locale={locale} to="#plans" testId="final-join" />
-          <Link href={registerHref({ intent: 'trial-request', src: 'home' })} className="go">
-            {h('visit')}
-          </Link>
-          <a href="/phone.html" className="go" data-testid="final-phone">
-            {n('phone')}
-          </a>
-        </div>
+        <Closing locale={locale} id="final-h" word="final" join="#plans" joinId="final-join" quiet={{ href: registerHref({ intent: 'trial-request', src: 'home' }) }} />
+        <a href="/phone.html" className="go mt-5" data-testid="final-phone">
+          {n('phone')}
+        </a>
       </div>
     </section>
   );

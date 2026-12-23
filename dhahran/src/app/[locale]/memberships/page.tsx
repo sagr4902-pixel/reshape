@@ -41,7 +41,7 @@ export default async function MembershipsPage({ params }: Props) {
         kind="over"
         fill={50}
         cap="min(15rem, 25svh)"
-        className="head-load"
+        className="head-load rack"
         extra={
           <div id="plans" className="load-plans">
             <PlanSet locale={locale} source="memberships" />
@@ -72,7 +72,7 @@ export default async function MembershipsPage({ params }: Props) {
             <h2 className="h3">{t('faq')}</h2>
             <div className="faq">
               {(['include', 'pay', 'level', 'where'] as const).map((k) => (
-                <details key={k}>
+                <details key={k} open={k === 'include'}>
                   <summary>
                     <span>{f(`items.${k}.q`)}</span>
                     <span className="goal-x" aria-hidden="true" />

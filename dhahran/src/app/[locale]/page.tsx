@@ -31,10 +31,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /**
- * The home page is one training set of eight repetitions: strength, goal, price,
- * start, coach, people, child, and the next set. Prices come early, for those who
- * came for them; everything after answers "is it for me?". The line on the dock
- * keeps count. Only four titles are stretched, so the stroke stays an event.
+ * The home page is one training set of eight repetitions: strength, people, goal,
+ * price, coach, start, child, and the next set. Real voices come before anything is
+ * asked of the visitor, prices right after the goal. The line on the dock keeps
+ * count. A title is stretched only where something hangs from it.
  */
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
@@ -43,20 +43,22 @@ export default async function HomePage({ params }: Props) {
   return (
     <>
       <Hero locale={locale} />
+      <People locale={locale} />
       <Goals locale={locale} />
       <section className="sec on-chalk plans-sec" id="plans" data-rep="" aria-labelledby="plans-h">
-        <div className="wrap">
+        <div className="wrap rack">
           <OfferSlab locale={locale} state={offerState(offer, env().appEnv)} />
-          <Lockup word={WORDS.plans[locale]} id="plans-h" fill={64} />
-          <PlanSet locale={locale} source="home" />
+          <Lockup word={WORDS.memberships[locale]} id="plans-h" fill={50} cap="min(15rem, 25svh)" className="rack-lock" />
+          <div className="load-plans">
+            <PlanSet locale={locale} source="home" />
+          </div>
           <Link href="/memberships" className="go mt-3">
             {r('all')}
           </Link>
         </div>
       </section>
-      <Hang locale={locale} />
       <CoachRep locale={locale} />
-      <People locale={locale} />
+      <Hang locale={locale} />
       <KidsRep locale={locale} />
       <Final locale={locale} />
       <Player locale={locale} />

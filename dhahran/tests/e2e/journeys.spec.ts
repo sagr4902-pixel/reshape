@@ -20,14 +20,20 @@ for (const l of LOCALES) {
       await expect(page.getByTestId('membership-gym-3m')).toHaveAttribute('data-action', 'purchase');
       // the same sport is one tap away from the list of sports
       await page.goto(`/${l}/programs`);
-      await expect(page.locator(`main a[href="/${l}/programs/calisthenics"]`).first()).toBeVisible();
+      const sports = page.locator('main h1, main .poster');
+      await expect(page.locator('main .poster')).toHaveCount(4);
+      for (const href of ['/programs/calisthenics', '/programs/hybrid-endurance', '/programs/functional-training', '/kids'])
+        await expect(page.locator(`main .poster a[href="/${l}${href}"], main a.poster[href="/${l}${href}"]`), href).toBeVisible();
+      await expect(sports.first()).toBeInViewport();
 
       await page.goto(`/${l}/memberships`);
       for (const id of ['gym-3m', 'gym-6m', 'gym-12m', 'kids-1m', 'kids-3m', 'kids-6m', 'kids-12m', 'pause-1w', 'travel-extra', 'pt-test'])
         await expect(page.getByTestId(`membership-${id}`), id).toHaveAttribute('data-action', 'purchase');
       const card = page.getByTestId('membership-gym-6m');
       await expect(card.getByTestId('membership-price')).toContainText('4,960');
-      await expect(card.locator('s')).toContainText('5,040');
+      // a cut of one or two percent is not dressed up as a discount; a real one still shows the old price
+      await expect(card.locator('s')).toHaveCount(0);
+      await expect(page.getByTestId('membership-pause-1w').locator('s')).toContainText('100');
       const buy = card.getByRole('link');
       await expect(buy).toHaveAttribute('href', 'https://reshape-sa.com/six-months-gym/p1882410865');
       await expect(buy).toHaveAttribute('target', '_blank');
@@ -83,11 +89,11 @@ for (const l of LOCALES) {
       expect((await leadByPhone(phone))[0]).toMatchObject({ program_id: 'football-performance', intent: 'membership-consultation' });
     });
 
-    test('E — the home page is one set of eight: strength, goal, price, start, coach, people, child, next set', async ({ page }) => {
+    test('E — the home page is one set of eight: strength, people, goal, price, coach, start, child, next set', async ({ page }) => {
       await page.goto(`/${l}`);
       await expect(page.locator('h1')).toHaveText(l === 'ar' ? 'هنا تبدأ قوّتك' : 'Your strength starts here');
       const parts = await page.locator('main [data-rep]').evaluateAll((ps) => ps.map((p) => p.getAttribute('aria-labelledby')));
-      expect(parts).toEqual(['hero-h', 'goals-h', 'plans-h', 'hang-h', 'coach-h', 'people-h', 'kids-h', 'final-h']);
+      expect(parts).toEqual(['hero-h', 'people-h', 'goals-h', 'plans-h', 'coach-h', 'hang-h', 'kids-h', 'final-h']);
       await expect(page.getByTestId('coach')).toContainText(l === 'ar' ? 'نواف' : 'Nawaf');
       // the only picture of the building is the designed front, and it says so
       await expect(page.locator('.facade img')).toHaveAttribute('src', /\/assets\/design\/facade-/);
@@ -194,10 +200,10 @@ for (const l of LOCALES) {
       await page.goto(`/${l}/memberships`);
       const month = async (id: string) => Number((await page.getByTestId(`membership-${id}`).getByTestId('membership-per-month').innerText()).replace(/[^0-9]/g, ''));
       expect([await month('gym-3m'), await month('gym-6m'), await month('gym-12m')]).toEqual([900, 827, 737]);
-      // the single month is its own monthly price; every longer package says what a month costs
-      await expect(page.getByTestId('membership-kids-1m').getByTestId('membership-per-month')).toHaveCount(0);
+      // a monthly figure is only shown where it beats the price of a single month (three kids' months cost the same)
       await page.getByTestId('plans-kids').check({ force: true });
-      expect([await month('kids-3m'), await month('kids-6m'), await month('kids-12m')]).toEqual([750, 637, 575]);
+      for (const id of ['kids-1m', 'kids-3m']) await expect(page.getByTestId(`membership-${id}`).getByTestId('membership-per-month'), id).toHaveCount(0);
+      expect([await month('kids-6m'), await month('kids-12m')]).toEqual([637, 575]);
       // the opening date is not known, so the page says it and offers to answer before anyone pays
       const start = page.getByTestId('plan-start');
       await expect(start.locator('..')).toContainText(l === 'ar' ? 'الافتتاح لم يُعلن بعد' : 'The opening date is not announced yet');

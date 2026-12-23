@@ -10,7 +10,7 @@ import { WORDS } from './words';
 
 const PICS = ['kids-first-skills', 'kids-splits-with-coach', 'kids-one-two-three'];
 
-/** Rep 6. For parents: what the child does, and what they will be shown. */
+/** Rep 7. For parents: what the child does, and what they will be shown. */
 export async function KidsRep({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: 'r.kids' });
   const year = publicMemberships(locale).find((m) => m.id === 'kids-12m');

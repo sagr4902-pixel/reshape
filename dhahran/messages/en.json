@@ -918,7 +918,7 @@
     "hero": {
       "sub": "Calisthenics, HYROX and CrossFit in Dhahran, with a champion coach and a plan of your own.",
       "visit": "Request your first visit",
-      "from": "From {price} a month with the one-year package"
+      "from": "From {price} a month, paid yearly"
     },
     "goals": {
       "sub": "Pick your goal and we’ll show you where to start.",
@@ -984,7 +984,7 @@
         },
         "talent": {
           "n": "1 / 11,000",
-          "l": "Best talent in Saudi Arabia, 2019"
+          "l": "Best talent out of 11,000 in Saudi Arabia, 2019"
         },
         "years": {
           "n": "6+",
@@ -1005,7 +1005,7 @@
     },
     "kids": {
       "sub": "Separate groups for children, with short stations that suit their age. At the end of each term we show you a skill your child has mastered, and what comes next.",
-      "from": "From {price} a month with the one-year package",
+      "from": "From {price} a month, paid yearly",
       "cta": "Kids programs",
       "watch": "Watch a kids class"
     },
@@ -1029,13 +1029,13 @@
       "best": "Lowest monthly price",
       "buy": "Join now",
       "store": "You pay in the official RESHAPE store, which opens in a new tab.",
-      "ask": "Ask us on WhatsApp",
+      "ask": "ask us on WhatsApp when your membership starts",
       "all": "All packages and extras",
       "incl": "One membership opens every class:",
       "incl1": "Calisthenics",
       "incl2": "HYROX",
       "incl3": "CrossFit",
-      "start": "The opening date is not announced yet. Ask us when your membership starts before you pay.",
+      "start": "The opening date is not announced yet. Before you pay,",
       "startMsg": "Hello, if I join RESHAPE Dhahran now, when does my membership start?",
       "get": "Get it"
     },
@@ -1070,7 +1070,7 @@
       "tiles": {
         "calisthenics": {
           "t": "Calisthenics",
-          "s": "The core sport: pull, push and control your own body"
+          "s": "Pull, push, control"
         },
         "hybrid-endurance": {
           "t": "HYROX",
@@ -1089,11 +1089,14 @@
           "s": "Physical preparation for players"
         },
         "kids-martial-arts": {
-          "t": "For kids too: martial arts",
+          "t": "Kids martial arts",
           "s": "The discipline and details will be announced later"
         }
       },
-      "band": "One membership opens every calisthenics, HYROX and CrossFit class. Combine them as you like."
+      "band": "One membership opens every calisthenics, HYROX and CrossFit class. Combine them as you like.",
+      "single": "One membership for three sports",
+      "title": "Find your style",
+      "also": "Also here"
     },
     "program": {
       "train": "What you train",
@@ -1126,16 +1129,20 @@
       "phoneT": "Try the RESHAPE phone",
       "phoneD": "A phone you can open and explore: members’ chats and voice notes, clips and plans.",
       "phoneCta": "Open the phone",
-      "teamT": "We train champions, and compete with them"
+      "teamT": "We train champions, and compete with them",
+      "rest": "And six more changes"
     },
     "about": {
       "eyebrow": "RESHAPE Dhahran",
       "board": "Reshape the way you live",
       "juice": "Juice bar",
       "care": "Facilities",
-      "more": "More than training",
       "sub": "A Saudi sports and movement company. The Champions Chamber in Dhahran is its first club.",
-      "coach": "Who leads you"
+      "coach": "Who leads you",
+      "club": "The whole club",
+      "film1": "Championship day",
+      "film2": "Watch the clip",
+      "film3": "Faces of the day"
     },
     "members": {
       "eyebrow": "Memberships",

@@ -10,18 +10,22 @@ import { whatsappHref } from '@/features/leads/whatsapp-message';
 
 type Group = 'adult' | 'kids';
 
+/** Crossing out a price to save one or two percent looks cheaper than the price itself: only real reductions are drawn. */
+const worthSaying = (now: number, before?: number) => !!before && (before - now) / before >= 0.05;
+
 /**
  * One package. Whether it can be bought, and whether its price may be shown, was
  * decided by resolveMembershipAction(); this only draws the answer.
  */
-async function Plan({ m, locale, source, programId, best }: { m: PublicMembership; locale: Locale; source: string; programId?: string; best: boolean }) {
+async function Plan({ m, locale, source, programId, best, single }: { m: PublicMembership; locale: Locale; source: string; programId?: string; best: boolean; /** What one month alone costs, where it is sold. */ single: number | null }) {
   const t = await getTranslations({ locale, namespace: 'memberships' });
   const r = await getTranslations({ locale, namespace: 'r.plans' });
   const c = await getTranslations({ locale, namespace: 'common' });
   const a = m.action;
   const exact = a.kind === 'purchase' && a.price.kind === 'exact' ? a.price : null;
-  const per = m.months && m.months > 1 ? perMonthMinor(m) : null;
-  const was = exact?.previousAmountMinor ? formatPrice(exact.previousAmountMinor, locale) : null;
+  const month = m.months && m.months > 1 ? perMonthMinor(m) : null;
+  const per = month !== null && (single === null || month < single) ? month : null;
+  const was = exact && worthSaying(exact.amountMinor, exact.previousAmountMinor) ? formatPrice(exact.previousAmountMinor!, locale) : null;
   const months = m.months as 1 | 3 | 6 | 12 | undefined;
   return (
     <li className="plan" data-testid={`membership-${m.id}`} data-action={a.kind} data-months={months}>
@@ -79,7 +83,8 @@ export async function PlanSet({ locale, source, groups = ['adult', 'kids'], prog
   const sets = groups.map((g) => {
     const list = all.filter((m) => m.group === g && (!programId || m.programIds.includes(programId)));
     const pers = list.map(perMonthMinor).filter((x): x is number => x !== null);
-    return { g, list, low: pers.length > 1 ? Math.min(...pers) : null };
+    const one = list.find((m) => m.months === 1);
+    return { g, list, low: pers.length > 1 ? Math.min(...pers) : null, single: one ? perMonthMinor(one) : null };
   });
   return (
     <div className="plans" data-testid="plans">
@@ -94,7 +99,14 @@ export async function PlanSet({ locale, source, groups = ['adult', 'kids'], prog
           ))}
         </fieldset>
       )}
-      {sets.map(({ g, list, low }) => (
+      {/* the one thing to know before paying, above the first price */}
+      <p className="plan-ask">
+        {r('start')}{' '}
+        <Out href={whatsappHref(site.channels.whatsapp.url, r('startMsg'))} event="contact_click" location={source} className="go" testId="plan-start">
+          {r('ask')}
+        </Out>
+      </p>
+      {sets.map(({ g, list, low, single }) => (
         <div key={g} className="plan-set" data-set={g}>
           {g === 'adult' ? (
             <div className="incl" data-testid="plan-includes">
@@ -113,20 +125,12 @@ export async function PlanSet({ locale, source, groups = ['adult', 'kids'], prog
           )}
           <ul className="plates" data-in="">
             {list.map((m) => (
-              <Plan key={m.id} m={m} locale={locale} source={source} programId={programId} best={low !== null && perMonthMinor(m) === low} />
+              <Plan key={m.id} m={m} locale={locale} source={source} programId={programId} best={low !== null && perMonthMinor(m) === low} single={single} />
             ))}
           </ul>
         </div>
       ))}
-      <div className="plan-foot">
-        <p>
-          <b>{r('start')}</b>{' '}
-          <Out href={whatsappHref(site.channels.whatsapp.url, r('startMsg'))} event="contact_click" location={source} className="go" testId="plan-start">
-            {r('ask')}
-          </Out>
-        </p>
-        <p className="soft">{r('store')}</p>
-      </div>
+      <p className="plan-foot soft">{r('store')}</p>
     </div>
   );
 }

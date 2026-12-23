@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import type { ReactNode } from 'react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
@@ -7,10 +6,7 @@ import { pageMetadata } from '@/lib/seo';
 import { perMonthMinor, programById, publicMemberships } from '@/content';
 import { formatPrice } from '@/lib/catalog/resolve';
 import { still } from '@/lib/still';
-import { Lockup, Stretch } from '@/components/type/Lockup';
-import { Ball, Belt } from '@/components/type/strokes';
-import { WORDS } from '@/features/reps/words';
-import { PageHead } from '@/features/reps/PageHead';
+import { Banner, Stretch } from '@/components/type/Lockup';
 import { HeadActs } from '@/features/reps/JoinButton';
 import { NextStep } from '@/features/reps/NextStep';
 
@@ -27,64 +23,75 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({ locale, path: '/programs', title: t('metaTitle'), description: t('metaDescription'), siteName: m('siteName') });
 }
 
-/** `pos` keeps the athlete in the frame; `zoom` brings a small figure closer. */
-const ROW = '(min-width: 1000px) 240px, 84px';
-const pic = (file: { src: string; srcSet?: string; sizes?: string }, pos: string, zoom?: number): ReactNode => <img {...file} alt="" width={540} height={540} loading="lazy" style={{ objectPosition: pos, scale: zoom, transformOrigin: pos }} />;
+/** Two across on phones, four on wide screens. */
+const POSTER = '(min-width: 1000px) 24vw, 44vw';
 
-/** The core sport first. Pictures of HYROX and CrossFit are owner-supplied stock, never captioned as the club. */
-const ROWS: [id: string, picture: ReactNode][] = [
-  ['calisthenics', pic(still('/assets/stills/sessions-bar-flow.webp', ROW), '50% 45%')],
-  ['hybrid-endurance', pic({ src: '/assets/site/goal-hyrox.webp' }, '52% 45%', 1.5)],
-  ['functional-training', pic({ src: '/assets/site/goal-crossfit.webp' }, '50% 45%')],
-  ['kids', pic(still('/assets/stills/kids-one-two-three.webp', ROW), '50% 26%')],
-  ['football-performance', <Ball key="b" />],
-  ['kids-martial-arts', <Belt key="m" className="" fill="var(--color-panel)" />],
-];
+/**
+ * One poster each, printed the same way: the adults' sports in two inks, the children as
+ * they are. Pictures of HYROX and CrossFit are owner-supplied stock, never captioned as the
+ * club; the other two are from the club's own clips. `lum` opens up the darker ones.
+ */
+const POSTERS = [
+  { id: 'calisthenics', pic: still('/assets/site/poster-pull.webp', POSTER), pos: '50% 20%', lum: 1.2, core: true },
+  { id: 'hybrid-endurance', pic: { src: '/assets/site/goal-sled.webp' }, pos: '54% 50%', lum: 1.8 },
+  { id: 'functional-training', pic: { src: '/assets/site/goal-tire.webp' }, pos: '7% 0%', lum: 1.65 },
+  { id: 'kids', pic: still('/assets/stills/kids-one-two-three.webp', POSTER), pos: '50% 30%' },
+] as const;
 
+/** The choice comes first: the four posters hang in the opening itself, and each one is the way to its page. */
 export default async function ProgramsPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'r.programs' });
   const r = await getTranslations({ locale, namespace: 'r' });
   const h = await getTranslations({ locale, namespace: 'home' });
+  const g = await getTranslations({ locale, namespace: 'programs' });
   const year = publicMemberships(locale).find((m) => m.id === 'gym-12m');
   const per = year ? perMonthMinor(year) : null;
 
   return (
     <>
-      <PageHead
-        word={WORDS.programs[locale]}
-        tone="fire"
-        kind="over"
-        fill={58}
-        eyebrow={t('eyebrow')}
-        sub={t('sub')}
-        className="head-stand"
-        art={
-          <span className="art art-on stand">
-            <img src="/assets/site/handstand.svg" alt="" width={470} height={1092} fetchPriority="high" />
-          </span>
-        }
-      >
-        <HeadActs locale={locale} price="gym" quiet={{ src: 'program' }} />
-      </PageHead>
-
-      <section className="sec on-ink" aria-labelledby="list-h">
+      <section className="head phead on-sand head-posters" aria-labelledby="page-h">
         <div className="wrap">
-          <h2 id="list-h" className="sr-only">
-            {t('list')}
+          <Banner as="h1" id="page-h" text={t('title')} em={locale === 'ar' ? 4.95 : 7.5} />
+          <ul className="posters" data-in="" aria-label={t('list')}>
+            {POSTERS.map((p, i) => (
+              <li key={p.id} className="poster">
+                <Link href={programById(p.id)!.route}>
+                  <span className={`poster-pic ${'lum' in p ? 'duo' : ''}`} aria-hidden="true">
+                    <img {...p.pic} alt="" width={480} height={640} fetchPriority={i < 2 ? 'high' : undefined} style={{ objectPosition: p.pos, '--lum': 'lum' in p ? p.lum : undefined } as React.CSSProperties} />
+                  </span>
+                  {'core' in p && <span className="poster-core">{g('flagship')}</span>}
+                  <span className="poster-t d">
+                    <Stretch>{t(`tiles.${p.id}.t`)}</Stretch>
+                  </span>
+                  <span className="poster-s">{t(`tiles.${p.id}.s`)}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="phead-txt">
+            <p className="sub">{t('sub')}</p>
+            <div className="acts">
+              <HeadActs locale={locale} price="gym" quiet={{ src: 'program' }} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec on-ink" aria-labelledby="also-h">
+        <div className="wrap">
+          <h2 id="also-h" className="h2">
+            {t('also')}
           </h2>
           <ul className="rows">
-            {ROWS.map(([id, picture], i) => (
-              <li key={id} className={`row row-${i + 1}`}>
+            {(['football-performance', 'kids-martial-arts'] as const).map((id) => (
+              <li key={id} className="row">
                 <Link href={programById(id)!.route}>
                   <span className="row-t d">
                     <Stretch>{t(`tiles.${id}.t`)}</Stretch>
                   </span>
                   <span className="row-s">{t(`tiles.${id}.s`)}</span>
-                  <span className="row-w" aria-hidden="true">
-                    {picture}
-                  </span>
                 </Link>
               </li>
             ))}
@@ -112,18 +119,16 @@ export default async function ProgramsPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="sec on-sand" aria-labelledby="one-h">
+      <section className="sec on-fire" aria-labelledby="one-h">
         <div className="wrap">
-          <Lockup word={WORDS.single[locale]} id="one-h" fill={52} />
-          <div className="next-row">
-            <p className="sub">
-              {t('band')}
-              {per !== null && <b className="kids-from block">{r('kids.from', { price: formatPrice(per, locale) })}</b>}
-            </p>
-            <Link href="/memberships" className="btn btn-line">
-              {r('plans.all')}
-            </Link>
-          </div>
+          <h2 id="one-h" className="h2">
+            {t('single')}
+          </h2>
+          <p className="sub mt-4">{t('band')}</p>
+          {per !== null && <p className="kids-from">{r('kids.from', { price: formatPrice(per, locale) })}</p>}
+          <Link href="/memberships" className="btn btn-line mt-5">
+            {r('plans.all')}
+          </Link>
         </div>
       </section>
 

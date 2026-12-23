@@ -44,7 +44,7 @@ export async function HangGame({ locale }: { locale: Locale }) {
   );
 }
 
-/** Rep 3. Where everybody starts, and what happens after. */
+/** Rep 6. Where everybody starts, and what happens after. */
 export async function Hang({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: 'r.hang' });
   const s = await getTranslations({ locale, namespace: 'story' });

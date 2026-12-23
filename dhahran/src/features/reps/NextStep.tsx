@@ -7,26 +7,39 @@ import { JoinButton } from './JoinButton';
 import { WORDS } from './words';
 
 /**
- * The end of every inner page: its own closing line, the main button, and one
- * quieter way in (a first visit, unless the page has something closer to its reader).
+ * A closing word that holds up the two ways in: a board with the main button and
+ * the way that costs nothing, hung by two straps from the word's stretched stroke.
  */
-export async function NextStep({ locale, source, program, word = 'place', sub, join, second }: { locale: Locale; source: string; program?: string; word?: keyof typeof WORDS; sub?: string; join?: string; second?: { href: string; label: string } }) {
+export async function Closing({ locale, id, word, sub, join, joinId, quiet }: { locale: Locale; id: string; word: keyof typeof WORDS; sub?: string; join?: string; joinId: string; quiet: { href: string; label?: string; testId?: string } }) {
   const h = await getTranslations({ locale, namespace: 'r.hero' });
   const t = await getTranslations({ locale, namespace: 'r.next' });
-  const quiet = second ?? { href: registerHref({ program, intent: 'trial-request', src: source }), label: h('visit') };
   return (
-    <section className="sec next on-ink" aria-labelledby="next-h">
-      <div className="wrap">
-        <Lockup word={WORDS[word][locale]} id="next-h" fill={58} className="final-lock" />
-        <div className="next-row">
-          <p className="sub">{sub ?? t('sub')}</p>
-          <div className="acts">
-            <JoinButton locale={locale} to={join} testId="next-join" />
-            <Link href={quiet.href} className="go" data-testid="next-visit">
-              {quiet.label}
+    <Lockup
+      word={WORDS[word][locale]}
+      id={id}
+      fill={58}
+      className="final-lock holds"
+      below={
+        <div className="bill">
+          <p>{sub ?? t('sub')}</p>
+          <div className="bill-acts">
+            <JoinButton locale={locale} to={join} testId={joinId} />
+            <Link href={quiet.href} className="btn btn-line" data-testid={quiet.testId}>
+              {quiet.label ?? h('visit')}
             </Link>
           </div>
         </div>
+      }
+    />
+  );
+}
+
+/** The end of every inner page: its own closing line and its two ways in (the second is a first visit, unless the page has something closer to its reader). */
+export async function NextStep({ locale, source, program, word = 'place', sub, join, second }: { locale: Locale; source: string; program?: string; word?: keyof typeof WORDS; sub?: string; join?: string; second?: { href: string; label: string } }) {
+  return (
+    <section className="sec next on-ink" aria-labelledby="next-h">
+      <div className="wrap">
+        <Closing locale={locale} id="next-h" word={word} sub={sub} join={join} joinId="next-join" quiet={{ ...(second ?? { href: registerHref({ program, intent: 'trial-request', src: source }) }), testId: 'next-visit' }} />
       </div>
     </section>
   );

@@ -34,14 +34,14 @@ export async function StoryRow({ locale }: { locale: Locale }) {
   );
 }
 
-/** Club clips: all of them with tabs, one group, or a few by name. */
-export async function ClipStrip({ locale, only, ids }: { locale: Locale; only?: string; ids?: string[] }) {
+/** Club clips: all of them with tabs, or one group. */
+export async function ClipStrip({ locale, only }: { locale: Locale; only?: string }) {
   const h = await getTranslations({ locale, namespace: 'home' });
-  const items = ids ? ids.map((id) => media.find((m) => m.id === id)!) : media.filter((m) => m.kind === 'video' && (!only || m.group === only));
+  const items = media.filter((m) => m.kind === 'video' && (!only || m.group === only));
   const groups = ['championships', 'sessions', 'community', 'kids', 'interviews'].filter((g) => items.some((m) => m.group === g));
   return (
     <div data-clips="" data-testid="clips">
-      {!only && !ids && (
+      {!only && (
         <div className="tabs" role="group" aria-label={h('gallery.title')}>
           {['all', ...groups].map((g, i) => (
             <button key={g} type="button" className="tab" data-tab={g} aria-pressed={i === 0} data-testid={`reel-tab-${g}`}>
@@ -99,14 +99,11 @@ export async function Player({ locale }: { locale: Locale }) {
   );
 }
 
-/** A few clips for the home page; the rest are on the community page. */
-const PICKED = ['championships-highlights', 'championships-kids-final', 'community-tug-of-war', 'sessions-bar-flow', 'community-kids-event', 'championships-athletes-day'];
-
-/** Rep 6. Members and champions, in their own voices. */
+/** Rep 2. Members and champions, in their own voices, before anything is asked of the visitor. */
 export async function People({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: 'r.people' });
   return (
-    <section className="sec on-sand people" data-rep="" aria-labelledby="people-h">
+    <section className="sec on-ink people" data-rep="" aria-labelledby="people-h">
       <div className="wrap">
         <div className="split-head">
           <h2 id="people-h" className="h2">
@@ -116,13 +113,8 @@ export async function People({ locale }: { locale: Locale }) {
         </div>
       </div>
       <StoryRow locale={locale} />
-      <div className="wrap clips-head">
-        <h3 className="h3">{t('clips')}</h3>
-        <p className="soft">{t('where')}</p>
-      </div>
-      <ClipStrip locale={locale} ids={PICKED} />
       <div className="wrap">
-        <Link href="/community" className="go mt-4">
+        <Link href="/community" className="btn btn-line mt-6">
           {t('all')}
         </Link>
       </div>

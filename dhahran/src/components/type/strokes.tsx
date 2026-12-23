@@ -54,7 +54,7 @@ export const GoalNet = () => (
 
 /** About: a board that spells out the club’s own words. */
 export const ReBoard = ({ words }: { words: string[] }) => (
-  <span className="art board" aria-hidden="true">
+  <span className="board" aria-hidden="true">
     <span className="board-in num" lang="en">
       <span className="board-re">Re.</span>
       <span className="board-win">

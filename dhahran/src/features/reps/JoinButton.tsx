@@ -20,8 +20,8 @@ export async function JoinButton({ locale, to = '/memberships', head, testId }: 
 
 /**
  * What a page's opening offers, always in this order: the lowest monthly price
- * (while it is known), the main button, and one quieter way in: a first visit, or
- * something closer to the page's reader.
+ * (while it is known), the main button, and the way in that costs nothing: a first
+ * visit, or something closer to the page's reader.
  */
 export async function HeadActs({ locale, to = '/memberships', price, quiet, testId }: { locale: Locale; to?: string; price?: 'gym' | 'kids'; quiet: { href?: string; label?: string; src?: string; program?: string; testId?: string }; testId?: string }) {
   const h = await getTranslations({ locale, namespace: 'r.hero' });
@@ -31,7 +31,7 @@ export async function HeadActs({ locale, to = '/memberships', price, quiet, test
     <>
       {per !== null && go(to, { className: 'from', 'data-testid': 'head-from', children: h('from', { price: formatPrice(per, locale) }) })}
       <JoinButton locale={locale} to={to} head testId={testId} />
-      <Link href={quiet.href ?? registerHref({ program: quiet.program, intent: 'trial-request', src: quiet.src })} className="go" data-testid={quiet.testId}>
+      <Link href={quiet.href ?? registerHref({ program: quiet.program, intent: 'trial-request', src: quiet.src })} className="btn btn-line" data-testid={quiet.testId}>
         {quiet.label ?? h('visit')}
       </Link>
     </>

@@ -20,6 +20,8 @@ export interface Word {
   b?: string;
   after?: string;
   em: number;
+  /** Width of `a` alone, for words that hold a board: it hangs under the middle of the stroke. */
+  aw?: number;
   /** How far the lead sits down into the word, in its own size; less where the letters below carry dots. */
   lift?: number;
   /** The stroke leaves from the top of the last letter: a final T has no foot to draw out. */
@@ -36,6 +38,7 @@ export function Lockup({
   cap,
   className = '',
   children,
+  below,
 }: {
   word: Word;
   as?: 'h1' | 'h2' | 'p';
@@ -47,8 +50,10 @@ export function Lockup({
   className?: string;
   /** Whatever stands on the bar or hangs from it. */
   children?: ReactNode;
+  /** A board held by two straps from the bar, in the flow of the page. */
+  below?: ReactNode;
 }) {
-  const style = { '--em': word.em, ...(word.lift !== undefined ? { '--lift': word.lift } : {}), ...(fill ? { '--fill': fill } : {}), ...(cap ? { '--cap': cap } : {}) } as CSSProperties;
+  const style = { '--em': word.em, ...(word.aw ? { '--aw': word.aw } : {}), ...(word.lift !== undefined ? { '--lift': word.lift } : {}), ...(fill ? { '--fill': fill } : {}), ...(cap ? { '--cap': cap } : {}) } as CSSProperties;
   return (
     <div className={`lock ${className}`} data-in="">
       <Tag id={id} className="sr-only">
@@ -82,7 +87,21 @@ export function Lockup({
           </span>
         )}
       </div>
+      {below && (
+        <div className="lock-in below" style={style}>
+          {below}
+        </div>
+      )}
     </div>
+  );
+}
+
+/** A name set as wide as the line allows, its letters as they are: nothing hangs from it, so nothing is stretched. */
+export function Banner({ text, em, id, as: Tag = 'h2' }: { text: string; em: number; id?: string; as?: 'h1' | 'h2' }) {
+  return (
+    <Tag id={id} className="banner d">
+      <span style={{ '--em': em } as CSSProperties}>{text}</span>
+    </Tag>
   );
 }
 

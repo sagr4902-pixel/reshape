@@ -21,6 +21,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({ locale, path: '/community', title: t('community.title'), description: t('community.sub'), siteName: m('siteName') });
 }
 
+const CHANGES = ['pullup', 'strength', 'confidence', 'weight', 'muscleup', 'lifestyle', 'age', 'joy', 'mindset'] as const;
+
 /** The people: their clips move in the title, their own words come next. */
 export default async function CommunityPage({ params }: Props) {
   const { locale } = await params;
@@ -95,14 +97,26 @@ export default async function CommunityPage({ params }: Props) {
           <h2 id="changes-h" className="h2">
             {r('community.changes')}
           </h2>
-          <ul className="nine">
-            {(['pullup', 'strength', 'weight', 'confidence', 'muscleup', 'lifestyle', 'age', 'joy', 'mindset'] as const).map((k) => (
-              <li key={k}>
-                <span className="d">{h(`outcomes.items.${k}.t`)}</span>
-                <span className="soft">{h(`outcomes.items.${k}.d`)}</span>
-              </li>
-            ))}
-          </ul>
+          {[CHANGES.slice(0, 3), CHANGES.slice(3)].map((list, i) => {
+            const items = (
+              <ul className="nine">
+                {list.map((k) => (
+                  <li key={k}>
+                    <span className="d">{h(`outcomes.items.${k}.t`)}</span>
+                    <span className="soft">{h(`outcomes.items.${k}.d`)}</span>
+                  </li>
+                ))}
+              </ul>
+            );
+            return i === 0 ? (
+              <div key={i}>{items}</div>
+            ) : (
+              <details key={i} className="rest">
+                <summary className="btn btn-line">{r('community.rest')}</summary>
+                {items}
+              </details>
+            );
+          })}
         </div>
       </section>
 

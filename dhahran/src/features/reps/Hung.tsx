@@ -49,3 +49,28 @@ export async function HungClips({ ids, locale, loop }: { ids: string[]; locale: 
     </span>
   );
 }
+
+/** Three faces from the club's own championship film: about the club means about its people. Any of them opens the film where they appear. */
+export async function HungFaces({ locale }: { locale: Locale }) {
+  const h = await getTranslations({ locale, namespace: 'home' });
+  const r = await getTranslations({ locale, namespace: 'r.about' });
+  const film = media.find((m) => m.id === 'championships-athletes-day')!;
+  return (
+    <span className="hung-row" data-clips="">
+      {[1, 2, 3].map((n) => (
+        <button key={n} type="button" className="hung" data-clip={film.src} data-start={6} data-poster={film.poster} data-caption={film.caption[locale]} {...(n > 1 ? { tabIndex: -1, 'aria-hidden': true } : {})}>
+          <span className="hung-pic pic">
+            <img {...still(`/assets/site/face-${n}.webp`, '(min-width: 1000px) 15vw, 40vw')} alt="" width={540} height={675} {...(n > 2 ? { loading: 'lazy' as const } : { fetchPriority: 'high' as const })} />
+            <span className="play">
+              <PlayIcon />
+            </span>
+          </span>
+          <span className="hung-c">
+            <span className="sr-only">{h('gallery.play')}: </span>
+            {r(`film${n}`)}
+          </span>
+        </button>
+      ))}
+    </span>
+  );
+}
